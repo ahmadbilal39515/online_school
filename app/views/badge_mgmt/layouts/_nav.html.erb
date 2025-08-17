@@ -1,0 +1,54 @@
+<div class="box-nav">
+  <% if current_user.admin_role? %>
+    <a href="<%= school_studio_badge_mgmt_badges_path(current_school, current_studio) %>" class="box <%= 'active' if controller_name == 'badges' %>">
+      My Library
+    </a>
+  <% end %>
+
+  <% if nav_default_user(local_assigns[:user]) && current_studio.uses_badge_planning %>
+    <%= link_to [current_school, current_studio, :progress, nav_default_user(local_assigns[:user]), :badge_plan],
+        class: "box #{'active' if url_include?('badge_plans')}" do %>
+      <%= current_school.attendee_singular.humanize %> Badge Plans
+    <% end %>
+  <% end %>
+
+  <% if current_user.student? %>
+    <%= link_to [current_school, current_studio, :progress, current_user, :pending_badge_review],
+        class: "box #{ 'active' if url_include?('pending_badge_reviews') }" do %>
+      Badges Pending Review
+
+      <% if current_studio.badge_assignments_pending_review.pending_peer_review.present? %>
+        <span class="pill teal ml"> <%= current_studio.badge_assignments_pending_review.pending_peer_review.size %> </span>
+      <% else %>
+        <span class="pill grey ml"> <%= current_studio.badge_assignments_pending_review.pending_peer_review.size %> </span>
+      <% end %>
+    <% end %>
+    
+    <%= link_to [current_school, current_studio, :progress, current_user, :badge_library],
+        class: "box #{ 'active' if url_include?('badge_libraries') }" do %>
+      All Available Badges
+    <% end %>
+  <% end %>
+
+  <% if current_user.admin_role? %>
+    <a href="<%= school_studio_badge_mgmt_reviews_path(current_school, current_studio) %>" class="box <%= 'active' if controller_name == 'reviews' %>">
+      Badges Pending Review
+      <% if current_studio.badge_assignments_pending_review.present? %>
+        <span class="pill teal ml"> <%= current_studio.badge_assignments_pending_review.size %> </span>
+      <% else %>
+        <span class="pill grey ml"> <%= current_studio.badge_assignments_pending_review.size %> </span>
+      <% end %>
+    </a>
+  <% end %>
+
+  <% if current_user.admin_role? && current_studio.uses_badge_planning %>
+    <a href="<%= school_studio_badge_mgmt_plan_templates_path(current_school, current_studio) %>" class="box <%= 'active' if controller_name == 'plan_templates' %>">
+      Badge Plan Templates
+    </a>
+  <% end %>
+
+  <%= link_to school_studio_badge_mgmt_reports_earned_badges_path(current_school, current_studio),
+      class: "box #{'active' if url_include?('reports')}" do %>
+    Reports
+  <% end %>
+</div>

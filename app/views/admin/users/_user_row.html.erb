@@ -1,0 +1,38 @@
+<tr class="clickable" data-href="<%= edit_school_studio_admin_user_path(current_school, current_studio, user) %>">
+  <th scope="row"><%= user.first_name.presence || user.nickname %></th>
+  <td><%= user.last_name %></td>
+  <td>
+    <%= user.computed_user_type || "N/A" %>
+    <% if user.last_seen_at.nil? %>
+      <span class="pill sm yellow ml-1">Invite Pending</span>
+    <% end %>
+  </td>
+  <td>
+    <%= user.computed_primary_studio if user.student? %>
+  </td>
+  <td>
+    <div class="more-menu">
+      <div class="dropdown show">
+        <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <%= fa_icon "ellipsis-h" %>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right">
+          <% agreement = user.access_and_use_agreement %>
+          <% if agreement&.signed_pdf&.attached? %>
+            <%= link_to "Download Policy", school_admin_user_download_access_and_use_agreement_path(current_school, user.random_id), class: "dropdown-item" %>
+          <% else %>
+            <%= link_to "No Policy Available", "#", class: "dropdown-item disabled text-muted", title: "No agreement found" %>
+          <% end %>
+          <%= link_to "Create New Policy", new_school_admin_user_access_and_use_agreement_path(current_school, user), class: "dropdown-item" %>
+
+          <% if can? :destroy, user %>
+            <%= link_to archives_action(user),
+              school_studio_admin_user_path(current_school, current_studio, user),
+              method: :delete,
+              class: "dropdown-item" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </td>
+</tr>

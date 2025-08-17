@@ -1,0 +1,4 @@
+$(".weekly-target-points-total").text("<%= @smart_goal.tracker_points_for(points_type: 'target') %>");
+$(".weekly-earned-points-total").text("<%= @smart_goal.tracker_points_for(points_type: 'earned') %>");
+$("#js-weekly-points-for-smart-method-<%= @smart_goal.smart_method_id %>").find(".weekly_target_points_total_for_smart_method").text("<%= @smart_goal.tracker_points_for(points_type: 'target', type: 'SmartGoal', smart_method: @smart_goal.smart_method) %>");
+$("#js-weekly-points-for-smart-method-<%= @smart_goal.smart_method_id %>").find(".weekly_earned_points_total_for_smart_method").text("<%= @smart_goal.tracker_points_for(points_type: 'earned', type: 'SmartGoal', smart_method: @smart_goal.smart_method) %>");

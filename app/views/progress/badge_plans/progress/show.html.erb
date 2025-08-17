@@ -1,0 +1,19 @@
+<%= render "badge_mgmt/layouts/nav", user: @badge_plan_facade.user %>
+
+<div class="box">
+  <%= render "progress/badge_plans/header" %>
+
+  <% if @badge_plan_facade.badge_plan.persisted? %>
+    <div class="box-table no-padding">
+      <% if @badge_plan_facade.badge_plan_badge_size == "lg" %>
+        <%= render "badge_plan_grid",
+            badge_plan: @badge_plan_facade.badge_plan %>
+      <% else %>
+        <%= render "badge_plan",
+            badge_plan: @badge_plan_facade.badge_plan %>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "progress/badge_plans/blank_slate" %>
+  <% end %>
+</div>

@@ -1,0 +1,18 @@
+<div class="modal fade wide" id="add_badge_task_for_milestone_<%= milestone.id %>_modal" tabindex="-1" role="dialog" aria-labelledby="add_badge_task_for_milestone_<%= milestone.id %>_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h5>Add Badge Challenge</h5>
+        <%= render "tracking/badge_tasks/form",
+            form_action: [current_school, current_studio, :badge_mgmt, milestone.badge, milestone, milestone.badge_tasks.build],
+            challengeable: milestone.badge_tasks.build,
+            form_namespace: "new_badge_task_for_milestone_#{ milestone.id }",
+            modal: true,
+            remote: true %>
+      </div>
+    </div>
+  </div>
+</div>

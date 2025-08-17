@@ -1,0 +1,59 @@
+<%= render "tracking/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <h2 class="mb-0">Studio Calendar</h2>
+    <div class="box-header-actions">
+      <%= view_archives_toggle_button(school_studio_tracking_calendars_path(current_school, current_studio)) %>
+      <% if current_school_is_edge? %>
+        <%= link_to "Embed Google Calendar",
+          [current_school, current_studio, :tracking, :calendar_embed],
+          class: "button button-border" %>
+      <% end %>
+      <%= link_to "Add Studio Calendar",
+          [:new, current_school, current_studio, :tracking, :calendar],
+          class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">Calendar week</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @calendars.each do |calendar| %>
+          <tr class="clickable" data-href="<%= edit_school_studio_tracking_calendar_path(current_school, current_studio, calendar) %>">
+            <th scope="row">
+              <%= calendar.start_date.beginning_of_week.strftime("%b %e") %>
+              to
+              <%= (calendar.start_date.beginning_of_week + 4).strftime("%b %e, %Y") %>
+            </th>
+            <td>
+              <div class="more-menu">
+                <div class="dropdown show">
+                  <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <%= fa_icon "ellipsis-h" %>
+                  </a>
+
+                  <div class="dropdown-menu dropdown-menu-right">
+                    <%= link_to archives_action(calendar),
+                        school_studio_tracking_calendar_path(current_school, current_studio, calendar),
+                        method: :delete,
+                        class: "dropdown-item" %>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+        <% if @calendars.blank? %>
+          <tr> <th colspan="99">No calendars yet...</th> </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

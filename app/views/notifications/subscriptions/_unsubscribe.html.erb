@@ -1,0 +1,12 @@
+<p class="semi-bold mb-1">Notifications</p>
+<p class="small mb-2">
+  You’re subscribed.
+  You’ll get a notification when someone comments on this thread.
+</p>
+<%= button_to "Unsubscribe me",
+    school_studio_notifications_subscription_path(current_school, current_studio, 0,
+      notification_subscription: { subscribable_type: subscribable.class.name, subscribable_id: subscribable.id, host: host}
+    ),
+    method: :delete,
+    remote: true,
+    class: "button button-border w-auto xs" %>

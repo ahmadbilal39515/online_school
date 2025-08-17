@@ -1,0 +1,9 @@
+<%= simple_form_for @appeal,
+    url: school_studio_cash_transaction_appeals_path(current_school, current_studio, @appeal.cash_transaction, @appeal), method: :post do |f| %>
+  <label>Why are you appealing this transaction?</label>
+  <%= f.input :comment, as: :string,
+      label_method: :description, label: false, placeholder: "Write away...",
+      required: true,
+      input_html: { autocomplete: "off", autofocus: true } %>
+  <%= f.button :submit, "Appeal this transaction", class: "button" %>
+<% end %>

@@ -1,0 +1,14 @@
+<div id="new_custom_due_date_for_<%= dom_id custom_due_date.challenge %>_modal" class="modal remote-modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="new_custom_due_date_for_<%= dom_id custom_due_date.challenge %>_modal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <h3 class="center mb-1">
+          Schedule Challenge
+        </h3>
+        <%= render "progress/custom_due_dates/form",
+            custom_due_date: custom_due_date %>
+      </div>
+    </div>
+  </div>
+</div>

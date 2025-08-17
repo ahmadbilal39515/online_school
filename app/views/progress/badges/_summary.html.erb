@@ -1,0 +1,61 @@
+<div class="card-summary">
+  <% if @badge_facade.badge_image.attached? %>
+    <div class="badge-image-with-navigator with-margin-right">
+      <div class="badge-image-preview-wrapper">
+        <%= render "progress/badges/img", badge: @badge_facade.badge %>
+      </div>
+
+      <%= render "progress/layouts/people_navigator_pill", user: @badge_facade.user, image: true %>
+    </div>
+  <% else %>
+    <%= render "directories/person_with_dropdown", user: @badge_facade.user, navigator: true %>
+  <% end %>
+
+  <div class="card-content">
+    <h1> <%= @badge_facade.badge_name %> </h1>
+
+    <% if @badge_facade.progress.challenges.present? && !@badge_facade.badge_assignment_earned? %>
+      <div class="progress-wrapper" data-toggle="tooltip" data-delay='{ "show": 500, "hide": 100 }' data-placement="top" title="<%= @badge_facade.progress.numerator %> out of <%= @badge_facade.progress.denominator %> <%= @badge_facade.progress.type == 'challenges' ? 'required challenges completed' : 'target points earned for required challenges' %>">
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" style="width: <%= @badge_facade.progress.percentage %>%" aria-valuenow="<%= @badge_facade.progress.percentage %>" aria-valuemin="0" aria-valuemax="100">
+          </div>
+        </div>
+        <span class="progress-number <%= 'zero' if @badge_facade.progress.percentage.zero? %>" style="margin-left: <%= @badge_facade.progress.percentage %>%">
+          <%= number_to_human(@badge_facade.progress.percentage) %>%
+        </span>
+      </div>
+    <% end %>
+
+    <div class="info-bits">
+      <% if current_studio.uses_badge_planning %>
+        <div class="bit">
+          <span class="pill <%= @badge_facade.full_status %>">
+            <i class="check" data-feather="check" stroke-width="3"></i>
+            <%= @badge_facade.full_status.humanize %>
+          </span>
+        </div>
+      <% end %>
+      <% if @badge_facade.badge_number_of_peer_approvals_required > 0 %>
+        <div class="bit">
+          <%= render "progress/peer_reviews/pill", reviewable: @badge_facade.badge_assignment %>
+        </div>
+      <% end %>
+      <% if @badge_facade.badge_assignment_is_extra? %>
+        <div class="bit">
+          <%= render "progress/badge_assignments/extra_badge_pill" %>
+        </div>
+      <% end %>
+      <% if @badge_facade.badge.archived? %>
+        <div class="bit">
+          <span class="pill archived" data-toggle="tooltip" data-placement="top" title="This badge has been archived. Challenges can still be completed.">
+            Archived
+          </span>
+        </div>
+      <% end %>
+      <div class="bit">
+        <i data-feather="book"></i>
+        <%= @badge_facade.badge_category_name %>
+      </div>
+    </div> <!-- end info bits -->
+  </div>
+</div>

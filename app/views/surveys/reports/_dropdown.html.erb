@@ -1,0 +1,24 @@
+<div class="dropdown show">
+  <a class="dropdown-toggle button button-border nowrap" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    More Reports
+  </a>
+
+  <div class="dropdown-menu dropdown-menu-right">
+    <% if current_user.admin_role? %>
+      <%= link_to "Avg. rating per #{ current_studio.attendee_singular }",
+          school_studio_surveys_challenge_reports_avg_rating_path(current_school, current_studio, current_survey),
+          class: "dropdown-item" %>
+      <%= link_to "Avg. rating per question",
+          school_studio_surveys_challenge_reports_avg_rating_per_question_path(current_school, current_studio, current_survey),
+          class: "dropdown-item" %>
+    <% end %>
+    <%= link_to "Reviews written vs. received",
+        school_studio_surveys_challenge_reports_reviews_path(current_school, current_studio, current_survey),
+        class: "dropdown-item" %>
+    <% if current_survey.has_quality_scoring %>
+      <%= link_to "Sum Quality Scores",
+          school_studio_surveys_challenge_reports_sum_quality_scores_path(current_school, current_studio, current_survey),
+          class: "dropdown-item" %>
+    <% end %>
+  </div>
+</div>

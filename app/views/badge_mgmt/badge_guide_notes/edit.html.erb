@@ -1,0 +1,38 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <div class="card-content">
+          <h1><%= @badge.name %></h1>
+        </div>
+      </div>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back",
+      school_studio_badge_mgmt_badge_guide_notes_path(current_school, current_studio, @badge),
+      class: "button button-border" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+  <%= simple_form_for @badge,
+    url: [current_school, current_studio, :badge_mgmt, @badge, :guide_notes],
+    html: {
+      data: {
+        autosave: "Badge",
+        record_id: @badge.id
+      }
+    } do |f| %>
+      <div class="trix-wrapper">
+        <%= f.input :guide_notes, as: :hidden, input_html: { id: "badge_guide_notes" } %>
+        <trix-editor input="badge_guide_notes" class="trix-content"
+          placeholder="Write away..."></trix-editor>
+      </div>
+
+      <div class="form-actions">
+        <%= f.button :submit, "Save Guide Notes", class: "button" %>
+      </div>
+    <% end %>
+
+  </div>
+</div>

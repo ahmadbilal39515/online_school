@@ -1,0 +1,26 @@
+<%= simple_form_for [current_school, current_studio.presence || NoStudio.new, :admin, studio] do |f| %>
+
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Basic Information</h4>
+      </div>
+      <div class="col-lg-8">
+        <%= f.input :name, label: "Studio Name", required: true %>
+
+        <%= f.association :school, include_blank: false, as: :hidden,
+            collection: [current_school] %>
+      </div>
+    </div>
+  </div>
+
+  <%= render "admin/studios/form_studio_options", f: f, studio: studio %>
+
+  <div class="form-actions">
+    <% if current_studio %>
+      <%= link_to "Cancel", [current_school, current_studio, :admin, :studios], class: "button button-border" %>
+    <% end %>
+
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add Studio' : 'Save settings'}", class: "button" %>
+  </div>
+<% end %>

@@ -1,0 +1,54 @@
+<tr class="divider">
+  <th scope="row" colspan="9">
+    <div class="divider-content">
+      <div class="divider-content-left">
+        <%= link_to [current_school, current_studio, :progress, @tracker.user, badge], 
+            class: "subtle-link cursor-pointer" do %>
+          <div class="divider-title-name">
+            <i data-feather="award" class="mr-1"></i>
+            <%= badge.name %>
+          </div>
+        <% end %>
+        <span class="category-name">
+          <i class="icon-in-line" data-feather="book" stroke-width="1"></i>
+          <%= category.name %>
+        </span>
+        <% if current_studio.uses_badge_planning && !@tracker.enrolled_in_badge?(badge) %>
+          <div class="pill not-on-badge-plan sm ml" data-toggle="tooltip" data-placement="top" title="This badge is not a part of your Badge Plan. These challenges don't count towards your Target Points.">
+            Not on Badge Plan
+          </div>
+        <% end %>
+        <% if badge.archived? %>
+          <div class="pill archived sm ml" data-toggle="tooltip" data-placement="top" title="This badge has been archived. Challenges can still be completed.">
+            Badge Archived
+          </div>
+        <% end %>
+      </div> <!-- end divider content left -->
+      <div class="divider-content-right">
+        <% if current_studio.uses_tracker_notes %>
+          <%= render "progress/tracker_notes/tracker_note", note: @tracker.find_tracker_note(category: category, parent: badge) %>
+        <% end %>
+        <% if current_studio.uses_challenge_points %>
+          <div class="points-fraction">
+            <div class="points-pill blue" data-toggle="tooltip" data-placement="top" title="Earned points over Target points">
+              <%= @tracker.points_for(points_type: "earned", type: "BadgeTask", badge: badge) %>/<%= @tracker.points_for(points_type: "target", type: "BadgeTask", badge: badge) %>pts
+            </div>
+          </div>
+        <% end %>
+      </div> <!-- end divider content right -->
+    </div> <!-- end divider content -->
+  </th>
+</tr>
+<tr class="<%= 'not-on-badge-plan' unless @tracker.enrolled_in_badge?(badge) %>">
+  <% @tracker.weekdays.each do |day| %>
+    <td class="day-col">
+      <%= render partial: "challenge_card",
+          collection: @tracker.challenges_for(type: "BadgeTask", badge: badge, day: day),
+          as: :challenge,
+          locals: {
+            user: @tracker.user,
+            tracker_facade: @tracker
+          } %>
+    </td>
+  <% end %>
+</tr>

@@ -1,0 +1,28 @@
+<%= simple_form_for [current_school, current_studio, comment],
+    remote: true,
+    html: {
+      data: {
+        autosave: "Comment",
+        record_id: comment.id || comment.commentable_id # fallback for new comment
+      }
+    } do |f| %>
+  <%= f.input :commentable_type,
+              as: :hidden, input_html: { value: comment.commentable_type } %>
+  <%= f.input :commentable_id,
+              as: :hidden, input_html: { value: comment.commentable_id } %>
+  <%= f.input :host_id,
+              as: :hidden, input_html: { value: comment.host_id } %>
+
+  <%= f.input :content, as: :hidden,
+              input_html: { id: "comment_content_for_" + dom_id(comment.commentable) } %>
+
+    <% input_id = "comment_content_for_#{dom_id(comment.commentable)}" %>
+
+    <div class="trix-wrapper">
+      <trix-editor input="<%= input_id %>" class="trix-content" autofocus="autofocus"></trix-editor>
+    </div>
+
+  <div class="center mt1">
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} comment", class: "button" %>
+  </div>
+<% end %>

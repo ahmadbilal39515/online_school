@@ -1,0 +1,48 @@
+$blue: #003a68;
+$light-blue: #3498db;
+$red: #e74c3c;
+$green: #27ae60;
+$dark-green: #1E6C63;
+$yellow: #EAAD21;
+$orange: #f5784f;
+$purple: #4D43C1;
+$teal: #00808A;
+$black: #283c46;
+$grey: #525f7f;
+$bg-grey: #f6f9fb;
+$icon-grey: #dce0e0;
+$border-grey: rgb(220, 224, 224);
+$hover-grey: rgb(245, 245, 245);
+$bg-light-grey: #fbfbfc;
+$footer-height: 78px;
+$sidebar-width: 115px;
+$body-margin-top: 48px;
+$body-margin-top-mobile: 48px;
+$navbar-height: 40px;
+$navbar-height-mobile: 40px;
+$font-train: "Graphik", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+.blue { color: $blue; }
+.light-blue { color: $light-blue; }
+.red { color: $red; }
+.green { color: $green; }
+.yellow { color: $yellow; }
+.yellow-fill { fill: $yellow; }
+.purple { color: $purple; }
+.orange { color: $orange; }
+.grey { color: $grey; }
+.icon-grey { color: $icon-grey; }
+.black { color: $black; }
+.white { color: white; }
+
+.bg-yellow { background-color: $yellow; }
+.bg-blue { background-color: $blue; }
+.bg-light-blue { background-color: $light-blue; }
+.bg-red { background-color: $red; }
+.bg-green { background-color: $green; }
+.bg-white { background-color: white; }
+.bg-grey { background-color: $bg-grey; }
+.bg-purple { background-color: $purple; }
+.bg-light-purple { background-color: rgba($purple, 0.1); }
+.pill.bg-light-blue { background-color: $light-blue !important; }
+

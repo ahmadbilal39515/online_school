@@ -1,0 +1,31 @@
+<%= simple_form_for action do |f| %>
+
+<%= f.input :title,
+    placeholder: "Type a title...",
+    input_html: { autofocus: true, class: "title-input" },
+    label: false, required: true %>
+   
+  <%= f.input :content, as: :hidden %>
+  <div class="trix-wrapper">
+    <trix-editor input="post_content" class="trix-content"
+      placeholder="Write away..."></trix-editor>
+  </div>
+
+  <% if f.object.new_record? %>
+    <h6 class="mb-1">Notifications</h6>
+    <p>
+      By posting a message on the bulletin board, you are about to notify
+      everyone in the studio
+      <span class="semi-bold">(<%= pluralize current_studio.everyone.size, "person" %>)</span>.
+    </p>
+  <% end %>
+
+  <div class="form-actions">
+    <%= link_to "Cancel",
+        [current_school, current_studio, @post.post_board],
+        class: "button button-border" %>
+    <%= f.button :submit,
+        "#{f.object.new_record? ? 'Publish this post' : 'Update post'}",
+        class: "button" %>
+  </div>
+<% end %>

@@ -1,0 +1,4 @@
+<div id="accomplished_and_unit_for_<%= dom_id smart_goal %>">
+  <%= number_with_precision(smart_goal.value_differential, strip_insignificant_zeros: true) %> 
+  <%= smart_goal.value_differential == 1 ? smart_goal.unit_of_measure : smart_goal.unit_of_measure_plural %>
+</div>

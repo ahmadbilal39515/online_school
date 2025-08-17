@@ -1,0 +1,65 @@
+<%= link_to [current_school, current_studio, :directories, :studio],
+    class: "sidebar-box #{ 'active' if url_include?('directories') || ( url_include?('progress') && url_include?('dashboards') ) || ( url_include?('progress') && url_include?('users') ) }" do %>
+  <i data-feather="share-2"></i>
+  <h2>Fellow Travelers</h2>
+<% end %>
+
+<% if current_studio %>
+  <%= link_to [current_school, current_studio, :progress, current_user, :tracker, active_studio.elementary? ? :daily : :weekly],
+      class: "sidebar-box #{ 'active' if namespaced?('tracking') || url_include?('calendars') || ( namespaced?('progress') && ( url_include?('tracker') || url_include?('reports') ) ) }" do %>
+    <i data-feather="calendar"></i>
+    <h2>Weekly Tracking</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_badges %>
+  <% if current_studio.uses_badge_planning %>
+
+    <%= link_to [current_school, current_studio, :progress, current_user, :badge_plan],
+        class: "sidebar-box #{ 'active' if namespaced?('badge_mgmt') || url_include?('badge_plans') || url_include?('badge_libraries') }" do %>
+      <i data-feather="award"></i>
+      <h2>Badges</h2>
+    <% end %>
+
+  <% else %>
+
+    <%= link_to [current_school, current_studio, :progress, current_user, :badge_library],
+        class: "sidebar-box #{ 'active' if current_studio.present? && current_user_scope? && ( url_include?('badge_plans') || url_include?('badge_libraries') ) }" do %>
+      <i data-feather="award"></i>
+      <h2>Badges</h2>
+    <% end %>
+
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_eagle_bucks %>
+  <%= link_to [current_school, current_studio, :cash, current_user],
+      class: "sidebar-box #{ 'active' if namespaced?('cash') } #{ 'disabled' unless active_studio.present? }" do %>
+    <i data-feather="dollar-sign"></i>
+    <h2><%= cash_currency_name %></h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_post_board %>
+  <%= link_to [current_school, current_studio, current_studio.post_board],
+      class: "sidebar-box #{ 'active' if url_include?('posts') || url_include?('post_boards') } #{ 'disabled' unless active_studio.present? }" do %>
+    <i data-feather="message-square"></i>
+    <h2>Bulletin Board</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_360_surveys %>
+  <%= link_to [current_school, current_studio, :surveys, :challenges],
+      class: "sidebar-box #{ 'active' if url_include?('surveys') }" do %>
+    <i data-feather="aperture"></i>
+    <h2>360 Surveys</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_mentors_module %>
+  <%= link_to [current_school, current_studio, :mentors, :me],
+      class: "sidebar-box #{ 'active' if url_include?('mentors') } #{ 'disabled' unless active_studio.present? }" do %>
+    <i data-feather="users"></i>
+    <h2>Mentors</h2>
+  <% end %>
+<% end %>

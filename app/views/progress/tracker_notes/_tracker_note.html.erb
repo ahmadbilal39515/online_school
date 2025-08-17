@@ -1,0 +1,39 @@
+<div class="hidden_for_non_scope_users">
+  <% if (can? :edit, note) %>
+    <div class="tracker-note">
+      <%= link_to "#",
+          class: "",
+          data: { toggle: "modal", target: "##{ note.idify }" } do %>
+          <span id="js-edit-button-for-<%= note.idify %>" class="button xs button-border">
+            <% if note.content.present? %>
+              Edit
+            <% else %>
+              Start
+            <% end %>
+            Note
+            <% if note.content.present? %>
+              <span class="eagle-dot"></span>
+            <% end %>
+          </span>
+      <% end %>
+    </div>
+
+    <%= render "progress/tracker_notes/edit_modal", note: note %>
+  <% end %>
+</div>
+
+<div class="hidden_for_in_scope_users">
+  <% if note.content.present? %>
+    <div class="tracker-note">
+      <%= link_to "#",
+          class: "",
+          data: { toggle: "modal", target: "##{ note.idify }" } do %>
+          <span class="button xs button-border">
+            Eagle Note <span class="eagle-dot"></span>
+          </span>
+      <% end %>
+    </div>
+
+    <%= render "progress/tracker_notes/show_modal", note: note %>
+  <% end %>
+</div>

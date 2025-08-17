@@ -1,0 +1,12 @@
+<% if can? :create, @badge_plan_facade.badge_plan %>
+  <div class="box-body">
+    <h4>Set Up your Badge Plan Schedule</h4>
+    <%= render "progress/badge_plans/form", badge_plan: @badge_plan_facade.badge_plan %>
+  </div>
+<% else %>
+  <div class="box-body">
+    <p class="grey blank_slate mb-0">
+      <%= @badge_plan_facade.user_first_name %> hasn't set up a badge plan schedule yet...
+    </p>
+  </div>
+<% end %>

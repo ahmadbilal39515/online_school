@@ -1,0 +1,29 @@
+<%= render "admin/layouts/nav"  %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>School Years & Sessions</h2>
+      <p>
+        Add your school's calendar below.
+        Years and sessions then serve as the foundation for Weekly Trackers and Badge Plans.
+      </p>
+    </div>
+  </div>
+</div>
+
+<% accessible_studios.each do |studio| %>
+  <div class="box margin-top">
+    <div class="box-body">
+      <p class="bold"> <%= studio.name %> </p>
+      <div id="years_for_studio_<%= studio.id %>" class="years">
+        <%= render studio.years.chronological %>
+      </div>
+
+      <%= link_to "Add year", "#",
+          class: "button mt-3", data: { toggle: "modal", target: "#new_year_modal_for_studio_#{ studio.id }" } %>
+
+      <%= render "admin/years/new_modal", studio: studio %>
+    </div>
+  </div>
+<% end %>

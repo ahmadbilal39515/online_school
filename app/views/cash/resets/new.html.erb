@@ -1,0 +1,38 @@
+<%= render "cash/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>Reset all balances</h2>
+      <p>
+        Reset all balances down to a maximum (ceiling) and/or up to a minimum (floor).
+      </p>
+
+      <p>
+        To reset all balances to the same amount, set both values to the same number.  Balances that are already between the minimum and maximum will not be affected.  Either field can be left blank if you don't want to set a minimum or maximum.
+      </p>
+
+      <p>Transaction history will be preserved.</p>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back",
+          school_studio_cash_users_path(current_school, current_studio),
+          class: "button button-border" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <%= simple_form_for @cash_reset, url: school_studio_cash_resets_path(current_school, current_studio),
+        method: :post do |f| %>
+      <div class="row">
+        <div class="col-md-6">
+          <%= f.input :min %>
+        </div>
+        <div class="col-md-6">
+          <%= f.input :max %>
+        </div>
+      </div>
+      <%= f.button :submit, "Reset all balances", class: "button" %>
+    <% end %>
+  </div>
+</div>

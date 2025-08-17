@@ -1,0 +1,21 @@
+<%= simple_form_for [ @school_for_create, current_studio, :admin, user, StudioEnrollment.new],
+    remote: true do |f| %>
+
+  <%= hidden_field_tag :school_for_create_id, @school_for_create.id %>
+
+  <%= f.association :studio,
+      collection:  @school_for_create.studios_without_enrollment_for(user, current_user),
+      label_method: :name,
+      prompt: "Select a studio...",
+      label: "What other studios should #{user.first_name} access?",
+      label_html: { class: 'label-big' } %>
+
+  <div class="studio_enrollment_dates hidden">
+    <%= f.input :start_date %>
+    <%= f.input :end_date, include_blank: true %>
+  </div>
+
+  <div class="form-actions left no-padding">
+    <%= f.submit "Grant studio access", class: "button" %>
+  </div>
+<% end %>

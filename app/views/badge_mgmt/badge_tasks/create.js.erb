@@ -1,0 +1,12 @@
+$('#<%= dom_id @badge_task.milestone %>').find(".badge_tasks").append("<%= j render @badge_task %>");
+$(document).trigger("sortable:reload");
+$(document).trigger("datepickers:reload");
+
+$('#<%= dom_id @badge_task.milestone %>').find(".challenges-trigger--number").text($('#<%= dom_id @badge_task.milestone %>').find("article.badge-task").length)
+
+$("#add_badge_task_for_milestone_<%= @badge_task.milestone_id %>_modal").find("form").trigger("reset");
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();
+
+$(document).trigger("inputPills:reload");
+$(document).trigger("js-items:reload");

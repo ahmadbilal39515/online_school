@@ -1,0 +1,19 @@
+<p class="js-challenge-due-date <%= 'hidden' unless challenge.due_date_for(user).present? %>">
+  <i data-feather="clock"></i>
+
+  <% if challenge.due_date_for(user).present? %>
+    <%= link_to school_studio_progress_user_tracker_weekly_path(current_school, current_studio, date: challenge.due_date_for(user).to_date),
+        class: "link" do %>
+      <span class="show-on-desktop">Due on <%= challenge.due_date_for(user).strftime("%A %b %e, %Y by %l:%M%P") %></span>
+      <span class="show-on-mobile"><%= challenge.due_date_for(user).strftime("%l:%M%P, %a %b %e") %></span>
+    <% end %>
+
+    <% if challenge.student_scheduled? && challenge.custom_due_date(user) &&
+       !submission.persisted? %>
+      <%= link_to "Remove due date",
+          [current_school, current_studio, :progress, user, challenge, challenge.custom_due_date(user)],
+          method: :delete,
+          class: "small link ml" %>
+    <% end %>
+  <% end %>
+</p>

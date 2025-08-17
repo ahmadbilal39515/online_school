@@ -1,0 +1,41 @@
+<div class="date-and-time-wrapper mt-3">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center;">
+
+    <!-- Date Field -->
+    <div style="display: flex; align-items: center;">
+      <label for="<%= field_name %>" style="width: 220px; margin-right: 0.5rem;">
+        <%= local_assigns[:date_required] ? "#{field_name.to_s.humanize} (Required)" : field_name.to_s.humanize %>
+      </label>
+      <div style="flex: 1;">
+        <%= f.input field_name,
+            as: :string,
+            label: false,
+            class: "datepicker",
+            input_html: {
+              type: "date",
+              value: (f.object.send(field_name).present? ? f.object.send(field_name) : date_required)&.strftime("%Y-%m-%d"),
+              style: "width: 100%;"
+            } %>
+      </div>
+    </div>
+
+    <!-- Time Field -->
+    <div style="display: flex; align-items: center;">
+      <label for="<%= "#{field_name}_time" %>" style="width: 60px; margin-right: 0.5rem;">
+        Time
+      </label>
+      <div style="width: 120px;">
+        <%= f.input "#{field_name}_time".to_sym,
+            as: :deadline,
+            label: false,
+            input_html: {
+              id: "#{field_name}_time",
+              value: f.object.send("#{field_name}_time"),
+              style: "width: 100%;"
+            },
+            wrapper_html: { style: "margin-bottom: 0;" } %>
+      </div>
+    </div>
+
+  </div>
+</div>

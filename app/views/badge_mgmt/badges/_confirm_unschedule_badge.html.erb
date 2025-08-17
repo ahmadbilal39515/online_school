@@ -1,0 +1,33 @@
+<div class="modal fade" id="confirm_unschedule_modal_for_<%= dom_id @badge %>" tabindex="-1" role="dialog" aria-labelledby="editWarningLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Unschedule Badge</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="grey">
+          Are you sure you want to unschedule?
+        </p>
+        <p class="grey mb-0">
+          This cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <a href="#" class="button button-border" data-dismiss="modal">Cancel</a>
+        <% disable_class = @badge.unscheduleble? ? '' : 'disabled' %>
+        <%= button_to "Unschedule Badge",
+              clear_schedule_school_studio_badge_mgmt_badge_path(current_school, current_studio, @badge),
+              method: :patch,
+              remote: true,
+              data: {
+                turbo_confirm: "Are you sure you want to unschedule this badge?"
+              },
+              form_class: "d-inline m-0 p-0",
+              class: "button button-danger #{disable_class}" %>
+      </div>
+    </div>
+  </div>
+</div>

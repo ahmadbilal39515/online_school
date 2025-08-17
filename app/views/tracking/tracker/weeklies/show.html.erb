@@ -1,0 +1,149 @@
+<%= render "tracking/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h5>Guide Scheduled Challenges</h5>
+      <h1><%= current_week_in_session %></h1>
+      <%= render "progress/layouts/week_navigator_pill" %>
+    </div>
+    <div class="box-header-actions">
+      <div class="dropdown show">
+        <a class="button button-border dropdown-toggle nowrap" href="#" role="button" id="user_edit_more_menu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Add challenge
+        </a>
+
+        <div class="dropdown-menu" aria-labelledby="user_edit_more_menu">
+          <%= link_to "One-off challenge", "#",
+              class: "dropdown-item",
+              data: { toggle: "modal", target: "#add_one_off_task_modal" } %>
+          <%= link_to "Badge challenge", "#",
+              class: "dropdown-item",
+              data: { toggle: "modal", target: "#add_badge_task_modal" } %>
+          <% if current_studio.elementary? %>
+            <%= link_to "Reflection Question", "#",
+                class: "dropdown-item",
+                data: { toggle: "modal", target: "#add_reflection_question_modal" } %>
+          <% end %>
+          <% if current_studio.uses_360_surveys %>
+            <%= link_to "360 Survey", "#",
+                class: "dropdown-item",
+                data: { toggle: "modal", target: "#add_survey_task_modal" } %>
+          <% end %>
+        </div>
+      </div>
+
+      <%= render "tracking/reflection_questions/add_modal" %>
+      <%= render "tracking/one_off_tasks/add_modal" %>
+      <%= render "tracking/badge_tasks/add_modal", available_badges: @tracker.badges %>
+      <%= render "tracking/survey_tasks/add_modal" %>
+    </div>
+  </div>
+
+  <% if @tracker.active? %>
+    <div class="box-table tracker-table">
+      <table class="table">
+        <thead>
+          <tr>
+            <% @tracker.weekdays.each do |weekday| %>
+              <%= render "progress/tracker/layouts/weekday_header", weekday: weekday, skip_points: true %>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+        <% if @tracker.challenges_for(type: "Launch").present? %>
+        <tr class="divider">
+          <th scope="row" colspan="9">
+            Launch
+          </th>
+        </tr>
+        <tr>
+        <% @tracker.weekdays.each do |day| %>
+            <td class="day-col">
+              <%= render partial: "tracking/tracker/weeklies/challenge_card",
+                        collection: @tracker.unique_challenges_for_day(type: "Launch", day: day).uniq,
+                        as: :challenge %>
+            </td>
+          <% end %>
+          </tr>
+        <% end %>
+          <% @tracker.categories_with_non_smart_method_challenges.each do |category| %>
+            <%= render partial: "tracking/tracker/weeklies/category", locals: { category: category } %>
+          <% end %>
+
+          <% if @tracker.challenges_for(type: "ReflectionQuestion").present? %>
+            <tr class="divider">
+              <th scope="row" colspan="9">
+                Reflection Questions
+              </th>
+            </tr>
+            <tr>
+              <% @tracker.weekdays.each do |day| %>
+                <td class="day-col">
+                  <%= render partial: "tracking/tracker/weeklies/challenge_card",
+                      collection: @tracker.challenges_for(type: "ReflectionQuestion", day: day),
+                      as: :challenge %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+
+          <% if @tracker.challenges_for(type: "Close").present? %>
+            <tr class="divider">
+              <th scope="row" colspan="9">
+                Close
+              </th>
+            </tr>
+            <tr>
+              <% @tracker.weekdays.each do |day| %>
+                <td class="day-col">
+                  <%= render partial: "tracking/tracker/weeklies/challenge_card",
+                            collection: @tracker.unique_challenges_for_day(type: "Close", day: day).uniq,
+                            as: :challenge %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+
+          <% if @tracker.challenges_for(type: "MentorMessageTask").present? %>
+            <tr class="divider">
+              <th scope="row" colspan="9">
+                Mentor Messages
+              </th>
+            </tr>
+            <tr>
+              <% @tracker.weekdays.each do |day| %>
+                <td class="day-col">
+                  <%= render partial: "tracking/tracker/weeklies/challenge_card",
+                      collection: @tracker.challenges_for(type: "MentorMessageTask", day: day),
+                      as: :challenge %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+
+          <% @tracker.categories_without_challenges.each do |category| %>
+            <tr class="divider">
+              <th scope="row" colspan="9">
+                <div class="divider-content">
+                  <div class="category-name">
+                    <i class="icon-in-line" data-feather="book" stroke-width="1"></i>
+                    <%= category.name %>
+                  </div>
+                </div>
+              </th>
+            </tr>
+          <% end %>
+
+        </tbody>
+      </table>
+    </div>
+
+  <% else %>
+
+    <div class="box-body">
+      <p class="grey blank_slate mb-0">No challenges scheduled for this week...</p>
+    </div>
+
+  <% end %>
+</div>

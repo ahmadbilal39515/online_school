@@ -1,0 +1,16 @@
+<div class="box">
+  <p>
+    <%= render "notifications/#{ @notification.partial_path }",
+        notification: @notification %>
+  </p>
+
+  <p>
+    <%= link_to "View #{ @notification.notifiable_type }",
+        @notification.notifiable_path,
+        class: "button" %>
+  </p>
+</div>
+
+<p class="grey">
+  <%= @notification.school_name %>
+</p>

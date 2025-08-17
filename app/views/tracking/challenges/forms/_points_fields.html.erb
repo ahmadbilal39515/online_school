@@ -1,0 +1,31 @@
+<% if current_studio.uses_challenge_points %>
+  <div data-controller="collapse-switches">
+    <h2 class="subtitle with-separator">
+      <span class="d-inline-flex">
+        <span>Points</span>
+        <div class="custom-control custom-switch">
+          <%= f.input_field :can_have_points_claimed,
+              as: :boolean, boolean_style: :inline,
+              checked: f.object.new_record? ? false : f.object.can_have_points_claimed,
+              class: "custom-control-input",
+              data: { target: "collapse-switches.switchInput", action: "click->collapse-switches#collapse" }  %>
+          <label class="custom-control-label" for="<%= form_input_custom_id(f.object, 'can_have_points_claimed', local_assigns[:form_namespace]) %>"></label>
+        </div>
+      </span>
+    </h2>
+
+    <div data-target="collapse-switches.collapsable">
+  <div class="trix-wrapper">
+  <%= f.input :points_target, label: "Target points",
+              input_html: { data: { target: "challenge-form.pointsTargetInput", behavior: "undeleteable" } } %>
+
+  <div class="trix-wrapper">
+        <%= f.input :points_instructions, as: :hidden %>
+        <label>Points Instructions</label>
+        <trix-editor input="<%= form_input_custom_id(f.object, 'points_instructions', local_assigns[:form_namespace]) %>" class="trix-content"
+          placeholder="Write away..." data-behavior="undeleteable"></trix-editor>
+  </div>
+</div>
+    </div>
+  </div>
+<% end %>

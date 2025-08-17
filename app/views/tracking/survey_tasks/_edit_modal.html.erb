@@ -1,0 +1,13 @@
+<div class="modal fade wide remote-modal" id="edit_survey_task_<%= survey.id %>_modal" tabindex="-1" role="dialog" aria-labelledby="edit_survey_task_<%= survey.id %>_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <%= render "tracking/survey_tasks/form",
+            challengeable: survey,
+            action: [current_school, current_studio, :survey],
+            form_namespace: "challenge_#{ survey.random_id.presence }",
+            modal: true %>
+      </div>
+    </div>
+  </div>
+</div>

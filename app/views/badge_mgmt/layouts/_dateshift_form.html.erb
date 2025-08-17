@@ -1,0 +1,103 @@
+<% if badge_tasks.present? %>
+  <%= simple_form_for :dateshift,
+      url: url,
+      method: :post,
+      html: { data: { controller: "dateshifts", "dateshifts-original-date": badge_tasks.first.due_date } } do |f| %>
+
+    <%= f.input :source_datetime, input_html: { value: badge_tasks.first.due_date }, as: :hidden %>
+
+    <div class="d-flex mb-4 align-items-center justify-content-center">
+      <div class="w-100">
+        <h6 class="mb-1">Before:</h6>
+
+        <div class="border-grey border-radius p-3 bg-grey">
+          <label>First Challenge Due Date:</label>
+          <div class="date-and-time-inputs-wrapper">
+            <%= simple_fields_for badge_tasks.first do |b| %>
+              <div class="date-field-wrapper">
+                <%= b.input :due_date, label: false, placeholder: "Click to select a date",
+                  as: :string,
+                  required: true,
+                  wrapper_html: { class: "mb-0" },
+                  input_html: {
+                    class: "bg-grey", autocomplete: :off,
+                    readonly: true,
+                    value: b.object.formatted_due_date,
+                    name: false
+                  } %>
+              </div>
+
+              <div class="time-field-wrapper">
+                <%= b.input :due_date_time, as: :deadline, label: false,
+                    wrapper_html: { class: "mb-0" },
+                    input_html: {
+                      disabled: true,
+                      name: false
+                    } %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <div class="pl-4 pr-4 mt-3">
+        <i data-feather="arrow-right" width="36" height="36" stroke-width="2"></i>
+      </div>
+      <div class="w-100">
+        <h6 class="mb-1">After:</h6>
+
+        <div class="border-grey border-radius p-3">
+          <label>First Challenge Due Date:</label>
+          <div class="date-and-time-inputs-wrapper">
+            <%= simple_fields_for badge_tasks.first do |b| %>
+              <div class="date-field-wrapper">
+                <%= b.input :due_date, label: false, placeholder: "Click to select a date",
+                  as: :string,
+                  required: true,
+                  wrapper_html: { class: "mb-0" },
+                  input_html: {
+                    class: "datepicker", autocomplete: :off,
+                    value: b.object.formatted_due_date,
+                    "data-action": "change->dateshifts#recalculateDates",
+                    "data-target": "dateshifts.date",
+                    name: "dateshift[due_date]"
+                  } %>
+              </div>
+
+              <div class="time-field-wrapper">
+                <%= b.input :due_date_time, as: :deadline, label: false,
+                    wrapper_html: { class: "mb-0" },
+                    input_html: {
+                      "data-action": "change->dateshifts#recalculateDates",
+                      "data-target": "dateshifts.time",
+                      name: "dateshift[due_date_time]"
+                    } %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <label>Preview Challenges</label>
+
+    <div class="input-explanation">
+      Preview how the date changes with the challenges below.
+    </div>
+
+    <div class="milestone pointer-events-none">
+      <%= render partial: "badge_mgmt/badge_tasks/badge_task",
+          collection: badge_tasks,
+          as: :badge_task,
+          locals: { bare_bones: true }  %>
+    </div>
+
+    <div class="form-actions">
+      <%= link_to "Cancel",
+          :back,
+          class: "button button-border" %>
+      <%= f.submit "Save", class: "button" %>
+    </div>
+  <% end %>
+<% else %>
+  <p class="grey mb-0"> There aren't any challenges with due dates... </p>
+<% end %>

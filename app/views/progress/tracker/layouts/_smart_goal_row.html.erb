@@ -1,0 +1,50 @@
+<tr id="smart_goal_divider_for_smart_method_<%= smart_method.id %>" class="divider <%= dom_id(smart_goal_row) if local_assigns[:smart_goal_row] %>">
+  <th scope="row" colspan="9">
+    <div class="divider-content">
+      <div class="divider-content-left">
+        <span class="name"> <%= smart_method.name %> </span>
+        <% if smart_method.description.present? %>
+          <div class="pill sm question ml" data-toggle="popover" data-trigger="hover" title="<%= smart_method.name %>" data-content="<%= smart_method.description %>">?</div>
+        <% end %>
+        <div class="category-name">
+          <i class="icon-in-line" data-feather="book" stroke-width="1"></i>
+          <%= smart_method.category_name %>
+        </div>
+      </div> <!-- end divider content left -->
+      <div class="divider-content-right">
+        <div class="hidden_for_non_scope_users">
+          <% if local_assigns[:smart_goal_row] && tracker.challenges_for(type: "SmartGoal", smart_method: smart_method).empty? %>
+            <%= link_to "#{ fa_icon 'times', class: 'mr' } Remove Row".html_safe,
+                school_studio_progress_user_mslp_smart_goals_row_path(current_school, current_studio, smart_goal_row.user, smart_goal_row),
+                method: :delete,
+                remote: true,
+                class: "button xs button-border mr js-delete-row-button" %>
+          <% end %>
+        </div>
+        <% if current_studio.uses_tracker_notes %>
+          <%= render "progress/tracker_notes/tracker_note", note: tracker.find_tracker_note(category: smart_method.category, parent: smart_method) %>
+        <% end %>
+        <% if current_studio.uses_challenge_points %>
+          <div id="js-weekly-points-for-smart-method-<%= smart_method.id %>" class="points-fraction">
+            <div class="points-pill blue" data-toggle="tooltip" data-placement="top" title="Earned points over Target points">
+              <span class="weekly_earned_points_total_for_smart_method"><%= tracker.points_for(points_type: "earned", type: "SmartGoal", smart_method: smart_method) %></span>/<span class="weekly_target_points_total_for_smart_method"><%= tracker.points_for(points_type: "target", type: "SmartGoal", smart_method: smart_method) %></span>pts
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div> <!-- end divider content -->
+  </th>
+</tr>
+<tr class="<%= dom_id(smart_goal_row) if local_assigns[:smart_goal_row] %>">
+  <% tracker.weekdays.each do |day| %>
+    <td class="day-col">
+      <% if tracker.smart_goal_challenge_for(smart_method: smart_method, day: day).persisted? %>
+        <%= render partial: "progress/mslp_smart_goals/smart_goal_#{ smart_method.structure }",
+            layout: "progress/mslp_smart_goals/layout",
+            locals: { smart_goal: tracker.smart_goal_challenge_for(smart_method: smart_method, day: day, return_challengeables: true) } %>
+      <% else %>
+        <%= render "progress/mslp_smart_goals/new", smart_method: smart_method, day: day %>
+      <% end %>
+    </td>
+  <% end %>
+</tr>

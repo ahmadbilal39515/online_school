@@ -1,0 +1,27 @@
+<%= render "surveys/layouts/nav", current_survey: @report.survey %>
+
+<div class="box" data-controller="reports">
+  <div class="box-header">
+    <div class="card-summary">
+      <div class="card-content">
+        <h1> Sum Quality Scores </h1>
+      </div>
+    </div> <!-- end card-summary -->
+
+    <div class="box-header-actions">
+      <%= render "surveys/reports/dropdown", current_survey: @report.survey %>
+    </div>
+  </div>
+
+  <% if @report.active? %>
+    <div class="box-body no-padding-x">
+      <%= render "chart" %>
+    </div>
+  <% else %>
+    <div class="box-body">
+      <p class="blank_slate grey mb-0">
+        There is no data available for this report.
+      </p>
+    </div>
+  <% end %>
+</div>

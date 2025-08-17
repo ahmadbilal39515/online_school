@@ -1,0 +1,65 @@
+<%= render "badge_mgmt/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <h2 class="mb-0">Past Badge Reviews</h2>
+
+    <div class="box-header-actions">
+      <%= link_to "View only pending reviews",
+          [current_school, current_studio, :badge_mgmt, :reviews],
+          class: "button button-border" %>
+      <a id="daterangepicker" class="button button-border nowrap" href="#"
+         data-turbolinks="false"
+         data-session-dates='<%= [last_active_studio_session.start_date.to_s, last_active_studio_session.end_date.to_s] %>'
+         data-year-dates='<%= [last_active_studio_year.start_date.to_s, Date.current.to_s] %>'>
+        <%= params[:label].presence || 'This week' %> <%= fa_icon "caret-down" %>
+      </a>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">From</th>
+          <th scope="col">Badge name</th>
+          <th scope="col">Peer Reviews</th>
+          <th scope="col">Badge Status</th>
+          <th scope="col">Submitted on</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @badge_assignments.present? %>
+          <% @badge_assignments.each do |badge_assignment| %>
+            <tr id="<%= dom_id badge_assignment %>" class="clickable" data-href="<%= school_studio_progress_user_badge_path(current_school, current_studio, badge_assignment.user, badge_assignment.badge) %>">
+              <th scope="row">
+                <span class="avatar-and-name">
+                  <%= image_tag avatar_url(badge_assignment.user), class: "avatar xs" %>
+                  <%= badge_assignment.user_name %>
+                </span>
+              </th>
+              <td> <%= badge_assignment.badge_name %> </td>
+              <td>
+                <% if badge_assignment.number_of_peer_approvals_required > 0 %>
+                  <%= render "progress/peer_reviews/pill", reviewable: badge_assignment %>
+                <% end %>
+              </td>
+              <td>  
+                <div class="pill <%= badge_assignment.status %>">
+                  <%= badge_assignment.status.humanize %>
+                </div>
+              </td>
+              <td>
+                <% if badge_assignment.submitted_at %>
+                  <%= badge_assignment.submitted_at.strftime("%b %e, %Y at %l:%M%P") %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        <% else %>
+          <tr> <th colspan="99">No Badge Reviews pending....</th> </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<%= simple_form_for badge_plan,
+    url: school_studio_progress_user_badge_plan_path(current_school, current_studio, badge_plan.user, badge_plan) do |f| %>
+
+  <%= f.association :plan_template, include_blank: false,
+      collection: badge_plan.available_plan_templates,
+      label: "What template would you like to use?" %>
+
+  <% if badge_plan.studio_uses_time_based_badge_plans %>
+    <%= f.input :number_of_years, as: :select, include_blank: false, default: 3, collection: [
+        ["1 Year Total", 1],
+        ["2 Year Total", 2],
+        ["3 Year Total", 3],
+        ["4 Year Total", 4],
+        ["5 Year Total", 5],
+      ], label: "How many years will you take to complete this plan?" %>
+
+    <%= f.association :start_year, include_blank: false,
+        collection: current_studio.years.chronological, label_method: :dates_to_s,
+        label: "What was your first year in the studio?" %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= f.button :submit, "Save Badge Plan", class: "button" %>
+  </div>
+<% end %>

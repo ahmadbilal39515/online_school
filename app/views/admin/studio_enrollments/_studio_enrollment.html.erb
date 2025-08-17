@@ -1,0 +1,26 @@
+<div id="<%= dom_id studio_enrollment %>" class="studio_enrollment resource">
+  <div class="resource-info">
+    <div class="title">
+      <%= studio_enrollment.studio_name %>
+    </div>
+
+    <div class="small grey">
+      <% if studio_enrollment.start_date %>
+        <%= studio_enrollment.start_date.strftime("%b %e, %Y") %>
+      <% end %>
+
+      <% if studio_enrollment.end_date %>
+        to <%= studio_enrollment.end_date.strftime("%b %e, %Y") %>
+      <% end %>
+
+      <div class="actions">
+        <%= link_to "Edit",
+            edit_school_studio_admin_user_studio_enrollment_path(current_school, current_studio, studio_enrollment.user, studio_enrollment),
+            remote: true %>
+        <%= link_to "Remove",
+            school_studio_admin_user_studio_enrollment_path(current_school, current_studio, studio_enrollment.user, studio_enrollment),
+            method: :delete, remote: true, class: "ml" %>
+      </div>
+    </div>
+  </div>
+</div>

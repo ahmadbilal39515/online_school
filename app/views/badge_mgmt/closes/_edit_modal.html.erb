@@ -1,0 +1,18 @@
+<div class="modal fade wide" id="edit_modal_form_for_close_<%= close.id %>_modal" tabindex="-1" role="dialog" aria-labelledby="edit_modal_form_for_close_<%= close.id %>_modal_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h5>Edit Close</h5>
+        <%= render "tracking/closes/form",
+            form_action: [current_school, current_studio, :badge_mgmt, close.badge, close.milestone, close],
+            challengeable: close,
+            form_namespace: "form_for_close_#{close.id}",
+            modal: true,
+            remote: true %>
+      </div>
+    </div>
+  </div>
+</div>

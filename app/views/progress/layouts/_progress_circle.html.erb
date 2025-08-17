@@ -1,0 +1,16 @@
+<div class="progress-circle <%= 'completed' if progress == 100 %> <%= 'not-yet-started' if progress == 0 %> <%= 'clickable' if local_assigns[:clickable] %>" data-toggle="tooltip" data-delay='{ "show": 500, "hide": 100 }' data-placement="top" title="<%= local_assigns[:tooltip_title] %>">
+  <svg class="circle" viewBox="0 0 32 32">
+    <circle class="bg" r="15.9154943092" cx="16" cy="16" stroke-width="3" fill="none"></circle>
+    <circle class="progress" r="15.9154943092" cx="16" cy="16" transform="rotate(-90, 16, 16)" stroke-width="3" fill="none" stroke-dasharray="100" stroke-dashoffset="<%= 100 - progress %>"></circle>
+  </svg>
+
+  <div class="progress-circle--content">
+    <% if progress == 100 %>
+      <i data-feather="check" stroke-width="4"></i>
+    <% elsif progress == 0 %>
+      <i data-feather="arrow-down" stroke-width="4"></i>
+    <% else %>
+      <%= progress %>%
+    <% end %>
+  </div>
+</div>

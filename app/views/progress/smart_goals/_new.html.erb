@@ -1,0 +1,54 @@
+<div id="new_smart_goal" class="smart-goal" data-controller="smart-goal">
+  <%= simple_form_for :smart_goal,
+      url: [current_school, current_studio, :progress, smart_goal.initiator, :smart_goals],
+      remote: true do |f| %>
+
+      <%= f.input :due_date, as: :hidden,
+          input_html: { value: smart_goal.expected_due_date }  %>
+
+      <div class="smart-goal-inner-wrapper">
+        <div class="smart-goal-circle" data-target="smart-goal.circle">
+          <h2><%= smart_goal.category_name %></h2>
+          <div class="info-small">
+            Choose a method for achieving the goal <%= fa_icon "arrow-right" %>
+          </div>
+          <div class="dropdown">
+            <a class="" href="#" role="button" id="new_smart_goal_dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <%= fa_icon "chevron-circle-down" %>
+            </a>
+
+            <div class="dropdown-menu" aria-labelledby="new_smart_goal_dropdown">
+              <%= link_to "Delete SMART Goal",
+                  "", class: "dropdown-item", data: { action: "click->smart-goal#remove" } %>
+            </div>
+          </div> <!-- end dropdown -->
+        </div>
+
+        <div class="ui-cards">
+          <div class="ui-card solid-style">
+            <div class="ui-card-header">
+              <h2>Goal</h2>
+            </div>
+
+            <div class="ui-card-body">
+              <%= f.input :smart_method_id, as: :select, collection: smart_goal.category_smart_methods.active,
+                  prompt: "Select one",
+                  input_html: { data: {
+                    action: "smart-goal#smartMethodChange",
+                    target: "smart-goal.smartMethodInput" }
+                  } %>
+            </div>
+          </div> <!-- end ui-card -->
+
+          <div class="ui-card solid-style">
+            <div class="ui-card-header">
+              <h2>Accomplishment</h2>
+            </div>
+
+            <div class="ui-card-body">
+            </div>
+          </div> <!-- end ui-card -->
+        </div> <!-- end ui-cards -->
+      </div> <!-- end smart-goal-inner-wrapper -->
+  <% end %>
+</div>

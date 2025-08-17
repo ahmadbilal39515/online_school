@@ -1,0 +1,52 @@
+<article id="<%= dom_id close.challenge %>" class="badge-task launch-task">
+  <a class="absolute-link" href="<%= school_studio_progress_user_challenge_path(current_school, current_studio, @badge_facade.user, close) %>"></a>
+  
+  <div class="main">
+    <span class="badge-task-status">
+      <div class="check-circle <%= @badge_facade.submission_status_for(close) %>">
+        <%= icon_for_challenge_status(@badge_facade.submission_status_for(close)) %>
+      </div>
+    </span>
+    <div class="name">
+      <%= close.name %>
+    </div>
+  </div>
+
+  <div class="secondary">
+    <div class="pills">
+      <% if close.quick_link.present? %>
+        <%= render "progress/challenges/defaults/quick_link_pill", challenge: close.challenge, sm: true %>
+      <% end %>
+
+      <% if close.student_scheduled? %>
+        <span class="pill sm student-scheduled">Self-scheduled</span>
+      <% end %>
+
+      <% if close.not_yet_scheduled? %>
+        <span class="pill sm not_yet_scheduled">Not yet scheduled</span>
+      <% end %>
+
+      <% if close.optional? %>
+        <span class="pill sm optional">Optional</span>
+      <% end %>
+
+      <% if close.draft? %>
+        <span class="pill sm draft">Draft</span>
+      <% end %>
+
+      <% if can_show_points?(@badge_facade.submission_for(close)) %>
+        <%= render "progress/challenges/defaults/points_pill",
+            submission: @badge_facade.submission_for(close),
+            challengeable: close, sm: true %>
+      <% end %>
+
+      <% if close.due_date_for(@badge_facade.user) %>
+        <span class="pill sm date"><%= close.due_date_for(@badge_facade.user).strftime("%l:%M%P on %b %e, %Y") %></span>
+      <% end %>
+    </div>
+
+    <span class="actions">
+      <!-- Add any future Close-specific actions here -->
+    </span>
+  </div>
+</article>

@@ -1,0 +1,20 @@
+<div class="info-bubble">
+  <p class="bold yellow">
+    These <%= current_school.attendee_plural %> haven't completed this challenge:
+  </p>
+
+  <ul>
+    <% students_without_submissions.each do |student| %>
+      <li><%= student.name %></li>
+    <% end %>
+  </ul>
+
+  <div class="avatar-group">
+    <% students_without_submissions.each do |student| %>
+      <div class="avatar-wrapper sm">
+        <%= image_tag avatar_url(student), class: "avatar sm",
+            data: { toggle: "tooltip", placement: "top", title: student.first_name } %>
+      </div>
+    <% end %>
+  </div>
+</div>

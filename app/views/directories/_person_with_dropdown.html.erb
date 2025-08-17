@@ -1,0 +1,22 @@
+<div class="person-wrapper">
+  <div class="person dropdown with-path-menu">
+    <div class="dropdown-toggle <%= 'pointer-events-none' if current_user.mentor? %>" href="#" role="button" data-toggle="dropdown" data-flip="false" aria-haspopup="true" aria-expanded="false" data-offset="6, 6">
+      <%= image_tag avatar_url(user), class: "avatar card-img" %>
+    </div>
+
+    <% if !current_user.mentor? %>
+      <%= render "directories/studios/user_dropdown", user: user %>
+    <% end %>
+  </div>
+
+  <% if local_assigns[:navigator].present? && local_assigns[:user].present? &&
+    ( current_user.student? || current_user.admin_role? ||
+      ( current_user.mentor? && current_user.mentees.size > 1 ) ) %>
+      <%= render "progress/layouts/people_navigator_pill",
+          user: user,
+          people: local_assigns[:people],
+          options: local_assigns[:options] %>
+  <% else %>
+    <p class="name"><%= user.first_name %></p>
+  <% end %>
+</div>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <style>
+      body {
+        background-color: #f6f9fb;
+        font-family: "Graphik", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      }
+
+      .body-wrapper {
+        padding: 24px;
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #f6f9fb;
+      }
+
+      .box {
+        text-align: left;
+        border: 1px solid #dddddd;
+        border-top: 3px solid #3498db;
+        padding: 30px;
+        background: white;
+        border-radius: 4px;
+      }
+
+      .grey {
+        color: #525f7f;
+      }
+
+      .box p:first-child { margin-top: 0; }
+      .box p:last-child { margin-bottom: 0; }
+
+      .person {
+        margin-bottom: 16px;
+        color: #525f7f;
+      }
+
+      .avatar {
+        border-radius: 50%;
+        height: 1.5rem;
+        width: 1.5rem;
+        object-fit: cover;
+        vertical-align: middle;
+        margin-right: 0.5rem;
+      }
+
+      .button {
+        font-weight: 500;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        background-color: #3498db;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        display: inline-block;
+        white-space: normal;
+        border-radius: 4px;
+        text-transform: capitalize;
+        border: 1px solid #3498db;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="body-wrapper">
+      <%= yield %>
+    </div>
+  </body>
+</html>

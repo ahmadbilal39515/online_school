@@ -1,0 +1,6 @@
+<% if badge && badge.image.attached? %>
+  <%= image_tag badge.image.variant(resize: "150x150^") %>
+<% else %>
+  <%= render "progress/badges/img_placehoder",
+      badge_name: badge.present? ? badge.name.truncate(19) : "Placeholder" %>
+<% end %>

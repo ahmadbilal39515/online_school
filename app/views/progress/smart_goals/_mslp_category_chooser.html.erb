@@ -1,0 +1,17 @@
+<div id="mslp_smart_goal_chooser" data-controller="smart-goal" data-target="smart-goal.categoryChooser">
+  <%= simple_form_for :smart_goal_row,
+      url: [:new, current_school, current_studio, :progress, user, :mslp_smart_goals_row],
+      method: :get, remote: true do |f| %>
+
+    <%= f.input :category_id, as: :select, collection: current_studio.available_smart_method_categories.uniq,
+        label: "Set a new goal",
+        prompt: "Choose category",
+        input_html: { data: {
+          action: "smart-goal#categoryChange",
+          target: "smart-goal.categoryInput" }
+        } %>
+
+    <%= f.input :date, as: :hidden,
+        input_html: { value: date }  %>
+  <% end %>
+</div> <!-- end data-controller -->

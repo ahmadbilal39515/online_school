@@ -1,0 +1,17 @@
+<%= simple_form_for [current_school, current_studio, :badge_mgmt, @plan_template] do |f| %>
+  <%= f.input :name %>
+
+  <%= f.input :badge_size,
+      as: :select,
+      label: "What size do you want to use for badge icons in your badge plan?",
+      collection: [
+        ["Small", "sm"],
+        ["Large (allows for custom badge images)", "lg"]
+      ],
+      include_blank: false %>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", [current_school, current_studio, :badge_mgmt, :plan_templates], class: "button button-border" %>
+    <%= f.button :submit, class: "button" %>
+  </div>
+<% end %>

@@ -1,0 +1,3 @@
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();
+$('#<%= dom_id @answer %>').replaceWith("<%= j render 'surveys/answers/discarded_answer', answer: @answer %>");

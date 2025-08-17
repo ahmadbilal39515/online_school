@@ -1,0 +1,8 @@
+<span class="triggerer"><%= notification.triggerer_first_name %></span>
+commented on
+<% if notification.notifiable_host == current_user %>
+  your
+<% else %>
+  <%= possessive notification.notifiable_host_first_name %>
+<% end %>
+<span class="notifiable"><%= notification.notifiable_parent_name %></span>

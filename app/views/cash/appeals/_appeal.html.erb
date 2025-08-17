@@ -1,0 +1,37 @@
+<div class="appeal summary">
+  <h5 class="grey mb-2">Appeal</h5>
+
+  <div class="pill <%= appeal.status %>">
+    <%= appeal.status.humanize %>
+  </div>
+
+  <div class="info-bubble grey">
+    <p>
+      <%= appeal.user_first_name %> appealed on
+      <%= appeal.created_at.strftime("%b %e, %Y at %l:%M%P") %>
+    </p>
+
+    <% if appeal.comment.present? %>
+      <p class="comment">
+        <span class="eagle-dot"></span>
+        <%= appeal.comment %>
+      </p>
+    <% end %>
+  </div>
+
+  <% if appeal.reviewed? %>
+    <div class="info-bubble grey">
+      <p>
+        <%= appeal.reviewer_first_name %> reviewed on
+        <%= appeal.status_changed_at.strftime("%b %e, %Y at %l:%M%P") %>
+      </p>
+
+      <% if appeal.review_comment.present? %>
+        <p class="comment">
+          <span class="eagle-dot"></span>
+          <%= appeal.review_comment %>
+        </p>
+      <% end %>
+    </div>
+  <% end %>
+</div>

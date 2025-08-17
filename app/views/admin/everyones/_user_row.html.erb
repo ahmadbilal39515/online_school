@@ -1,0 +1,27 @@
+<tr>
+  <th scope="row"> <%= user.first_name %> </th>
+  <td> <%= user.last_name %> </td>
+  <td class="semi-compact-cell"> <%= user.email %> </td>
+  <td> <%= user.computed_user_type %> </td>
+  <td><%= user&.main_school_name.presence || "N/A" %></td>
+  <td>
+    <%= user.computed_primary_studio if user.student? %>
+  </td>
+  <td>
+    <div class="more-menu">
+      <div class="dropdown show">
+        <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <%= fa_icon "ellipsis-h" %>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right">
+          <% if can? :destroy, user %>
+            <%= link_to archives_action(user),
+                school_studio_admin_user_path(current_school, current_studio, user),
+                method: :delete,
+                class: "dropdown-item" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </td>
+</tr>

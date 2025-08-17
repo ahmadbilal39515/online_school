@@ -1,0 +1,20 @@
+<div class="modal-footer left">
+  <div class="content w-100 left">
+    <%= simple_form_for appeal,
+        url: school_studio_cash_appeal_reviews_path(current_school, current_studio, appeal),
+        method: :post,
+        html: { class: "left" } do |f| %>
+
+        <h6 class="mb-0">Review appeal</h6>
+        <p class="hint mb-3">Approving this appeal will revert the original transaction.</p>
+        <%= f.input :status, as: :radio_buttons,
+            label: false,
+            collection: [["Approve appeal", "approved"], ["Deny appeal", "denied"]],
+            required: true %>
+        <%= f.input :review_comment, as: :string,
+            label: "Comment (optional)",
+            input_html: { autocomplete: "off" } %>
+        <%= f.submit "Submit", class: "button" %>
+    <% end %>
+  </div>
+</div>

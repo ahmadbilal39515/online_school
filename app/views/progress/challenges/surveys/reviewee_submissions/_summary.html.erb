@@ -1,0 +1,27 @@
+<div class="bubble reviewee-submission-summary <%= 'draft' if reviewee_submission.submission_id.nil? %>">
+  <div class="icon">
+    <i data-feather="aperture" stroke-width="2"></i>
+  </div>
+  <div class="content">
+    <p class="mb-0">
+      <% if current_user_scope? %>
+        You
+      <% else %>
+        <%= reviewee_submission.reviewer_first_name %>
+      <% end %>
+      wrote a review for <%= reviewee_submission.reviewee_name %>.
+    </p>
+
+    <div class="info-bits small mt-1">
+      <% if can? :edit, reviewee_submission %>
+        <div class="bit">
+          <div class="text">
+            <%= link_to "Edit Review",
+                [:edit, current_school, current_studio, :progress, reviewee_submission.reviewer, reviewee_submission.survey_task, reviewee_submission],
+                class: "grey small underline", remote: true %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

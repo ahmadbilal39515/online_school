@@ -1,0 +1,6 @@
+$(".tracker_blank_slate").hide();
+$(".tracker-table tbody").prepend("<%= j render 'progress/tracker/layouts/smart_goal_row', smart_goal_row: @smart_goal_row, smart_method: @smart_goal_row.smart_method, tracker: @tracker %>");
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();
+$("#mslp_smart_goal_chooser").replaceWith("<%= j render 'progress/smart_goals/mslp_category_chooser', user: @smart_goal_row.user, date: @smart_goal_row.date %>");
+$(document).trigger("js-items:reload");

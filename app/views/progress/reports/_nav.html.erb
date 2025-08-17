@@ -1,0 +1,23 @@
+<div class="box-nav">
+  <% if current_studio.uses_challenge_points %>
+    <%= link_to [current_school, current_studio, :progress, :reports, :studio_points, request.query_parameters],
+        class: "box #{ 'active' if url_include?('studio_points') }" do %>
+      Studio Points
+    <% end %>
+
+    <%= link_to [current_school, current_studio, :progress, :reports, :student_points, request.query_parameters],
+        class: "box #{ 'active' if url_include?('student_points') }" do %>
+      <%= current_school.attendee_singular.humanize %> Points
+    <% end %>
+  <% end %>
+
+  <%= link_to [current_school, current_studio, :progress, :reports, :studio_smart_goals, request.query_parameters],
+      class: "box #{ 'active' if url_include?('studio_smart_goals')  }" do %>
+    Studio SMART Goals
+  <% end %>
+
+  <%= link_to [current_school, current_studio, :progress, :reports, :student_smart_goals, request.query_parameters],
+      class: "box #{ 'active' if url_include?('student_smart_goals')  }" do %>
+    <%= current_school.attendee_singular.humanize %> SMART Goals
+  <% end %>
+</div>

@@ -1,0 +1,43 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h1> <%= @survey.name %> </h1>
+
+      <% if @survey.due_date.present? %>
+        <p>
+          <%= render "surveys/challenges/date", survey: @survey %>
+        </p>
+      <% end %>
+
+      <%= render "surveys/layouts/steps", survey: @survey %>
+
+      <div class="info-bubble yellow d-inline-block mt-3">
+        <div class="grey">
+          If there are any reviews you want to <span class="semi-bold yellow">filter out</span> of the results, click the corresponding “discard” link below.
+        </div>
+      </div>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back to all Surveys",
+          [current_school, current_studio, :surveys, :challenges],
+          class: "button button-border" %>
+      <%= link_to "Edit Challenge",
+          edit_school_studio_tracking_challenge_path(current_school, current_studio, @survey),
+          class: "button button-border nowrap" %>
+    </div>
+  </div>
+  <div class="box-body">
+
+    <%= render partial: "surveys/questions/question",
+        collection: @survey.questions,
+        as: :question,
+        locals: { discardable_answers: true } %>
+
+    <%= simple_form_for @survey,
+        url: school_studio_surveys_challenge_review_status_path(current_school, current_studio, @survey),
+        method: :post do |f| %>
+      <%= f.input :results_reviewed_at, as: :hidden, input_html: { value: Time.now } %>
+      <%= f.submit "#{ @survey.has_quality_scoring ? 'Finish Guide Review & Release Reviews to Quality Scoring' : 'Finish Guide Review & Publish Results' }", class: "button" %>
+    <% end %>
+  </div>
+</div>

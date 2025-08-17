@@ -1,0 +1,20 @@
+<h2>New <%= @bug_report.bug_type.titleize %></h2>
+
+<p><strong>Submitted by:</strong></p>
+<% if reporter_name(@bug_report).present? %>
+  <p>Name: <%= reporter_name(@bug_report) %></p>
+<% end %>
+
+<% if reporter_email(@bug_report).present? %>
+  <p>Email: <%= reporter_email(@bug_report) %></p>
+<% end %>
+
+<p><strong>Description:</strong></p>
+<p><%= simple_format(@bug_report.description) %></p>
+
+<p><strong>Submitted from URL:</strong> <%= @bug_report.url %></p>
+
+<% if @bug_report.screenshot.attached? %>
+  <p><strong>Screenshot:</strong></p>
+  <%= image_tag url_for(@bug_report.screenshot), style: "max-width: 400px;" %>
+<% end %>

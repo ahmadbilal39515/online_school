@@ -1,0 +1,9 @@
+<div class="sidebar <%= 'hid' if yield(:no_sidebar).present? || current_user.mentor? || accessible_studios.empty? %>">
+  <% if current_user.student? %>
+    <%= render "layouts/sidebar/student" %>
+  <% end %>
+
+  <% if current_user.admin_role? %>
+    <%= render "layouts/sidebar/admin" %>
+  <% end %>
+</div>

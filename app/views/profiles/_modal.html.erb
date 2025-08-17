@@ -1,0 +1,41 @@
+<div id="<%= dom_id user %>_profile_modal" class="modal remote-modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="<%= dom_id user %>_profile_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body center">
+
+        <%= image_tag avatar_url(user, size: "192x192^"), class: "avatar xl d-block mx-auto mb-2" %>
+        <h4 class="bold mb-0">
+          <%= user.name %>
+        </h4>
+
+        <div class="separation-top">
+          <p class="grey mb-1">
+            <% if user.student? %>
+              <%= current_school.attendee_singular.humanize %>
+            <% else %>
+              <%= user.role.humanize %>
+            <% end %>
+          </p>
+          <p class="grey mb-1">
+            <%= user.email %>
+          </p>
+          <% if user.birth_date.present? %>
+            <p class="grey mb-0">
+              🎂 <%= user.birth_date.strftime("%b %e") %>
+            </p>
+          <% end %>
+        </div>
+
+        <div class="separation-top">
+          <% if user.about.present? %>
+            <h6>About me</h6>
+            <div class="trix-content grey">
+              <%= user.about.html_safe %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

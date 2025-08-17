@@ -1,0 +1,6 @@
+<tr class="nested-fields requirements">
+  <th scope="row"><%= f.association :category, label: false,
+      required: true, collection: current_studio.categories.active %></th>
+  <td><%= f.input :number_of_badges, label: false %></td>
+  <td><%= link_to_remove_association fa_icon("times"), f %></td>
+</tr>

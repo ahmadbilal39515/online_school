@@ -1,0 +1,14 @@
+<div class="milestones sortable">
+  <%= render badge.active_milestones %>
+</div>
+
+<div class="box-footer milestone-buttons">
+  <div id="new_milestone_collapsable" data-controller="collapsable-form" data-action="collapse->collapsable-form#collapse">
+    <a href="#" class="button" data-target="collapsable-form.button" data-action="click->collapsable-form#expand">
+      Add milestone
+    </a>
+    <div data-target="collapsable-form.content" class="hidden">
+      <%= render "badge_mgmt/milestones/form", milestone: badge.milestones.build %>
+    </div>
+  </div>
+</div>

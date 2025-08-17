@@ -1,0 +1,5 @@
+<div class="bit" data-toggle="tooltip" data-placement="top" title="Earned weekly points over Target weekly points">
+  <div class="points-pill big blue">
+    <span class="weekly-earned-points-total"><%= @tracker.points_for(points_type: 'earned') %></span>/<span class="weekly-target-points-total"><%= @tracker.points_for(points_type: 'target') %></span>pts
+  </div>
+</div>

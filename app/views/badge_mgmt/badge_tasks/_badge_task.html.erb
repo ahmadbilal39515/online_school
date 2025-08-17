@@ -1,0 +1,134 @@
+<article id="<%= dom_id badge_task.challenge %>" class="badge-task"
+  data-resource-id="<%= badge_task.random_id %>"
+  data-due-date="<%= badge_task.due_date %>"
+  data-position="<%= milestone_challenge_position(badge_task) %>"
+  data-position-action="<%= school_studio_badge_mgmt_badge_milestone_badge_task_path(current_school, current_studio, badge_task.badge, badge_task.milestone, badge_task) %>">
+  <%= link_to school_studio_tracking_challenge_path(current_school, current_studio, badge_task.challenge),
+      class: "absolute-link" do %>
+  <% end %>
+
+  <div class="main">
+    <span class="drag-handle"><%= fa_icon "bars" %></span>
+    <% if Flipper.enabled?(:launch_module, current_school) %>
+      <div class="pill sm badge-task">
+        Challenge
+      </div>
+    <% end %>
+    <div class="name">
+      <%= badge_task.name %>
+    </div>
+  </div>
+  <div class="secondary">
+    <div class="pills">
+      <% if badge_task.quick_link.present? %>
+        <%= render "progress/challenges/defaults/quick_link_pill", challenge: badge_task.challenge, sm: true %>
+      <% end %>
+      <% if badge_task.submissions.size > 0 %>
+        <div class="pill sm green">
+          <%= badge_task.submissions.size %> Completed
+        </div>
+      <% end %>
+      <% if badge_task.student_scheduled? %>
+        <span class="pill sm student-scheduled">Self-scheduled</span>
+      <% end %>
+      <% if badge_task.not_yet_scheduled? %>
+        <span class="pill sm not_yet_scheduled">Not yet scheduled</span>
+      <% end %>
+      <% if badge_task.optional? %>
+        <span class="pill sm optional">Optional</span>
+      <% end %>
+      <% if badge_task.guide_notes.present? %>
+        <span class="pill sm guide-notes">Guide Notes</span>
+      <% end %>
+      <% if badge_task.mentor_notes.present? %>
+        <span class="pill sm mentor-notes">Mentor Notes</span>
+      <% end %>
+      <% if badge_task.draft? %>
+        <span class="pill sm draft">Draft</span>
+      <% end %>
+      <% if badge_task.is_rateable %>
+        <span class="pill sm yellow">
+          <i data-feather="star" stroke-width="3"></i>
+          <%= badge_task.avg_rating.present? ? badge_task.avg_rating.round(1) : "Feedback" %>
+        </span>
+      <% end %>
+      <% if current_studio.uses_challenge_points && badge_task.can_have_points_claimed && (badge_task.points_target.presence || 0) > 0 %>
+        <div class="pill sm">
+          <%= badge_task.points_target %>pts
+        </div>
+      <% end %>
+      <% if badge_task.due_date %>
+        <span class="pill sm date"><%= badge_task.due_date.strftime("%l:%M%P on %b %e, %Y") %></span>
+      <% end %>
+      <% if badge_task.challenge.scheduled_day %>
+        <span class="pill sm"><%= "Day #{badge_task.challenge.scheduled_day}"  %></span>
+      <% end %>
+    </div>
+    <% disabled = disable_for_non_admin?(current_user) %>
+    <% unless local_assigns[:bare_bones] %>
+      <div class="more-menu ml-2">
+        <div class="dropdown show">
+          <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <%= fa_icon "ellipsis-h" %>
+          </a>
+
+          <div class="dropdown-menu dropdown-menu-right">
+            <% if disabled %>
+              <span class="dropdown-item text-muted disabled">Edit</span>
+              <span class="dropdown-item text-muted disabled">Copy</span>
+              <% if badge_task.due_date.present? %>
+                <span class="dropdown-item text-muted disabled">Copy to same time next week</span>
+              <% end %>
+              <% if badge_task.published? %>
+                <span class="dropdown-item text-muted disabled">Set to draft</span>
+              <% end %>
+              <% if badge_task.draft? %>
+                <span class="dropdown-item text-muted disabled">Publish</span>
+              <% end %>
+              <div class="dropdown-divider"></div>
+              <span class="dropdown-item text-muted disabled">Delete</span>
+            <% else %>
+              <%= link_to "Edit",
+                  [:edit, current_school, current_studio, :badge_mgmt, badge_task.badge, badge_task.milestone, badge_task],
+                  class: "dropdown-item", remote: true %>
+
+              <%= link_to "Copy",
+                  [:new, current_school, current_studio, :tracking, badge_task.challenge, :copy, redirect: "badge"],
+                  class: "dropdown-item" %>
+
+              <% if badge_task.due_date.present? %>
+                <%= simple_form_for badge_task.challenge,
+                    url: [current_school, current_studio, :tracking, badge_task.challenge, :copy],
+                    method: :post do |f| %>
+                  <%= f.input :due_date, as: :hidden, input_html: { value: (badge_task.due_date + 1.week) } %>
+                  <%= f.input :redirect, as: :hidden, input_html: { value: "badge" } %>
+                  <%= f.submit "Copy to same time next week", class: "dropdown-item" %>
+                <% end %>
+              <% end %>
+
+              <% if badge_task.published? %>
+                <%= link_to "Set to draft",
+                    school_studio_tracking_challenge_status_path(current_school, current_studio, badge_task, challenge: { status: "draft" }, partial: "badge"),
+                    method: :post, remote: true, class: "dropdown-item" %>
+              <% end %>
+
+              <% if badge_task.draft? %>
+                <%= link_to "Publish",
+                    school_studio_tracking_challenge_status_path(current_school, current_studio, badge_task, challenge: { status: "published" }, partial: "badge"),
+                    method: :post, remote: true, class: "dropdown-item" %>
+              <% end %>
+
+              <div class="dropdown-divider"></div>
+              <%= link_to "Delete", "#", class: "dropdown-item",
+                  data: { toggle: "modal", target: "#confirm_delete_modal_for_#{dom_id badge_task.challenge}" } %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% unless local_assigns[:bare_bones] %>
+    <%= render "tracking/challenges/confirm_delete_modal", challenge: badge_task.challenge %>
+  <% end %>
+</article>

@@ -1,0 +1,103 @@
+.chosen-container-multi .chosen-choices {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 5px;
+  width: 100%;
+  height: auto;
+  border: 0;
+  background-color: #fff;
+  background-image: none;
+  cursor: text;
+  font-size: 1rem;
+}
+
+.chosen-container-active .chosen-choices {
+  box-shadow: none;
+}
+
+.chosen-container .chosen-drop {
+  position: absolute;
+  top: 100%;
+  z-index: 1010;
+  width: 100%;
+  border: 0;
+  background: #fff;
+  border-radius: 4px;
+  border: 0;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(136, 152, 170, 0.1), 0 15px 35px 0 rgba(49, 49, 93, 0.1), 0 5px 15px 0 rgba(0, 0, 0, 0.08);
+  clip: rect(0, 0, 0, 0);
+  -webkit-clip-path: inset(100% 100%);
+  clip-path: inset(100% 100%);
+}
+
+.chosen-container .chosen-results {
+  color: $grey;
+  color: $grey;
+  font-size: 0.9rem;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0 4px 4px 0;
+  padding: 0 0 0 4px;
+  max-height: 240px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chosen-container .chosen-results li {
+  display: none;
+  margin: 0;
+  padding: 8px 9px;
+  list-style: none;
+  line-height: 15px;
+  word-wrap: break-word;
+  -webkit-touch-callout: none;
+}
+
+.chosen-container .chosen-results li.highlighted {
+    background-color: $bg-grey;
+    background-image: none;
+    color: $black;
+}
+
+.chosen-container-multi .chosen-choices li.search-choice {
+  position: relative;
+  margin: 3px 5px 3px 0;
+  padding: 5px 35px 5px 16px;
+  border: 1px solid #aaa;
+  border: 1px solid #e5e5e5;
+  background-color: #f7f7f7;
+  border-radius: 4px;
+  max-width: 100%;
+  background-image: none;
+  background-size: 100% 19px;
+  background-repeat: repeat-x;
+  background-clip: padding-box;
+  box-shadow: none;
+  color: $black;
+  font-size: 1rem;
+  cursor: default;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.chosen-container-multi .chosen-choices li.search-choice .search-choice-close {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 15px;
+  height: 20px;
+  margin-left: 5px;
+  margin-top: -10px;
+  background: image-url('delete.svg') 50% 50% no-repeat !important;
+}
+
+.chosen-container-multi .chosen-choices li.search-field input[type="text"] {
+  height: 34px;
+  line-height: 34px;
+  font-family: inherit;
+  color: rgba($grey, 0.35);
+}

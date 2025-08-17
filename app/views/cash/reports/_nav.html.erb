@@ -1,0 +1,11 @@
+<div class="box-nav">
+  <%= link_to [current_school, current_studio, :cash, :reports, :ask, request.query_parameters],
+      class: "box #{ 'active' if url_include?('asks') }" do %>
+    Asked vs. Asked of
+  <% end %>
+
+  <%= link_to [current_school, current_studio, :cash, :reports, :heatmap, request.query_parameters],
+      class: "box #{ 'active' if url_include?('heatmaps') }" do %>
+    Peer-to-Peer
+  <% end %>
+</div>

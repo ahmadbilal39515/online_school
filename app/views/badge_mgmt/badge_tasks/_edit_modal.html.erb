@@ -1,0 +1,18 @@
+<div class="modal fade wide remote-modal" id="edit_modal_<%= form_namespace %>_modal" tabindex="-1" role="dialog" aria-labelledby="edit_modal_<%= form_namespace %>_modal_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h5>Edit Badge Challenge</h5>
+        <%= render "tracking/badge_tasks/form",
+            form_action: [current_school, current_studio, :badge_mgmt, @badge_task.badge, @badge_task.milestone, @badge_task],
+            challengeable: @badge_task,
+            form_namespace: form_namespace,
+            modal: true,
+            remote: true %>
+      </div>
+    </div>
+  </div>
+</div>

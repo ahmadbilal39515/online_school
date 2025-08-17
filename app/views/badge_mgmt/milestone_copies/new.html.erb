@@ -1,0 +1,46 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>Copy Milestone: <%= @milestone.name %></h2>
+      <p>
+        Copying a milestone will copy the milestone and all challenges to a new milestone.
+      </p>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <%= simple_form_for @milestone,
+        url: [current_school, current_studio, :badge_mgmt, @milestone.badge, @milestone, :copy],
+        method: :post do |f| %>
+
+      <%= f.input :name, as: :string,
+          label: "Name of new milestone",
+          input_html: {
+            autocomplete: :off,
+            value: "Copy of #{@milestone.name}"
+          } %>
+
+      <div data-controller="dynamic-select">
+        <%= f.input :studio_id, as: :select,
+            label: "Copy to:", include_blank: false,
+            collection: accessible_studios,
+            input_html: { data: { target: "dynamic-select.parent", action: "change->dynamic-select#update" } } %>
+
+        <%= f.input :badge_id, as: :grouped_select, required: true,
+            label: false,
+            collection: accessible_studios,
+            group_method: :active_and_draft_badges_alphabetically,
+            group_label_method: :id,
+            label_method: :name,
+            input_html: { data: { target: "dynamic-select.child" } } %>
+      </div>
+
+      <div class="form-actions">
+        <%= link_to "Cancel",
+            :back,
+            class: "button button-border" %>
+        <%= f.submit "Copy", class: "button" %>
+      </div>
+    <% end %>
+  </div>
+</div>

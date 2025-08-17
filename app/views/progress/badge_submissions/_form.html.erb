@@ -1,0 +1,16 @@
+<%= simple_form_for badge_submission,
+    url: [current_school, current_studio, :progress, badge_submission.user, badge_submission.badge, :submission],
+    data: { behavior: "autosave" },
+    remote: true do |f| %>
+
+    <%= f.input :content, as: :hidden %>
+
+    <div class="trix-wrapper">
+      <trix-editor input="badge_submission_content" class="trix-content"
+        placeholder="Write away..."></trix-editor>
+    </div>
+
+  <div class="form-actions mt-4">
+    <%= f.submit "Post work", class: "button" %>
+  </div>
+<% end %>

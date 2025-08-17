@@ -1,0 +1,5 @@
+<div id="js-submission-creation-wrapper">
+  <div id="new_submission_for_challenge_<%= @challenge_facade.challenge_random_id %>">
+    <%= render 'progress/submissions/form', submission: @challenge_facade.new_submission %>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<%= render "progress/layouts/nav", user: @challenge_facade.user %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <%= render "directories/person_with_dropdown", user: @challenge_facade.user, navigator: true %>
+
+        <div class="card-content">
+          <h1> <%= @challenge_facade.challengeable_name %> </h1>
+
+          <% if @challenge_facade.due_date_for_user.present? %>
+            <p>
+              <i data-feather="clock"></i>
+
+              <%= link_to school_studio_progress_user_tracker_weekly_path(current_school, current_studio, date: @challenge_facade.due_date_for_user.to_date),
+                  class: "link" do %>
+                <span class="show-on-desktop">Due on <%= @challenge_facade.due_date_for_user.strftime("%A %b %e, %Y by %l:%M%P") %></span>
+                <span class="show-on-mobile"><%= @challenge_facade.due_date_for_user.strftime("%l:%M%P, %a %b %e") %></span>
+              <% end %>
+            </p>
+          <% end %>
+
+          <%= render "progress/challenges/defaults/info_bits" %>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+
+    <div class="box-header-actions">
+      <% if current_user.admin_role? %>
+        <%= link_to "Go to Guide View",
+            school_studio_surveys_challenge_path(current_school, current_studio, @challenge_facade.challenge),
+            class: "button button-border" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if @challenge_facade.challengeable_description.present? %>
+      <div class="trix-content">
+        <%= @challenge_facade.challengeable_description.html_safe %>
+      </div>
+    <% end %>
+
+    <% if current_studio.uses_challenge_points && 
+          @challenge_facade.challengeable_points_instructions.present? %>
+      <h2 class="subtitle with-separator"> <span>Points Instructions</span> </h2>
+      <div class="trix-content">
+        <%= @challenge_facade.challengeable_points_instructions.html_safe %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @challenge_facade.assigned_to_user && ( current_user_scope? || current_user.admin_role? ) %>
+    <%= render "progress/challenges/surveys/submissions/body" %>
+  <% end %>
+</div>

@@ -1,0 +1,64 @@
+<div id="<%= dom_id submission %>" class="post">
+  <div class="person">
+    <%= link_to image_tag(avatar_url(submission.user), class: "avatar sm"),
+        [current_school, current_studio, :progress, submission.user, submission.challenge] %>
+    <p class="name"><%= submission.user_first_name %></p>
+  </div>
+
+  <div class="content">
+    <div class="trix-content">
+      <%= submission.content.html_safe %>
+    </div>
+
+    <div class="info-bits small">
+      <% if !can_show_points?(submission) %>
+        <div class="bit">
+          <%= render "progress/submissions/status", submission: submission %>
+        </div>
+      <% end %>
+
+      <% if can_show_points?(submission) %>
+        <div class="bit">
+          <%= render "progress/challenges/defaults/points_pill",
+              submission: submission %>
+        </div>
+      <% end %>
+
+      <% if submission.challenge_number_of_peer_approvals_required > 0 %>
+        <div class="bit">
+          <% if submission.peer_reviews.present? %>
+            <%= render "progress/peer_reviews/summary", reviewable: submission %>
+          <% else %>
+            No peer reviews yet
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if @challenge_facade && @challenge_facade.comments_for_host(submission.user).present? %>
+        <div class="bit">
+          <span class="pill purple">
+            <%= pluralize(@challenge_facade.comments_for_host(submission.user).size, "comment") %>
+          </span>
+        </div>
+      <% end %>
+
+      <% if submission.rating %>
+        <div class="bit">
+          <%= render "ratings/info_bit", rating: submission.rating %>
+        </div>
+      <% end %>
+
+      <div class="bit">
+        <div class="text nowrap">
+          Submitted <span class="local-time-wrapper"><%= local_time_ago submission.created_at %></span>
+        </div>
+      </div>
+
+      <% if submission.edited? %>
+        <div class="bit">
+          <%= render "versions/dropdown", item: submission %>
+        </div>
+      <% end %>
+    </div> <!-- end info bits -->
+  </div>
+</div>

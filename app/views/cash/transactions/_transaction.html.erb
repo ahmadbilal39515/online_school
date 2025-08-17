@@ -1,0 +1,22 @@
+<article class="transaction summary">
+  <div class="main-content">
+    <%= image_tag(avatar_url(transaction.from), class: "avatar sm d-inline-block") %>
+    <span class="name"><%= transaction.from_first_name %></span>
+    <span class="action"><%= cash_transaction_ocassion_to_action(transaction.occasion) %></span>
+    <%= image_tag(avatar_url(transaction.to), class: "avatar sm d-inline-block") %>
+    <span class="name"><%= transaction.to_first_name %></span>
+    for
+    <span class="amount"><%= prettify_amount(transaction.amount) %></span>
+    for
+    <span class="description"><%= transaction.for_description %></span>
+    on
+    <span class="date nowrap"><%= transaction.created_at.strftime("%b %e, %Y at %l:%M%P") %></span>.
+
+    <% if local_assigns[:with_comment] && transaction.comment.present? %>
+      <p class="comment">
+        <span class="eagle-dot"></span>
+        <%= transaction.comment %>
+      </p>
+    <% end %>
+  </div>
+</article>

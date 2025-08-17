@@ -1,0 +1,13 @@
+<div class="footer-wrapper">
+  <footer>
+    <div class="container">
+      ©<span id="footerYear"> <%= Time.now.year %> </span> Acton Journey Tracker all rights reserved
+       <br><a href="#" data-toggle="modal" data-target="#bug_report_modal">
+      Message Tech Support
+    </a>
+    </div>
+   
+  </footer>
+</div>
+
+<%= render "bug_reports/bug_report_modal" %>

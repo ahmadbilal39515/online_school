@@ -1,0 +1,61 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <%= render "directories/person_with_dropdown", user: @post.creator %>
+
+        <div class="card-content">
+          <h1> <%= @post.title %> </h1>
+
+          <div class="info-bits">
+            <div class="bit">
+              <div class="text">
+                Posted
+                <span class="local-time-wrapper"><%= local_time_ago @post.created_at %></span>
+              </div>
+            </div>
+
+
+            <% if @post.edited? %>
+              <div class="bit">
+                <%= render "versions/dropdown", item: @post %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back", [current_school, current_studio, @post.post_board],
+          class: "button button-border" %>
+
+      <% if can? :edit, @post %>
+        <div class="dropdown show">
+          <a class="button button-border dropdown-toggle nowrap" href="#" role="button" id="edit_post_more_menu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            More
+          </a>
+
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="edit_post_more_menu">
+            <%= link_to "Edit",
+                [:edit, current_school, current_studio, @post],
+                class: "dropdown-item" %>
+            <%= link_to "Delete",
+                [current_school, current_studio, @post],
+                method: :delete,
+                class: "dropdown-item" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <div class="trix-content">
+      <%= @post.content.html_safe %>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <%= render "comments/box", commentable: @post, host: @post.creator %>
+</div>

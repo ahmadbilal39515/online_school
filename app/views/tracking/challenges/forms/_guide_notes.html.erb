@@ -1,0 +1,23 @@
+<div data-controller="collapse-switches">
+  <h2 class="subtitle with-separator">
+    <span class="d-inline-flex">
+      <span>Guide Notes</span>
+      <div class="custom-control custom-switch">
+        <%= check_box_tag "", "",
+            f.object.guide_notes.present?,
+            class: "custom-control-input",
+            id: form_input_custom_id(f.object, 'guide_notes_switch', local_assigns[:form_namespace]),
+            data: { target: "collapse-switches.switchInput", action: "click->collapse-switches#collapse" } %>
+        <label class="custom-control-label" for="<%= form_input_custom_id(f.object, 'guide_notes_switch', local_assigns[:form_namespace]) %>"></label>
+      </div>
+    </span>
+  </h2>
+
+  <div data-target="collapse-switches.collapsable">
+    <div class="trix-wrapper">
+      <%= f.input :guide_notes, as: :hidden %>
+      <trix-editor input="<%= form_input_custom_id(f.object, 'guide_notes', local_assigns[:form_namespace]) %>" class="trix-content"
+      placeholder="Write away..." data-behavior="undeleteable"></trix-editor>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<%= simple_form_for [current_school, current_studio, :progress, custom_due_date.user, custom_due_date.challenge, custom_due_date] do |f| %>
+
+  <input type="text" autofocus="autofocus" class="visually-hidden">
+
+  <%= render "tracking/challenges/forms/due_date_picker",
+      f: f, date_owner_options: false %>
+
+  <%= f.button :submit, value: "Schedule", class: "button mt-3" %>
+<% end %>

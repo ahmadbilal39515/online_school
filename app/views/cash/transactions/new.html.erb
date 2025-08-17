@@ -1,0 +1,33 @@
+<%= render "cash/layouts/nav" %>
+
+<div class="box">
+  <div class="box-body">
+    <div class="initiate-transaction">
+      <%= simple_form_for CashTransaction.new,
+          url: new_school_studio_cash_transaction_path(current_school, current_studio),
+          method: :get, remote: true,
+          html: { class: "transaction-form", data: {
+            controller: "cash-transaction-start" }
+          } do |f| %>
+        <div class="transaction-amount-wrapper" data-target="cash-transaction-start.amountWrapper">
+          <span class="currency">$</span>
+          <%= f.input :amount, as: :tel, label: false,
+              input_html: {
+                class: "input-transaction-amout-big",
+                autocomplete: "off",
+                data: {
+                  action: "keypress->cash-transaction-start#amountChange",
+                  target: "cash-transaction-start.amount"
+                }
+              } %>
+        </div>
+        <div class="button-group">
+          <%= f.button :submit, "Ask", class: "button big",
+              data: { action: "click->cash-transaction-start#submit" } %>
+          <%= f.button :submit, "Give", class: "button big",
+              data: { action: "click->cash-transaction-start#submit" } %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="box" data-controller="badges">
+  <div class="box-header">
+    <div class="content">
+      <%= render "progress/badges/summary" %>
+    </div>
+
+    <div class="box-header-actions">
+      <% if current_user.admin_role? %>
+        <%= link_to "Go to Guide View",
+            school_studio_badge_mgmt_badge_path(current_school, current_studio, @badge_facade.badge),
+            class: "button button-border" %>
+      <% end %>
+
+      <%= link_to "Back",
+          :back,
+          class: "button button-border" %>
+    </div>
+  </div>
+
+  <% if @badge_facade.badge_description.present? %>
+    <div class="box-body">
+      <div class="trix-content">
+        <%= @badge_facade.badge_description.html_safe %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @badge_facade.badge_milestones.present? %>
+    <div class="box-body no-padding with-separator-top">
+      <%= render @badge_facade.badge_milestones.active %>
+    </div>
+  <% end %>
+
+  <% if current_studio.uses_badge_planning %>
+    <div class="box-body with-separator-top">
+      <%= render "progress/badges/requirements" %>
+    
+      <div class="mt-5">
+        <%= render "progress/badges/approvals" %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="mt-4">
+  <%= render "comments/box",
+      commentable: @badge_facade.badge_assignment,
+      host: @badge_facade.user %>
+</div>

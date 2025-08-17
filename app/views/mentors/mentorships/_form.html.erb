@@ -1,0 +1,10 @@
+<%= simple_form_for :setup_mentorship,
+    url: [current_school, current_studio, :mentors, :mentorships],
+    method: :post do |f| %>
+
+  <%= f.input :mentor_nickname, label: "Mentor's Name", placeholder: "Bill Gates" %>
+
+  <%= f.button :submit,
+      "Add Mentor",
+      class: "button" %>
+<% end %>

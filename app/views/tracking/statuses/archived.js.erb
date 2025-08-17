@@ -1,0 +1,13 @@
+$("#<%= dom_id @challenge %>").fadeOut();
+
+<% if @challenge.type == "BadgeTask" %>
+  if ($('#<%= dom_id @challenge.milestone %>').length) {
+    $('#<%= dom_id @challenge %>').fadeOut("fast", function() {
+      $('#<%= dom_id @challenge %>').remove();
+      $('#<%= dom_id @challenge.milestone %>').find(".challenges-trigger--number").text($('#<%= dom_id @challenge.milestone %>').find("article.badge-task").length)
+    });
+  }
+<% end %>
+
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();

@@ -1,0 +1,27 @@
+<div id="studio_welcome_modal" class="modal wide remote-modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="studio_welcome_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body center">
+        <button type="button" class="close absolute" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <h3 class="mt-1 mb-2">
+          Your Studio is ready to go! 👍
+        </h3>
+
+        <p>
+          Watch this short video tutorial to get you started.
+        </p>
+
+        <div class="embed-responsive embed-responsive-16by9">
+          <video class="response-media"
+            src="<%= url_for(current_studio.dynamic_intro_video) %>"
+            controls="controls" controlsList="nodownload" preload playsinline>
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

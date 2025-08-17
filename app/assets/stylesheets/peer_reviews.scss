@@ -1,0 +1,79 @@
+.peer_reviews {
+  
+  .peer_review {
+    margin-bottom: 1rem;
+
+    &:last-child { margin: 0; }
+  }
+}
+
+.peer_review {
+  display: flex;
+  align-items: center;
+
+  .person {
+    max-width: 64px;;
+  }
+
+  .avatar-wrapper {
+    position: relative;
+
+    .icon-bubble {
+      position: absolute;
+      bottom: -.675em;
+      right: -.675em;
+      font-size: 10px;
+    }
+  }
+}
+
+.awaiting-review-cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.awaiting-review {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px 8px;
+  border-radius: 6px;
+  max-width: 134px;
+  background-color: $bg-grey;
+  margin: 8px 16px 8px 0px;
+  box-shadow: 0 2px 6px 0 rgba(0,0,0,.15);
+  transition: 200ms all ease-in-out;
+
+  .person {
+    margin: 0;
+  }
+
+  .awaiting-review--decision {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: $grey;
+  }
+
+  .avatar-wrapper {
+    position: relative;
+  }
+
+  .avatar-wrapper .icon-bubble {
+    position: absolute;
+    bottom: -.675em;
+    right: -.675em;
+    font-size: 10px;
+  }
+
+  .pill {
+    margin-top: auto;
+  }
+
+  &:hover, &:active, &:focus {
+    box-shadow: 0 3px 7px 0 rgba(0,0,0,.25);
+    transform: translateY(-2px);
+  }
+}

@@ -1,0 +1,16 @@
+<div id="new_comment_for_<%= dom_id comment.commentable %>" class="post comment no-borders new-comment">
+  <div class="person">
+    <%= image_tag avatar_url(current_user), class: "avatar sm" %>
+    <p class="name"><%= current_user.first_name.presence || current_user.nickname %></p>
+  </div>
+
+  <div class="content">
+    <a class="new-post-button" data-toggle="collapse" href="#comment_for_wrapper_for_<%= dom_id comment.commentable %>" role="button" aria-expanded="false">
+      Add a comment...
+    </a>
+
+    <div id="comment_for_wrapper_for_<%= dom_id comment.commentable %>" class="new-comment-form-wrapper no-transition collapse">
+      <%= render "comments/form", comment: comment %>
+    </div>
+  </div>
+</div>

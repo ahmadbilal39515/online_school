@@ -1,0 +1,107 @@
+<div id="<%= dom_id submission %>" class="post no-borders <%= 'effects' if local_assigns[:effects] %>">
+  <div class="person">
+    <%= image_tag(avatar_url(submission.user), class: "avatar md") %>
+    <p class="name"><%= submission.user_first_name %></p>
+  </div>
+
+  <div class="content">
+    <% if submission.opt_out %>
+      <%= render "progress/submissions/opt_out", submission: submission %>
+    <% else %>
+      <div class="trix-content">
+        <%= submission.content.html_safe %>
+      </div>
+
+      <% if submission.legacy_link.present? %>
+        <div class="legacy_link">
+          <%= text_renderer submission.legacy_link %>
+        </div>
+      <% end %>
+
+      <div class="info-bits small">
+        <% if submission.rating %>
+          <div class="bit">
+            <%= render "ratings/info_bit", rating: submission.rating %>
+          </div>
+        <% end %>
+
+        <div class="bit">
+          <div class="text nowrap">
+            Submitted
+            <span class="local-time-wrapper"><%= local_time_ago submission.created_at %></span>
+          </div>
+        </div>
+
+        <% if submission.edited? %>
+          <div class="bit">
+            <%= render "versions/dropdown", item: submission %>
+          </div>
+        <% end %>
+      </div>
+
+      <% if submission.messages_triggered.present? %>
+        <div class="mt-3">
+          <%= render partial: "messages/bubble",
+              collection: submission.messages_triggered, as: :message %>
+        </div>
+      <% end %>
+
+      <% if (can? :edit, submission) || (can? :undo, submission) || (can? :destroy, submission) %>
+        <div class="form-actions">
+          <% if submission.can_rate? && submission.user == current_user %>
+            <%= link_to(
+                  rating_button_label(submission),
+                  new_school_studio_rating_path(
+                    current_school,
+                    current_studio,
+                    rating: { submission_type: submission.class.name, submission_id: submission.id }
+                  ),
+                  remote: true,
+                  class: "button button-border button-rating small mt-3"
+                )
+            %>
+          <% end %>
+
+          <% if can? :edit, submission %>
+            <%= link_to "Edit",
+                [:edit, current_school, current_studio, :progress, submission.user, submission.challenge, submission],
+                class: "button button-border small mt-3",
+                remote: true %>
+          <% end %>
+
+          <% if can? :undo, submission %>
+            <%= link_to "Undo Submission",
+                [current_school, current_studio, submission, :undo],
+                method: :create,
+                class: "button button-border small mt-3" %>
+          <% end %>
+
+          <% if (can? :destroy, submission) %>
+            <div class="dropdown show">
+              <a class="dropdown-toggle button button-border mt-3 small" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                More
+              </a>
+
+              <div class="dropdown-menu dropdown-menu-right">
+                <% if can? :destroy, submission %>
+                  <%= link_to "Delete this submission",
+                      [current_school, current_studio, :progress, submission.user, submission.challenge, submission],
+                      method: :delete,
+                      class: "dropdown-item" %>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<% if ["Launch", "Close"].include?(submission.challenge.type) && submission.can_rate? && submission.user == current_user %>
+  <%= render "ratings/new_modal", rating: Rating.new(
+  rateable: submission.challenge,
+  submission: submission,
+  user: current_user
+) %>
+<% end %>

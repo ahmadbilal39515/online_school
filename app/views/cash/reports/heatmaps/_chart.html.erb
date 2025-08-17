@@ -1,0 +1,130 @@
+<div class="chart-wrapper big"><div id="chart" data-target="reports.chart"></div></div>
+
+<script type="text/javascript">
+Highcharts.chart('chart', {
+
+    chart: {
+        type: 'heatmap',
+        zoomType: 'Xy'
+    },
+
+    title: {
+        text: "<%= @report.start_date.strftime('%A, %b %e, %Y') %> to <%= @report.end_date.strftime('%A, %b %e, %Y') %>"
+    },
+
+    xAxis: [{
+        title: {
+            enabled: true,
+            text: 'Asked'
+        },
+        categories: <%= raw(@report.students.map(&:name)) %>,
+        opposite: true,
+        labels: {
+          step: 1,
+          rotation: 270
+        }
+    },
+    {
+            linkedTo: 0,
+            opposite: false,
+            tickLength: 0,
+            labels: {
+                formatter:function() {
+                    var chart = this.chart,
+                        each = Highcharts.each,
+                        series = chart.series[0],
+                        sum = 0,
+                        x = this.value;
+
+                    each(series.options.data, function(p, i) {
+                        if(p["x"] === x)
+                            sum += p["value"];
+                    });
+
+                    return sum;
+                }
+            }
+        }
+    ],
+
+    yAxis: [{
+      title: {
+          enabled: true,
+          text: 'Asker'
+      },
+        categories: <%= raw(@report.students.map(&:name)) %>,
+        reversed: true
+      },
+      {
+            linkedTo: 0,
+            opposite: true,
+            tickLength: 0,
+            labels: {
+                formatter:function() {
+                    var chart = this.chart,
+                        each = Highcharts.each,
+                        series = chart.series[0],
+                        sum = 0,
+                        x = this.value;
+                    each(series.options.data, function(p, i) {
+                        if(p["y"] === x)
+                            sum += p["value"];
+                    });
+
+                    return sum;
+                }
+            },
+            title: null
+        }
+    ],
+
+    colorAxis: {
+        min: 0,
+        minColor: '#FFFFFF',
+        maxColor: '#003a68'
+    },
+
+    legend: {
+        align: 'right',
+        layout: 'vertical',
+        margin: 0,
+        verticalAlign: 'top',
+        y: 25,
+        symbolHeight: 280
+    },
+
+    tooltip: {
+        formatter: function () {
+            return '<b>' + this.series.yAxis.categories[this.point.y] + '</b> asked <br><b>' +
+              this.series.xAxis.categories[this.point.x] + '</b> for <b>' + this.point.value + '</b> <%= cash_currency_name(singular: true) %>(s)';
+        }
+    },
+
+    series: [{
+        name: 'Total Asked Amount',
+        borderWidth: 1,
+        turboThreshold: 5000,
+        data: <%= raw(@report.transactions_for_heatmap) %>,
+        dataLabels: {
+            enabled: true,
+            color: '#000000',
+            formatter:function() {
+              if (this.point.value > 0) {
+                return this.point.value
+              }
+            }
+        }
+    }],
+
+    credits: {
+        enabled: false
+    },
+    exporting: {
+      buttons: {
+        contextButton: {
+          menuItems: Highcharts.getOptions().exporting.buttons.contextButton.menuItems.filter(item => item !== 'openInCloud')
+        }
+      }
+    }
+  });
+</script>

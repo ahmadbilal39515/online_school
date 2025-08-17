@@ -1,0 +1,26 @@
+<%= simple_form_for [current_school, current_studio, :tracking, challengeable] do |f| %>
+
+  <label>Live Date for Question</label>
+  <p class="grey top-hint mb-1">Choose the date on which you want <%= current_school.attendee_plural %> to answer the question.</p>
+
+  <%= f.input :due_date, as: :string,
+      placeholder: "Select date", label: false,
+      required: true,
+      input_html: { class: "datepicker", autocomplete: :off,
+        value: formatted_date(challengeable.due_date) } %>
+
+  <label>Weekly Reflection Question</label>
+  <p class="grey top-hint mb-1">
+    Write a question that the <%= current_school.attendee_plural %> can journal about.
+    This question should help them reflect on their week or can be geared
+    towards raising awareness about areas for improvement within the studio.
+  </p>
+  <%= f.input :content, required: true, label: false, as: :text %>
+
+  <div class="form-actions">
+    <% if local_assigns[:modal].present? %>
+      <button type="button" class="button button-border" data-dismiss="modal">Cancel</button>
+    <% end %>
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} question", class: "button" %>
+  </div>
+<% end %>

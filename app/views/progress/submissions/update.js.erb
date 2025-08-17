@@ -1,0 +1,5 @@
+$('#<%= dom_id @submission %>').replaceWith("<%= j render 'progress/submissions/submission', submission: @submission %>");
+$(".js-pill-challenge-status").replaceWith("<%= j render 'progress/submissions/status', submission: @submission, effects: true %>");
+$(".js-pill-points").replaceWith("<%= j render 'progress/challenges/defaults/points_pill', submission: @submission, challengeable: @submission.challengeable %>");
+$(document).trigger("icons:reload");
+$(document).trigger("js-items:reload");

@@ -1,0 +1,40 @@
+<%= render "badge_mgmt/badges/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <div class="card-content">
+          <h1><%= @badge.name %></h1>
+
+          <div class="info-bits">
+            <div class="bit">
+              <span class="pill <%= @badge.status %>">
+                <%= @badge.status.humanize %>
+              </span>
+            </div>
+            <div class="bit">
+              <i data-feather="book"></i>
+              <%= @badge.category_name %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Edit Guide Notes",
+        edit_school_studio_badge_mgmt_badge_guide_notes_path(current_school, current_studio, @badge),
+        class: "button button-border" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if @badge.guide_notes.present? %>
+      <div class= "trix-content" >
+        <%= @badge.guide_notes.html_safe %>
+      </div>
+    <% else %>
+      <p class="mb-0 grey blank_slate">No notes have been added yet...</p>
+    <% end %>
+  </div>
+</div>

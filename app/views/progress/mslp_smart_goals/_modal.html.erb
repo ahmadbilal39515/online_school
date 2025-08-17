@@ -1,0 +1,68 @@
+<div id="<%= dom_id smart_goal %>_modal" class="modal remote-modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="<%= dom_id smart_goal %>_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close absolute" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <h4 class="mb-0"><%= smart_goal.smart_method.name %></h4>
+
+        <% if smart_goal.smart_method_description %>
+          <p class="grey mt-2 mb-0">
+            <%= smart_goal.smart_method_description %>
+          </p>
+        <% end %>
+
+
+        <% if smart_goal.smart_method_has_additional_question? %>
+          <hr>
+
+          <%= simple_form_for :smart_goal,
+              url: school_studio_progress_user_mslp_smart_goal_path(current_school, current_studio, smart_goal.creator, smart_goal),
+              method: :patch,
+              html: { class: "locked_for_non_scope_users" },
+              data: { controller: "lock", "lock-at": js_date(smart_goal.due_date.end_of_day) },
+              remote: true do |f| %>
+
+            <div class="d-flex mb-1 align-items-center">
+              <label><%= smart_goal.smart_method_additional_question %></label>
+              <% if !smart_goal.smart_method_is_additional_question_required? %>
+                <div class="pill sm optional ml">
+                  Optional
+                </div>
+              <% end %>
+            </div>
+
+            <div class="d-flex">
+              <%= f.input :additional_answer, required: false,
+                  label: false,
+                  hint: "#{ 'Fill in to receive points.' if smart_goal.smart_method_is_additional_question_required? }",
+                  input_html: {
+                    value: smart_goal.additional_answer,
+                    data: {
+                      action: "keyup->mslp-smart-goal#inputChange",
+                      target: "mslp-smart-goal.answerToAdditionalQuestion"
+                    }
+                  },
+                  wrapper_html: { class: "w-100" } %>
+              <div class="smart-goal-circle-icon ml">
+                <%= fa_icon "check", class: "icon check" %>
+                <%= fa_icon "question", class: "icon question" %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+
+      <div class="modal-body p-0">
+        <div id="comment_box_placeholder_for_<%= dom_id smart_goal.challenge %>" data-behavior="modal-open-autosubmit-form">
+          <div class="loader mb-4"> <div class="spinner"> <div class="bounce1"></div> <div class="bounce2"></div> <div class="bounce3"></div> </div>
+          <%= render "comments/show_box_form",
+              comment: smart_goal.challenge.comments.build(host: smart_goal.creator) %>          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

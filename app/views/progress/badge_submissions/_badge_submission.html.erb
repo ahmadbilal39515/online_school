@@ -1,0 +1,84 @@
+<div id="<%= dom_id badge_submission %>" class="post no-borders <%= 'effects' if local_assigns[:effects] %>">
+  <div class="person">
+    <%= image_tag(avatar_url(badge_submission.user), class: "avatar md") %>
+    <p class="name"><%= badge_submission.user_first_name %></p>
+  </div>
+
+  <div class="content">
+    <div class="trix-content">
+      <%= badge_submission.content.html_safe %>
+    </div>
+
+    <% if badge_submission.legacy_link %>
+      <div class="legacy_link">
+        <%= text_renderer badge_submission.legacy_link %>
+      </div>
+    <% end %>
+
+    <div class="info-bits small">
+      <div class="bit">
+        <div class="text">
+          Submitted
+          <span class="local-time-wrapper"><%= local_time_ago badge_submission.created_at %></span>
+        </div>
+      </div>
+
+      <% if badge_submission.edited? %>
+        <div class="bit">
+          <%= render "versions/dropdown", item: badge_submission %>
+        </div>
+      <% end %>
+
+      <% if badge_submission.rating %>
+        <div class="bit">
+          <%= render "ratings/info_bit", rating: badge_submission.rating %>
+        </div>
+      <% end %>
+    </div>
+
+
+    <% if (can? :edit, badge_submission) || (can? :destroy, badge_submission) %>
+      <div class="form-actions">
+        <% if badge_submission.can_rate? && badge_submission.user == current_user %>
+          <%= link_to "Rate this badge",
+              new_school_studio_rating_path(current_school, current_studio,
+                rating: { submission_type: badge_submission.class.name, submission_id: badge_submission.id }),
+              remote: true,
+              class: "button button-border button-rating small mt-3" %>
+        <% end %>
+
+        <div class="dropdown show">
+          <a class="dropdown-toggle button button-border mt-3 small" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            More
+          </a>
+
+          <div class="dropdown-menu dropdown-menu-right">
+            <% if badge_submission.can_rate? && badge_submission.user == current_user %>
+              <%= link_to "Rate this badge",
+                  new_school_studio_rating_path(current_school, current_studio,
+                    rating: { submission_type: badge_submission.class.name, submission_id: badge_submission.id }),
+                  remote: true,
+                  class: "dropdown-item" %>
+
+              <div class="dropdown-divider"></div>
+            <% end %>
+
+            <% if can? :edit, badge_submission %>
+              <%= link_to "Edit",
+                  [:edit, current_school, current_studio, :progress, badge_submission.user, badge_submission.badge, :submission],
+                  class: "dropdown-item",
+                  remote: true %>
+            <% end %>
+
+            <% if can? :destroy, badge_submission %>
+              <%= link_to "Delete this submission",
+                  [current_school, current_studio, :progress, badge_submission.user, badge_submission.badge, :submission],
+                  method: :delete,
+                  class: "dropdown-item" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

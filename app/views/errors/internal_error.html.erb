@@ -1,0 +1,16 @@
+<div class="container">
+  <%= no_navbar %> <%= no_sidebar %>
+
+  <h1 class="text-ginormous">Oops!</h1>
+
+  <p>
+    <strong>Something went wrong on our end,</strong> we've been informed of the issue. <br>
+    Please try again or contact <%= mail_to "journeytracker@actonacademy.org" %>.
+  </p>
+
+  <p>
+    Error code: 500
+  </p>
+
+  <%= link_to "Go to Home Page", root_path, class: "button" %>
+</div>

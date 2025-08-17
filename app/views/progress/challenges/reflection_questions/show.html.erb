@@ -1,0 +1,67 @@
+<%= render "progress/layouts/student_nav", user: @challenge_facade.user %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <%= render "directories/person_with_dropdown", user: @challenge_facade.user, navigator: true %>
+
+        <div class="card-content">
+          <h1>Reflection Question</h1>
+
+          <% if @challenge_facade.due_date_for_user.present? %>
+            <p>
+              <i data-feather="clock"></i>
+
+              <%= link_to school_studio_progress_user_tracker_weekly_path(current_school, current_studio, date: @challenge_facade.due_date_for_user.to_date),
+                  class: "link" do %>
+                <span class="show-on-desktop">Due on <%= @challenge_facade.due_date_for_user.strftime("%A %b %e, %Y by %l:%M%P") %></span>
+                <span class="show-on-mobile"><%= @challenge_facade.due_date_for_user.strftime("%l:%M%P, %a %b %e") %></span>
+              <% end %>
+            </p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="box-header-actions">
+      <% if current_user.admin_role? %>
+        <%= link_to "Go to Guide View",
+            school_studio_tracking_challenge_path(current_school, current_studio, @challenge_facade.challenge),
+            class: "button button-border" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div data-controller="reflection" class="box-body">
+    <% if @challenge_facade.locked? && @challenge_facade.submission.new_record? %>
+      <div class="info-bubble yellow mt-0">
+        Reflection Question Challenges can only be completed on the day that they're due.
+      </div>
+    <% end %>
+
+    <div class="row <%= 'locked fading-away' if @challenge_facade.locked? %>">
+      <div class="col-lg-6">
+        <%= render "progress/reflection_challenges/checklist", reflection_question: @challenge_facade.challengeable %>
+        <div id="donut" class="<%= 'active' if (!@challenge_facade.locked? && current_user == @challenge_facade.user) %>"
+            data-controller="donut"
+            data-donut-challenge-id="<%= @challenge_facade.challenge_id %>"
+            data-action="click->donut#donutClick"
+            data-target="donut.donut"
+            data-url="<%= school_studio_progress_user_donut_points_path(current_school, current_studio, @challenge_facade.user) %>">
+          <%= render @challenge_facade.challengeable_donut_points(@challenge_facade.user) %>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="donut-point-forms" data-target="reflection.forms" data-action="change->donut#updateChecklist">
+          <% if @challenge_facade.challengeable_donut_points(@challenge_facade.user).present? %>
+            <%= render partial: "progress/donut_points/form", collection: @challenge_facade.challengeable_donut_points(@challenge_facade.user), as: :donut_point %>
+          <% end %>
+        </div>
+        <%= render "progress/reflection_challenges/question",
+            reflection_question: @challenge_facade.challengeable,
+            user: @challenge_facade.user %>
+      </div>
+    </div>
+  </div> <!-- end box-body -->
+</div>

@@ -1,0 +1,4 @@
+<%= simple_form_for level, url: local_assigns[:action] || school_studio_badge_mgmt_plan_template_levels_path(current_school, current_studio, level.plan_template, level) do |f| %>
+  <%= f.input :name, placeholder: "Level 1" %>
+  <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} level", class: "button" %>
+<% end %>

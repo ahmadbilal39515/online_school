@@ -1,0 +1,90 @@
+<%= render "tracking/layouts/nav", user: @tracker.user %>
+
+<div class="box daily-tracker">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <%= render "directories/person_with_dropdown", user: @tracker.user, navigator: true %>
+
+        <div class="card-content">
+          <h1><%= current_week_in_session %></h1>
+
+          <div class="info-bits">
+            <% cache [:week_navigator_pill, @tracker.user_cache_key] do %>
+              <div class="bit">
+                <%= render "progress/layouts/week_navigator_pill" %>
+              </div>
+            <% end %>
+
+            <div class="bit">
+              <%= render "progress/layouts/tracker_switcher_dropdown", user: @tracker.user, date: @tracker.date %>
+            </div>
+
+            <% cache [:header_point_totals, @tracker.user_cache_key] do %>
+              <% if current_studio.uses_challenge_points %>
+                <%= render "progress/tracker/layouts/header_point_totals" %>
+              <% end %>
+            <% end %>
+          </div> <!-- end info bits -->
+        </div>
+      </div>
+    </div>
+    <div class="box-header-actions align-items-center">
+      <% if can? :lock_unlock_history, @tracker.user %>
+        <%= render "progress/tracker/layouts/history_locks_dropdown" %>
+      <% end %>
+      <% if current_studio.can_students_create_challenges && @tracker.user == current_user %>
+        <%= link_to "Add challenge", "#",
+            class: "button button-border",
+            data: { toggle: "modal", target: "#add_one_off_task_modal" } %>
+        <%= render "progress/tracker/weeklies/add_one_off_task_modal" %>
+      <% end %>
+    </div>
+  </div>
+
+  <%= render "progress/tracker/layouts/next_up_challenges" %>
+
+  <% cache [:weekday_navigator, @tracker.date.to_time.to_i, @tracker.user_cache_key] do %>
+    <%= render "progress/layouts/weekday_navigator", dashboard: @tracker %>
+  <% end %>
+
+  <% cache [:tracker_table, @tracker.date.to_time.to_i, @tracker.user_cache_key] do %>
+    <div class="box-body">
+      <% if @tracker.challenges_for(except_type: "SmartGoal", day: @tracker.date).present? %>
+        <div class="daily-challenges elementary">
+          <%= render partial: "progress/tracker/weeklies/challenge_card",
+              collection: @tracker.challenges_for(except_type: "SmartGoal", day: @tracker.date),
+              as: :challenge,
+              locals: { user: @tracker.user, daily_view: true } %>
+        </div>
+      <% end %>
+
+      <div class="smart-goals">
+        <% if @tracker.challenges_for(type: "SmartGoal", day: @tracker.date).present? %>
+          <%= render partial: "progress/smart_goals/smart_goal",
+              collection: @tracker.challenges_for(type: "SmartGoal", day: @tracker.date, return_challengeables: true),
+              as: :smart_goal %>
+        <% end %>
+      </div>
+
+      <div class="hidden_for_non_scope_users"
+        data-controller="lock"
+        data-lock-class="hidden"
+        data-lock-at="<%= js_date(@tracker.date.end_of_day) %>">
+        <% if current_studio.uses_smart_goals? && !@tracker.locked? %>
+          <%= render "progress/smart_goals/chooser" %>
+        <% end %>
+      </div>
+
+      <% if @tracker.challenges_for(except_type: "SmartGoal", day: @tracker.date).empty? &&
+            @tracker.challenges_for(type: "SmartGoal", day: @tracker.date).empty? %>
+        <div data-controller="lock"
+            data-lock-class="shown"
+            data-lock-at="<%= js_date(@tracker.date.end_of_day) %>"
+            class="soft-hide">
+          <p class="grey blank_slate mb-0">No challenges scheduled for this day...</p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

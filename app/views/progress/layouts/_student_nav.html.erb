@@ -1,0 +1,76 @@
+<div class="box-nav <%= 'hidden' if current_user_scope? && url_include?('challenges') %>">
+  <% if current_user_scope? %>
+    <% if current_studio.uses_calendar && ( url_include?('tracker') || url_include?('calendars') || url_include?('dashboards') ) %>
+      <% if current_studio.elementary? %>
+          <%= link_to [current_school, current_studio, :progress, current_user, :tracker, :daily],
+              class: "box #{ 'active' if url_include?('tracker') }" do %>
+            My Tracker
+          <% end %>
+      <% else %>
+        <%= link_to [current_school, current_studio, :progress, current_user, :tracker, :weekly],
+        class: "box #{ 'active' if url_include?('tracker') }" do %>
+          My Tracker
+        <% end %>
+      <% end %>
+
+      <% if current_studio.uses_calendar %>
+        <%= link_to [current_school, current_studio, :progress, :calendar],
+            class: "box #{'active' if controller_name == 'calendars'}" do %>
+          Studio Calendar
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <% if url_include?('badge_plans') || url_include?('badge_libraries') %>
+      <% if current_studio.uses_badge_planning %>
+        <%= link_to [current_school, current_studio, :progress, current_user, :badge_plan],
+            class: "box #{ 'active' if url_include?('badge_plans') }" do %>
+            My Badge Plan
+        <% end %>
+      <% end %>
+      <%= link_to school_studio_badge_mgmt_reports_earned_badges_path(current_school, current_studio),
+          class: "box #{'active' if url_include?('reports')}" do %>
+        Badge Reports
+      <% end %>
+      <%= link_to [current_school, current_studio, :progress, current_user, :badge_library],
+      class: "box #{ 'active' if url_include?('badge_libraries') }" do %>
+        All Available Badges
+      <% end %>
+    <% end %>
+
+  <% else %>
+
+    <% if current_studio.elementary? %>
+      <%= link_to [current_school, current_studio, :progress, user, :tracker, :daily],
+          class: "box #{ 'active' if url_include?('tracker') }" do %>
+        <%= user.first_name %>'s Daily Tracker
+      <% end %>
+    <% else %>
+      <%= link_to [current_school, current_studio, :progress, user, :tracker, :weekly],
+      class: "box #{ 'active' if url_include?('tracker') }" do %>
+        <%= user.first_name %>'s Weekly Tracker
+      <% end %>
+    <% end %>
+
+    <% if current_studio.uses_badge_planning %>
+      <%= link_to [current_school, current_studio, :progress, user, :badge_plan],
+      class: "box #{ 'active' if url_include?('badge_plans') }" do %>
+        <%= user.first_name %>'s Badge Plan
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <% if current_studio.uses_challenge_points && url_include?("tracker") %>
+    <%= link_to school_studio_progress_reports_studio_points_path(current_school, current_studio),
+    class: "box #{'active' if url_include?('reports')}" do %>
+      Reports
+    <% end %>
+  <% end %>
+
+  <% if can_see_mission_control? %>
+    <%= link_to [current_school, current_studio, :progress, user, :dashboard],
+        class: "box #{'active' if url_include?('dashboards')}" do %>
+        Mission Control
+    <% end %>
+  <% end %>
+</div>

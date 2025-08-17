@@ -1,0 +1,3 @@
+$("#category_<%= @assignment.category_id %>_level_<%= @assignment.plan_template_level_id %>").find(".add_badge_assignment").before("<%= j render 'badge_mgmt/plan_templates/assignments/assignment', assignment: @assignment %>");
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();

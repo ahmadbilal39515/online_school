@@ -1,0 +1,59 @@
+<% if !current_user.mentor? %>
+  <div class="box-nav">
+    <% if current_user.admin_role? %>
+      <%= link_to [current_school, current_studio, :tracking, :tracker, :weekly],
+          class: "box #{ 'active' if url_include?('tracking') && ( url_include?('tracker') || url_include?('challenges') ) }" do %>
+        Studio Weekly Tracker
+      <% end %>
+    <% end %>
+
+    <% if nav_default_user(local_assigns[:user]) %>
+      <%= link_to [current_school, current_studio, :progress, nav_default_user(local_assigns[:user]), :tracker, current_studio.elementary? ? :daily : :weekly],
+          class: "box #{ 'active' if ( url_include?('tracker') || url_include?('challenges') ) && params[:user_id]  }" do %>
+        <%= current_school.attendee_singular.humanize %> Weekly Trackers
+      <% end %>
+    <% end %>
+
+    <% if current_user.admin_role? %>
+      <%= link_to [current_school, current_studio, :tracking, :smart_methods],
+        class: "box #{ 'active' if controller_name == 'smart_methods' }" do %>
+        SMART Goal Methods
+      <% end %>
+    <% end %>
+
+    <% if current_user.admin_role? && current_studio.uses_calendar %>
+      <%= link_to [current_school, current_studio, :tracking, :calendars],
+          class: "box #{ 'active' if controller_name == 'calendars' }" do %>
+        Studio Calendar
+      <% end %>
+    <% end %>
+
+    <% if current_user.student? && current_studio.uses_calendar %>
+      <%= link_to [current_school, current_studio, :progress, :calendar],
+          class: "box #{'active' if controller_name == 'calendars'}" do %>
+        Studio Calendar
+      <% end %>
+    <% end %>
+
+    <% if current_studio.uses_challenge_points %>
+      <%= link_to school_studio_progress_reports_studio_points_path(current_school, current_studio),
+      class: "box #{ 'active' if url_include?('reports') }" do %>
+        Reports
+      <% end %>
+    <% else %>
+      <%= link_to [current_school, current_studio, :progress, :reports, :studio_smart_goals],
+      class: "box #{ 'active' if url_include?('reports') }" do %>
+        Reports
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
+
+<% if current_user.mentor? %>
+  <div class="box-nav">
+    <%= link_to [current_school, current_studio, :progress, user, :tracker, :weekly],
+        class: "box #{ 'active' if url_include?('tracker') }" do %>
+      <%= user.first_name %>'s Weekly Tracker
+    <% end %>
+  </div>
+<% end %>

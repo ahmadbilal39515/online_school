@@ -1,0 +1,30 @@
+<ul class="progress-steps">
+  <li class="progress-step <%= 'progress-step--completed' if survey.open? || survey.closed_at %>">
+    <span class="progress-bubble"></span>
+    <span class="progress-label">Survey Opened</span>
+  </li>
+  <li class="progress-step  <%= 'progress-step--completed' if survey.closed_at %>">
+    <span class="progress-bubble"></span>
+    <span class="progress-label">Survey Closed</span>
+  </li>
+  
+  <% if survey.has_quality_scoring %>
+    <li class="progress-step  <%= 'progress-step--completed' if survey.results_reviewed_at %>">
+      <span class="progress-bubble"></span>
+      <span class="progress-label">Reviews Approved by Guide</span>
+    </li>
+    <li class="progress-step  <%= 'progress-step--completed' if survey.quality_scoring_task_closed? %>">
+      <span class="progress-bubble"></span>
+      <span class="progress-label">Quality Scoring</span>
+    </li>
+    <li class="progress-step  <%= 'progress-step--completed' if survey.results_published? %>">
+      <span class="progress-bubble"></span>
+      <span class="progress-label">Results Published</span>
+    </li>
+  <% else %>
+    <li class="progress-step  <%= 'progress-step--completed' if survey.results_published? %>">
+      <span class="progress-bubble"></span>
+      <span class="progress-label">Reviews Approved by Guide & Results Published</span>
+    </li>
+  <% end %>
+</ul>

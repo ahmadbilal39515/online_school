@@ -1,0 +1,81 @@
+<div class="box-header">
+  <div class="content">
+    <div class="card-summary">
+      <%= render "directories/person_with_dropdown", user: @badge_plan_facade.user, navigator: true %>
+
+      <div class="card-content">
+        <h1><%= @badge_plan_facade.user_first_name %>'s Badge Plan</h1>
+
+        <% if @badge_plan_facade.badge_plan.persisted? %>
+          <div class="info-bits">
+            <div class="bit">
+              <div class="pill" data-toggle="tooltip" data-placement="top" title="Only guides can lock/unlock Badge Plans">
+                <%= @badge_plan_facade.badge_plan_locked? ? "<i data-feather='lock' stroke-width='3'></i> Locked".html_safe : "<i data-feather='unlock' stroke-width='3'></i> Unlocked".html_safe %>
+              </div>
+            </div>
+
+            <div class="bit" data-toggle="tooltip" data-placement="top" title="Badge Plan Template">
+              <div class="pill">
+                <%= @badge_plan_facade.badge_plan_name %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-header-actions align-items-center">
+
+    <% if @badge_plan_facade.badge_plan.persisted? && (can? :edit, @badge_plan_facade.badge_plan) %>
+      <div class="dropdown show">
+        <a class="button button-border dropdown-toggle nowrap" href="#" role="button" id="more_options_badge_plan" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          More
+        </a>
+
+        <div class="dropdown-menu" aria-labelledby="more_options_badge_plan">
+          <a href="#" class="dropdown-item" data-toggle="modal" data-target="#add_badge_assignment_modal">
+            Add Extra Badge
+          </a>
+
+          <%= link_to "Change Badge Plan",
+              [:edit, current_school, current_studio, :progress, @badge_plan_facade.user, :badge_plan],
+              class: "dropdown-item" %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @badge_plan_facade.badge_plan.persisted? && (can? :edit, @badge_plan_facade.badge_plan) %>
+      <%= render "progress/badge_assignments/new_modal",
+          badge_plan: @badge_plan_facade.badge_plan, level: nil %>
+    <% end %>
+
+    <% if @badge_plan_facade.badge_plan.persisted? && current_studio.uses_time_based_badge_plans %>
+      <%= render "progress/layouts/badge_plan_switcher_dropdown",
+          user: @badge_plan_facade.user %>
+    <% end %>
+
+    <% if @badge_plan_facade.badge_plan.persisted? && (can? :lock_unlock, @badge_plan_facade.badge_plan) %>
+      <div class="dropdown show">
+        <a class="button button-border dropdown-toggle nowrap" href="#" role="button" id="lock_unlock_badge_plan" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <% if @badge_plan_facade.badge_plan_locked? %>
+            <i data-feather='lock' stroke-width='3' class="mr"></i> Locked
+          <% else %>
+            <i data-feather='unlock' stroke-width='3' class="mr"></i> Unlocked
+          <% end %>
+        </a>
+
+        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="lock_unlock_badge_plan">
+          <%= link_to "Lock",
+              [current_school, current_studio, :progress, @badge_plan_facade.user, :badge_plan_lock],
+              method: :post,
+              class: "dropdown-item" %>
+          <%= link_to "Unlock",
+              [current_school, current_studio, :progress, @badge_plan_facade.user, :badge_plan_lock],
+              method: :delete,
+              class: "dropdown-item" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

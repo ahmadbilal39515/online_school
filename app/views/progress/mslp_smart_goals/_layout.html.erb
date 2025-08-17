@@ -1,0 +1,32 @@
+<div id="<%= dom_id smart_goal %>"
+    class="mslp-smart-goal <%= 'overdue' if smart_goal.overdue %> <%= 'daily-view' if local_assigns[:daily_view] %>"
+     data-controller="mslp-smart-goal" data-target="mslp-smart-goal.wrapper"
+     data-mslp-smart-goal-additional-question-requirement="<%= smart_goal.additional_question_requirement %>"
+     data-mslp-smart-goal-has-additional-question-answer="<%= smart_goal.additional_answer.present? %>"
+     data-mslp-smart-goal-has-comment="<%= @tracker && @tracker.comments_for_challenge(smart_goal.challenge).present? %>">
+
+  <div class="mslp-smart-goal-inputs locked_for_non_scope_users" data-controller="lock" data-lock-at="<%= js_date(smart_goal.due_date.end_of_day) %>">
+    <%= yield %>
+  </div>
+
+  <div class="mslp-smart-goal-footer clickable" data-toggle="modal" data-target="#<%= dom_id smart_goal %>_modal" >
+    <div class="unit-of-measure">
+      <%= (smart_goal.unit_of_measure_plural.presence || smart_goal.unit_of_measure).humanize %>
+    </div>
+
+    <span class="eagle-dot comment-indicator"></span>
+
+    <div class="method-name" data-toggle="tooltip" data-placement="top" title="<%= smart_goal.smart_method_description %>">
+      <%= smart_goal.smart_method_name %>
+    </div>
+
+    <% if smart_goal.smart_method_has_additional_question? %>
+      <div class="corner-info <%= 'additional-question-required' if smart_goal.smart_method_is_additional_question_required? %>">
+        <%= fa_icon "check", class: "icon check" %>
+        <%= fa_icon "question", class: "icon question" %>
+      </div>
+    <% end %>
+  </div>
+
+  <%= render "progress/mslp_smart_goals/modal", smart_goal: smart_goal %>
+</div>

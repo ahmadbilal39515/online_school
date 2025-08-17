@@ -1,0 +1,53 @@
+<% if @invite.studio_mentor_intro_video.present? %>
+  <section class="fullscreen-section center pt-0">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="embed-responsive embed-responsive-16by9 mb-4">
+            <iframe class="embed-responsive-item" src="https://player.vimeo.com/video/<%= @invite.studio_mentor_intro_video %>?autoplay=1" width="640" height="360" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+          </div>
+
+          <%= link_to 'Review the covenant <i data-feather="arrow-right" class="ml feather" stroke-width="2"></i>'.html_safe,
+              "#covenant", class: "button d-inline-flex align-items-center", data: { scroll: true } %>
+        </div>
+      </div>
+    </div>
+  </section>
+<% end %>
+
+<section id="covenant" class="fullscreen-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="center">
+          <h2>
+            Review and sign your coventant with
+            <span class="nowrap"><%= @invite.user_name %></span>
+          </h2>
+        </div>
+
+        <div class="box">
+          <div class="box-body">
+            <div class="trix-content">
+              <%= @invite.covenant_content.html_safe %>
+            </div>
+          </div>
+
+          <div class="box-footer with-separator-top">
+            <p class="grey mb-1">
+              E-signed by <%= @invite.user_name %> on <%= @invite.created_at.strftime('%b %e, %Y at %l:%M%P %Z') %>.
+            </p>
+
+            <%= simple_form_for :mentor_invite_acceptance,
+                  url: new_public_mentors_invite_accept_path(@invite),
+                  method: :get do |f| %>
+              <%= f.input :covenant_signature, as: :boolean, required: true,
+                  label: "Check this box to agree to the terms of the covenant." %>
+              <%= f.button :submit, "E-sign and Begin mentorship", class: "button" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

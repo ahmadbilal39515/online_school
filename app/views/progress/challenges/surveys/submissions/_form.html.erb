@@ -1,0 +1,17 @@
+<%= simple_form_for submission,
+    url: school_studio_surveys_challenge_submissions_path(current_school, current_studio, submission.challengeable, submission) do |f| %>
+  <% if current_studio.uses_challenge_points && submission.challenge_can_have_points_claimed %>
+    <%= f.input :points_earned, label: "Earned points", input_html: { max: 999 } %>
+  <% end %>
+
+  <%= f.input :id, as: :hidden, input_html: { value: f.object.id.presence || 0 } %>
+
+  <div class="form-actions no-padding">
+    <%= link_to "Submit All Reviews", "#",
+        class: "button w100 #{ 'disabled' if reviews.size < 1 }",
+        data: { toggle: "modal", target: "#survey_submission_modal" } %>
+  </div>
+
+  <%= render "progress/challenges/surveys/submissions/create_modal",
+      f: f, reviews: reviews %>
+<% end %>

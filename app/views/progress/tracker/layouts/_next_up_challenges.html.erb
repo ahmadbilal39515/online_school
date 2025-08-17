@@ -1,0 +1,21 @@
+<% if current_studio.should_show_next_up_in_weekly_tracker && current_studio.uses_badge_planning && @tracker.current_or_future_week? %>
+  <% cache @tracker.badge_plan do %>
+    <% if @tracker.challenges_next_up.present? %>
+      <div class="box no-padding with-separator-bottom">
+        <div class="table-divider with-separator-bottom bg-light-purple collapse-toggler" data-toggle="collapse" data-target="#collapse_next_up_self_paced_challenges" aria-expanded="true" aria-controls="collapse_next_up_self_paced_challenges">
+          <div class="d-flex align-items-center">
+            <i data-feather="chevron-down" stroke-width="3" class="mr-1"></i> Next up in self-scheduled challenges
+          </div>
+        </div>
+        <div id="collapse_next_up_self_paced_challenges" class="collapse show box-body padding-sm overflow-hidden">
+          <div class="challenges-next-up">
+            <%= render partial: "progress/tracker/weeklies/challenge_card",
+                      collection: @tracker.challenges_next_up,
+                      as: :challenge,
+                      locals: { user: @tracker.user, show_badge_pill: true, next_up_self_paced: true } %>
+          </div>
+        </div>
+      </div>    
+    <% end %>
+  <% end %>
+<% end %>

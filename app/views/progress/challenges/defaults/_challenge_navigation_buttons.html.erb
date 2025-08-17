@@ -1,0 +1,23 @@
+<% if prev_challenge.present? || next_challenge.present? %>
+  <div class="pill-navigator sm mb-2">
+    <% if prev_challenge.present? %>
+      <%= link_to prev_link,
+          class: "prev arrow", id: "challenge-navigation-button-prev",
+          data: { toggle: "tooltip", title: "Press 'j' to click this button.", delay: { show: 1000 } } do %>
+        <i data-feather="chevron-left" stroke-width="3"></i>
+      <% end %>
+    <% else %>
+      <div class="prev arrow disabled"><i data-feather="chevron-left" stroke-width="3"></i></div>
+    <% end %>
+
+    <% if next_challenge.present? %>
+      <%= link_to next_link,
+          class: "next arrow", id: "challenge-navigation-button-next",
+          data: { toggle: "tooltip", title: "Press 'l' to click this button.", delay: { show: 1000 } } do %>
+        <i data-feather="chevron-right" stroke-width="3"></i>
+      <% end %>
+    <% else %>
+      <div class="next arrow disabled"><i data-feather="chevron-right" stroke-width="3"></i></div>
+    <% end %>
+  </div>
+<% end %>

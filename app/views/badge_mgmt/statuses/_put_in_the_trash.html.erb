@@ -1,0 +1,71 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>Put in the trash?</h2>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back", :back, class: "button button-border" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if @badge.trashable? %>
+      <p>
+        Are you sure you want to put
+        <span class="semi-bold"><%= @badge.name %></span> in the trash?
+      </p>
+
+      <p>
+        Putting this badge in the trash will hide it from Eagles and remove its challenges from Weekly Trackers.
+      </p>
+    <% end %>
+
+    <% if @badge.subscribers.present? %>
+      <div class="info-bubble">
+        <p>
+          The following <%= current_school.attendee_plural %> have this badge on their badge plan.
+          They'll need to <span class="semi-bold yellow">remove it from their Badge Plan</span> before you can put it in the trash.
+        </p>
+
+        <ul>
+          <% @badge.subscribers.each do |student| %>
+            <li><%= student.name %></li>
+          <% end %>
+        </ul>
+
+        <div class="avatar-group">
+          <% @badge.subscribers.each do |student| %>
+            <div class="avatar-wrapper sm">
+              <%= image_tag avatar_url(student), class: "avatar sm",
+                  data: { toggle: "tooltip", placement: "top", title: student.first_name } %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @badge.plan_templates.present? %>
+      <div class="info-bubble">
+        <p>
+          This badge is required in <%= pluralize(@badge.plan_templates.size, "Badge Plan Template") %>.
+        </p>
+
+        <ul>
+          <% @badge.plan_templates.each do |plan_template| %>
+            <li><%= plan_template.name %></li>
+          <% end %>
+        </ul>
+
+        <p>
+          You'll need to <span class="semi-bold yellow">remove it from each Badge Plan Template</span> before you can put it in the trash.
+        </p>
+      </div>
+    <% end %>
+
+
+    <%= link_to "put it in the trash",
+        school_studio_badge_mgmt_badge_status_path(current_school, current_studio, @badge, badge: { status: "trash", return_to: "badge" }),
+        method: :post,
+        class: "button button-danger #{ 'disabled' unless @badge.trashable? }" %>
+  </div>
+</div>

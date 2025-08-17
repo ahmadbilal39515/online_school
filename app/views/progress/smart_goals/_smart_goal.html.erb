@@ -1,0 +1,93 @@
+<div id="smart_goal_with_challenge_<%= smart_goal.random_id %>"
+     class="smart-goal locked_for_non_scope_users <%= 'overdue' if smart_goal.overdue %>"
+     data-controller="smart-goal lock"
+     data-lock-at="<%= js_date(smart_goal.due_date.end_of_day) %>">
+  <%= simple_form_for :smart_goal,
+      url: school_studio_progress_user_smart_goal_path(current_school, current_studio, smart_goal.creator, smart_goal.random_id),
+      method: :patch, remote: true do |f| %>
+
+    <div class="smart-goal-inner-wrapper">
+      <div class="smart-goal-circle" data-target="smart-goal.circle">
+        
+        <div class="bold my-2">
+          <%= render "progress/smart_goals/accomplished_and_unit", smart_goal: smart_goal %>
+        </div>
+
+        <div class="info-small m-0">
+          <% if show_points_for_smart_goal?(smart_goal) %>
+            <span class="points-earned bold">
+              <span id="pointsEarnedValue" data-target="smart-goal.pointsEarned"> <%= smart_goal.points_earned %></span> points
+            </span>
+
+            <span class="separator-dot"></span>
+          <% end %>
+
+          <span><%= smart_goal.category_name %></span>
+        </div>
+        
+        <%= render "progress/smart_goals/last_saved", smart_goal: smart_goal %>
+        <% if can? :edit, smart_goal.challenge %>
+          <div class="dropdown">
+            <a class="" href="#" role="button" id="smart_goal_with_challenge_<%= smart_goal.random_id %>_dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <%= fa_icon "chevron-circle-down" %>
+            </a>
+
+            <div class="dropdown-menu" aria-labelledby="smart_goal_with_challenge_<%= smart_goal.random_id %>_dropdown">
+              <%= link_to "Delete SMART Goal",
+                  school_studio_progress_user_smart_goal_path(current_school, current_studio, smart_goal.creator, smart_goal),
+                  class: "dropdown-item", method: :delete, remote: true %>
+            </div>
+          </div> <!-- end dropdown -->
+        <% end %>
+      </div>
+
+      <div class="ui-cards">
+        <div class="ui-card solid-style">
+          <div class="ui-card-header">
+            <h2>Goal</h2>
+          </div>
+
+          <div class="ui-card-body">
+            <div class="d-flex">
+              <input type="text" disabled value="<%= smart_goal.smart_method_name %>">
+
+              <% if smart_goal.smart_method_description.present? %>
+                <div class="pill sm question ml d-flex align-items-center" data-toggle="popover" data-trigger="hover" title="<%= smart_goal.smart_method_name %>" data-content="<%= smart_goal.smart_method_description %>">?</div>
+              <% end %>
+            </div>
+
+            <%= render "progress/smart_goals/fields_for_#{smart_goal.smart_method_structure}", smart_goal: smart_goal, f: f %>
+          </div>
+        </div> <!-- end ui-card -->
+
+        <div class="ui-card solid-style">
+          <div class="ui-card-header">
+            <h2>Accomplishment</h2>
+          </div>
+
+          <div class="ui-card-body">
+            <div class="mad-lib-sentence mt0">
+              <%= render "progress/smart_goals/accomplishment_for_#{smart_goal.smart_method_structure}", smart_goal: smart_goal, f: f %>
+            </div>
+
+            <div class="mad-lib-sentence">
+              <% if smart_goal.smart_method_has_additional_question? %>
+                <label><%= smart_goal.smart_method_additional_question %></label>
+                <%= f.input :additional_answer, required: false,
+                    label: false,
+                    hint: "Fill in to #{show_points_for_smart_goal?(smart_goal) ? 'receive points' : 'complete goal'}.",
+                    input_html: {
+                      value: smart_goal.additional_answer,
+                      data: {
+                        action: "keyup->smart-goal#valueChange",
+                        target: "smart-goal.answerToAdditionalQuestion"
+                      },
+                    } %>
+              <% end %>
+            </div>
+          </div>
+        </div> <!-- end ui-card -->
+      </div> <!-- end ui-cards -->
+    </div> <!-- end smart-goal-inner-wrapper -->
+  <% end %>
+</div>

@@ -1,0 +1,28 @@
+.appeal-modal {
+  font-size: 0.9rem;
+
+  h5 {
+    margin-bottom: 0.5rem;
+  }
+
+  .transaction {
+    .comment {
+      margin: 0.333rem 0 0;
+    }
+  }
+}
+
+.appeal.summary {
+  color: $grey;
+
+  .pill {
+    margin-bottom: 0;
+  }
+
+  p {
+    font-size: 0.9rem;
+    margin-bottom: 0.333rem;
+
+    &:last-child { margin: 0; }
+  }
+}

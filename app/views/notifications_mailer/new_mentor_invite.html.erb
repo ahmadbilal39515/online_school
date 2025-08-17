@@ -1,0 +1,14 @@
+<div class="box">
+  <p>Hi <%= @invite.nickname %>,</p>
+
+  <p>
+    <%= @invite.user_name %> has invited you to be their mentor on Journey Tracker.
+  </p>
+
+  <%= link_to "Review the covenant",
+      public_mentors_invite_url(@invite), class: "button" %>
+</div>
+
+<p class="grey">
+  <%= @invite.school_name %>
+</p>

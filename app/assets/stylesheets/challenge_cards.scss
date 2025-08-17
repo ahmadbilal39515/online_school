@@ -1,0 +1,231 @@
+@mixin challenge-card-style($background: $light-blue, $color: white, $background-header: rgba(black, 0.1)) {
+  background-color: $background;
+  color: $color;
+  .challenge-card-header { background-color: $background-header;}
+
+  .dropdown-toggle i { color: rgba(white, 0.7); &:hover, &:active, &:focus { color: white } }
+}
+
+.challenge-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: $light-blue;
+  color: white;
+  width: 100%;
+  min-width: 120px;
+  max-width: 100%;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 6px 0 rgba(0,0,0,.15);
+  border-radius: 4px;
+  transition: 200ms all;
+  font-size: 12px;
+  @include challenge-card-style($background: $light-blue, $background-header: darken($light-blue, 7%));
+
+  @media (max-width: 768px) {
+    .responsive-box {
+      min-height: 100px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .responsive-box {
+      min-height: 80px;
+    }
+  }
+
+  .challenge-card-header {
+    font-size: 0.8em;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 10px;
+    border-radius: 4px 4px 0 0;
+    min-height: 15px;
+    width: 100%; 
+    box-sizing: border-box;
+  }
+
+  .challenge-card-body {
+    padding: 5px 10px 10px;
+    word-wrap: break-word;
+
+    .name { font-weight: 500; }
+  }
+
+  .challenge-card-footer {
+    margin-top: auto;
+    padding: 0 10px 10px;
+    font-size: 0.8em;
+  }
+
+  .card-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    line-height: 0;
+    margin-left: -4px;
+
+    .pill {
+      margin-left: 4px;
+    }
+  }
+
+  .pill {
+    font-size: 0.67em;
+    line-height: 1.5;
+    margin-top: 4px;
+    padding: 1px 0.33em;
+    border-radius: 4px;
+    font-weight: bold;
+    border: 0;
+    box-shadow: none;
+    border: 1px solid white;
+
+    .feather, .icon {
+      color: inherit;
+      font-size: inherit;
+      height: 0.67em;
+      width: auto;
+      margin: 0 3px 0 0;
+    }
+
+    &.optional { border-color: $light-blue; }
+
+    &.quick-link {
+      z-index: 20;
+    }
+  }
+
+  .card-info-bits {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+
+    .bit {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin-right: 0.75em;
+    }
+
+    a.bit {
+      color: inherit;
+      z-index: 20;
+    }
+
+    .feather, .icon {
+      height: 0.8em;
+      width: auto;
+      margin-right: 0.25rem;
+      margin-bottom: -1px;
+    }
+  }
+
+  &.overdue { @include challenge-card-style($background: $red, $background-header: darken($red, 12%)); }
+  &.opted-out, &.not-on-badge-plan, &.optional {
+    @include challenge-card-style($background: $bg-grey, $color: $light-blue, $background-header: darken($light-blue, 7%));
+    .challenge-card-header {
+      color: white;
+    }
+  }
+  &.completed { @include challenge-card-style($background: $green, $background-header: darken($green, 5%)); }
+  &.in_review { @include challenge-card-style($background: $teal, $background-header: darken($teal, 5%)); }
+  &.next-up-self-scheduled { @include challenge-card-style($background: $purple, $background-header: darken($purple, 5%)); }
+  &.late { @include challenge-card-style($background: $yellow, $background-header: darken($yellow, 5%)); }
+  &.draft { @include challenge-card-style($background: $orange  !important, $background-header: darken($orange, 5%)!important); }
+  &.launch-card { @include challenge-card-style($background: #555555, $background-header:#444444);  }
+
+  &:hover, &:active, &:focus {
+    text-decoration: none;
+    box-shadow: 0 3px 7px 0 rgba(0,0,0,.25);
+    z-index: 1;
+    transform: translateY(-2px);
+  }
+
+  .dropdown-toggle::after { content: none; }
+  .dropdown-toggle i {
+    color: rgba(white, 0.7);
+    transition: 200ms all;
+    &:hover, &:active, &:focus { color: white }
+  }
+  .dropdown {
+    z-index: 10;
+  }
+}
+
+.daily-challenges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1rem;
+
+  .challenge-card {
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0;
+    max-width: 100%;
+    font-size: 18px;
+
+    .challenge-card-header {
+      padding: 0.5rem 1rem;
+      font-size: 0.8em;
+      font-weight: 300;
+    }
+
+    .challenge-card-body {
+      padding: 1rem 1rem;
+      font-size: 1.25em;
+
+      .name { font-weight: bold; }
+      .pill { font-size: 0.5em; }
+    }
+
+    .challenge-card-footer {
+      margin-top: auto;
+      padding: 0.5rem 1rem;
+      font-size: 0.8em;
+    }
+  }
+}
+
+.smart-goal-challenge-card {
+  border: 1px solid $light-blue;
+  border-radius: 4px;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 6px 0 rgba(0,0,0,.15);
+
+  .challenge-card-body {
+    padding: 2px 4px;
+  }
+
+  .challenge-card-footer {
+    font-size: 0.8em;
+    color: white;
+    background-color: $light-blue;
+    padding: 2px 4px;
+  }
+
+  &.completed { color: $green; border-color: $green; .challenge-card-footer { background-color: $green; } }
+  &.purple { color: $purple; border-color: $purple; .challenge-card-footer { background-color: $purple; } }
+  &.in_review { color: $teal; border-color: $teal; .challenge-card-footer { background-color: $teal; } }
+  &.late, &.yellow { color: $yellow; border-color: $yellow; .challenge-card-footer { background-color: $yellow; } }
+  &.overdue { color: $red; border-color: $red; .challenge-card-footer { background-color: $red; } }
+  &.blue { color: $light-blue; border-color: $light-blue; .challenge-card-footer { background-color: $light-blue; } }
+}
+
+.weekly-tracker {
+  .challenge-card .challenge-card-footer {
+    display: none;
+  }
+
+  .challenge-card .challenge-card-footer .launch-card {
+    display: none;
+  }
+}
+
+.challenge-card.launch-card {
+  padding: 0 !important;
+}

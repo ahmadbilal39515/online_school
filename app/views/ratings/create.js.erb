@@ -1,0 +1,15 @@
+<% if @rating.submission_type == "BadgeSubmission" %>
+  $('#<%= dom_id @rating.submission %>').replaceWith("<%= j render 'progress/badge_submissions/badge_submission', badge_submission: @rating.submission, effects: true %>");
+<% else %>
+  $('#<%= dom_id @rating.submission %>').replaceWith("<%= j render 'progress/submissions/submission', submission: @rating.submission %>");
+<% end %>
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();
+$(document).trigger("icons:reload");
+$(document).trigger("js-items:reload");
+
+window.ratingAlreadySubmitted = true;
+
+// Hide modal using Bootstrap 4 syntax
+$("#new_rating_modal").modal('hide');
+$(".modal-backdrop").remove();

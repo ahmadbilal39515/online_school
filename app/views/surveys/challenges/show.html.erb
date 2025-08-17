@@ -1,0 +1,13 @@
+<%= render "surveys/layouts/nav", current_survey: @survey %>
+
+<% if current_user.admin_role? %>
+  <% if @survey.open? %>
+    <%= render "close_survey" %>
+  <% elsif @survey.pending_guide_review? %>
+    <%= render "pending_guide_review" %>
+  <% elsif @survey.pending_quality_scoring? %>
+    <%= render "quality_scoring" %>
+  <% elsif @survey.results_published? %>
+    <%= render "results" %>
+  <% end %>
+<% end %>

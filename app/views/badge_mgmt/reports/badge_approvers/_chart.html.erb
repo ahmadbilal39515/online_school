@@ -1,0 +1,60 @@
+<div class="chart-wrapper big"><div id="chart" data-target="reports.chart"></div></div>
+
+<script type="text/javascript">
+
+Highcharts.chart('chart', {
+  chart: {
+      type: 'column'
+  },
+  title: {
+      text: "<%= @report.start_date.strftime('%A, %b %e, %Y') %> to <%= @report.end_date.strftime('%A, %b %e, %Y') %>"
+  },
+  xAxis: {
+      categories: <%= raw(@report.students.map(&:name)) %>,
+      labels: {
+        step: 1,
+        rotation: 270
+      }
+  },
+  yAxis: {
+      title: {
+          text: null
+      },
+      labels: {
+          formatter: function () {
+              return this.value;
+          }
+      }
+  },
+
+  plotOptions: {
+      series: {
+          stacking: 'normal'
+      }
+  },
+
+  tooltip: {
+      formatter: function () {
+          return '<b>' + this.series.name + ', ' + this.point.category + '</b><br/>' +
+              'Amount: ' + Highcharts.numberFormat(Math.abs(this.point.y), 0);
+      }
+  },
+  series: [{
+      name: 'Badges reviewed for fellow <%= current_school.attendee_plural %>',
+      data: <%= raw(@report.badge_reviews_given_per_student) %>
+  }, {
+      name: 'Fellow <%= current_school.attendee_plural %> who reviewed my Badges',
+      data: <%= raw(@report.badge_reviews_asked_per_student) %>
+  }],
+  credits: {
+      enabled: false
+  },
+  exporting: {
+    buttons: {
+      contextButton: {
+        menuItems: Highcharts.getOptions().exporting.buttons.contextButton.menuItems.filter(item => item !== 'openInCloud')
+      }
+    }
+  }
+});
+</script>

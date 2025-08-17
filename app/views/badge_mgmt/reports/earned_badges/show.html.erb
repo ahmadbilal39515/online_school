@@ -1,0 +1,27 @@
+<%= render "badge_mgmt/layouts/nav" %>
+<%= render "badge_mgmt/reports/nav" %>
+
+<div class="box overflow-auto">
+  <div class="box-header">
+    <div class="card-summary">
+      <div class="card-content">
+        <h1>Studio Badges Earned</h1>
+      </div>
+    </div> <!-- end card-summary -->
+
+    <div class="box-header-actions">
+    </div>
+  </div>
+
+  <% if @report.active? %>
+    <div class="box-body no-padding-x">
+      <%= render "chart" %>
+    </div>
+  <% else %>
+    <div class="box-body">
+      <p class="blank_slate grey mb-0">
+        No data for this report...
+      </p>
+    </div>
+  <% end %>
+</div>

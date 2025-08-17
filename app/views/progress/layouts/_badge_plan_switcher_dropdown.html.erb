@@ -1,0 +1,37 @@
+<div class="dropdown show">
+  <a class="dropdown-toggle button button-border nowrap" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <% if url_include?("schedule") %>
+      <%= current_user_scope? ? "My Schedule" : "Schedule" %>
+    <% else %>
+      Progress View
+    <% end %>
+  </a>
+
+  <div class="dropdown-menu dropdown-menu-right">
+    <div class="dropdown-item dropdown-item-with-default-selector">
+      <%= link_to school_studio_progress_user_badge_plan_schedule_path(current_school, current_studio, user), 
+          class: "absolute-link" do %><% end %>
+      <div class="content"> <%= current_user_scope? ? "My Schedule" : "Schedule" %> </div>
+      <% if current_user_scope? %>
+        <div class="actions">
+          <%= link_to school_studio_progress_user_badge_plan_path(current_school, current_studio, user, badge_plan: { default_view: "schedule" }), 
+              class: "selector-dot #{ 'active' if @badge_plan_facade.default_view == "schedule" }",
+              method: :put do %><% end %>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="dropdown-item dropdown-item-with-default-selector">
+      <%= link_to school_studio_progress_user_badge_plan_progress_path(current_school, current_studio, user, user), 
+          class: "absolute-link" do %><% end %>
+      <div class="content"> Progress </div>
+      <% if current_user_scope? %>
+        <div class="actions">
+          <%= link_to school_studio_progress_user_badge_plan_path(current_school, current_studio, badge_plan: { default_view: "progress" }), 
+              class: "selector-dot #{ 'active' if @badge_plan_facade.default_view == "progress" }", 
+              method: :put do %><% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

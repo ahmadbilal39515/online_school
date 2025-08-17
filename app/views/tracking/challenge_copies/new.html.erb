@@ -1,0 +1,39 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h5>Copy Challenge</h5>
+      <h2><%= @challenge.name %></h2>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <%= simple_form_for @challenge,
+        url: [current_school, current_studio, :tracking, @challenge, :copy],
+        method: :post do |f| %>
+
+      <%= f.input :name, as: :string,
+          label: "Name of new challenge",
+          input_html: {
+            autocomplete: :off,
+            value: "Copy of #{@challenge.name}"
+          } %>
+
+      <% if @challenge.due_date.present? %>
+        <%= render "tracking/challenges/forms/due_date_picker",
+            f: f, date_owner_options: false %>
+      <% end %>
+
+      <% if params[:redirect].present? %>
+        <%= f.input :redirect, as: :hidden,
+          input_html: { value: params[:redirect] } %>
+      <% end %>
+
+      <div class="form-actions">
+        <%= link_to "Cancel",
+            :back,
+            class: "button button-border" %>
+        <%= f.submit "Copy", class: "button" %>
+      </div>
+    <% end %>
+  </div>
+</div>

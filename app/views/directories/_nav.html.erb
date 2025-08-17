@@ -1,0 +1,20 @@
+<div class="box-nav">
+  <% if current_studio.uses_mission_control? && can_see_mission_control? && nav_default_user(local_assigns[:user]) %>
+    <%= link_to [current_school, current_studio, :progress, nav_default_user(local_assigns[:user]), :dashboard],
+        class: "box #{'active' if url_include?('dashboards')}" do %>
+      <%= current_studio.attendee_singular.humanize %>  Mission Control
+    <% end %>
+  <% end %>
+
+  <%= link_to [current_school, current_studio, :directories, :studio],
+      class: "box #{ 'active' if url_include?('directories') && url_include?('studios')}" do %>
+    Studio
+  <% end %>
+
+  <% if !current_studio.is_excluded_from_directory %>
+    <%= link_to [current_school, current_studio, :directories, :school],
+        class: "box #{ 'active' if url_include?('directories') && url_include?('schools') }" do %>
+      School
+    <% end %>
+  <% end %>
+</div>

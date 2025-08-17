@@ -1,0 +1,13 @@
+<%= simple_form_for assignment,
+    url: [current_school, current_studio, :progress, assignment.user, assignment, :level] do |f| %>
+
+  <%= f.association :plan_template_level,
+      collection: assignment.available_levels_to_move_to,
+      label_method: :name, include_blank: "Extra Badge",
+      label: "Select a level" %>
+
+  <div class="form-actions">
+    <button type="button" class="button button-border" data-dismiss="modal">Cancel</button>
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} level", class: "button" %>
+  </div>
+<% end %>

@@ -1,0 +1,14 @@
+<div class="box-nav">
+  <%= link_to [current_school, current_studio, :progress, current_user, :badge_plan],
+  class: "box #{ 'active' if url_include?('badge_plans') }" do %>
+    My Badge Plan
+  <% end %>
+  <%= link_to [current_school, current_studio, :progress, current_user, :badge_library],
+  class: "box #{ 'active' if current_page?(school_studio_progress_user_badge_library_path(current_school, current_studio, current_user)) }" do %>
+    All Available Badges
+  <% end %>
+  <%= link_to school_studio_badge_mgmt_reports_earned_badges_path(current_school, current_studio),
+      class: "box #{'active' if url_include?('reports')}" do %>
+    Reports
+  <% end %>
+</div>

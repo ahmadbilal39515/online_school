@@ -1,0 +1,64 @@
+<%= simple_form_for @user, 
+    url: [current_school, current_studio, :my_profile],
+    html: {
+      data: {
+        controller: "challenge-form",           
+        autosave: @user.class.name,  
+        record_id: @user.id
+      }
+    } do |f| %>
+  <div data-controller="file-preview" class="mb-3 center">
+    <%= image_tag avatar_url(current_user), class: "avatar preview mx-auto",
+        data: { target: "file-preview.preview" } %>
+
+    <div class="button-wrapper">
+      <div class="button button-border mt-2" data-action="click->file-preview#chooseFile">
+        Change picture
+      </div>
+    </div>
+
+    <%= f.file_field :avatar, accept: 'image/png,image/gif,image/jpeg,image/jpg',
+                      class: "hidden",
+                      data: {
+                        target: "file-preview.fileInput",
+                        action: "change->file-preview#previewNewFile"
+                      } %>
+  </div>
+
+  <div class="separation-top separation-bottom">
+    <h4 class="bold mb-1">
+      <%= current_user.name %>
+    </h4>
+    <p class="grey mb-1">
+      <% if current_user.student? %>
+        <%= current_school.attendee_singular.humanize %>
+      <% else %>
+        <%= current_user.role.humanize %>
+      <% end %>
+    </p>
+    <% if !current_user.mentor? %>
+      <p class="grey mb-1">
+        <%= current_user.email %>
+      </p>
+    <% end %>
+    <% if current_user.birth_date.present? %>
+      <p class="grey mb-0">
+        🎂 <%= current_user.birth_date.strftime("%b %e") %>
+      </p>
+    <% end %>
+  </div>
+
+  <div class="separation-top separation-bottom">
+    <div class="trix-wrapper left">
+      <%= f.input :about, as: :hidden, input_html: { id: "user_about" } %>
+      <label>About me</label>
+      <trix-editor input="user_about" class="trix-content" placeholder="Write away..."></trix-editor>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", :back,
+          class: "button button-border" %>
+    <%= f.submit "Save my Changes", class: "button" %>
+  </div>
+<% end %>

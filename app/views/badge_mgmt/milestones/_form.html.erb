@@ -1,0 +1,43 @@
+<%= simple_form_for [current_school, current_studio, :badge_mgmt, milestone.badge, milestone],
+    html: { data: { target: "collapsable-form.form" } },
+    remote: true do |f| %>
+
+  <div data-controller="file-preview" class="d-flex" data-file-preview-purge-name="milestone[purge_image]">
+    <div data-target="file-preview.bucket" class="mr-4 d-flex flex-column align-items-center <%= 'hidden' unless milestone.image.attached? %>">
+      <div class="file-preview-wrapper">
+        <img src="<%= milestone.image.attached? ? url_for(milestone.image) : '' %>"
+        data-target="file-preview.preview"
+        data-action="click->file-preview#chooseFile"
+        class="milestone-img mb-2">
+
+        <div class="bubble">
+          Change Image
+        </div>
+      </div>
+
+      <div class="grey small center underline cursor-pointer" data-action="click->file-preview#setUpForPurge">Remove Image</div>
+
+      <%= f.file_field :image, accept: 'image/png,image/gif,image/jpeg,image/jpg',
+          class: "hidden",
+          data: {
+            target: "file-preview.fileInput",
+            action: "change->file-preview#previewNewFile"
+          } %>
+    </div>
+
+    <div class="content">
+      <%= f.input :name %>
+      <%= f.input :description %>
+
+      <div class="button button-border sm <%= 'hidden' if milestone.image.attached? %>"
+           data-action="click->file-preview#chooseFile"
+           data-target="file-preview.addButton">
+        Add Image
+      </div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <a href="#" class="button button-border cancel_button" data-action="click->collapsable-form#collapse">Cancel</a>
+    <%= f.button :submit, class: "button" %>
+  </div>
+<% end %>

@@ -1,0 +1,14 @@
+<div class="nested-fields">
+  <%= f.input :start_date %>
+  <%= f.input :end_date %>
+
+  <div class="sessions">
+    <%= link_to_add_association "+ Add session", f, :sessions %>
+    <%= f.simple_fields_for :sessions do |session| %>
+      <%= render "session_fields", f: session %>
+      <%= link_to_add_association "+ Add session", f, :sessions %>
+    <% end %>
+  </div>
+
+  <%= link_to_remove_association "Remove year", f %>
+</div>

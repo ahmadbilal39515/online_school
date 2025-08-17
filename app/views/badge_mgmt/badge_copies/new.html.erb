@@ -1,0 +1,85 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>Copy Badge: <%= @badge.name %></h2>
+      <p>
+        Copying a badge will copy all milestones and challenges to a new badge.
+      </p>
+    </div>
+  </div>
+
+  <div class="box-body">
+  <%= simple_form_for @badge,
+  url: school_studio_badge_mgmt_badge_copy_path(
+    current_school,
+    current_studio,
+    @badge,
+    (params[:view] == 'global_network' ? { view: 'global_network' } : {})
+  ),
+  method: :post do |f| %>
+
+  <%= hidden_field_tag :view, "global_network" if params[:view] == "global_network" %>
+
+  <%= f.input :name, as: :string,
+      label: "Name of new badge",
+      input_html: {
+        autocomplete: :off,
+        value: "Copy of #{@badge.name}"
+      } %>
+
+  <% if current_user.super_admin? && Flipper.enabled?(:badge_module, current_school) %>
+    <!-- SUPER ADMIN VERSION -->
+    <div data-controller="school-studio-select">
+      <%= select_tag :school_id,
+          options_from_collection_for_select(all_active_schools_with_studios, :id, :name),
+          include_blank: "Select a school",
+          class: "form-select",
+          data: { school_studio_select_target: "school", action: "change->school-studio-select#update" } %>
+
+      <% grouped_studios = all_active_schools_with_studios
+        .select { |school| school.studios.active.any? }
+        .sort_by(&:name)
+        .index_with { |school| school.studios.active.order(:name) } %>
+
+      <% studio_options_html = raw(
+        grouped_studios.map do |school, studios|
+          content_tag(:optgroup, label: school.id) do
+            options_for_select(studios.map { |s| [s.name, s.id] })
+          end
+        end.join.html_safe
+      ) %>
+
+      <%= f.input :studio_id, as: :select,
+          label: "Studio",
+          collection: [],
+          include_blank: "Select a studio",
+          input_html: {
+            data: {
+              school_studio_select_target: "studio",
+              options: studio_options_html
+            },
+            disabled: true
+          } %>
+    </div>
+  <% else %>
+    <!-- DEFAULT VERSION -->
+    <div data-controller="dynamic-select">
+      <%= f.input :studio_id, as: :select,
+          label: "Copy to", include_blank: false,
+          collection: accessible_studios,
+          input_html: { data: { target: "dynamic-select.parent", action: "change->dynamic-select#update" } } %>
+      <%= f.input :category_id, as: :grouped_select, required: true,
+          collection: accessible_studios,
+          group_method: :active_categories,
+          group_label_method: :id,
+          label_method: :name,
+          input_html: { data: { target: "dynamic-select.child" } } %>
+    </div>
+  <% end %>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", :back, class: "button button-border" %>
+    <%= f.submit "Copy", class: "button" %>
+  </div>
+<% end %>
+</div>

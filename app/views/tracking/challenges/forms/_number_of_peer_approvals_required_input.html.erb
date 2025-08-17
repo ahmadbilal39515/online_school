@@ -1,0 +1,6 @@
+<%= f.input :number_of_peer_approvals_required, label: false,
+    as: :select,
+    include_blank: false,
+    wrapper_html: { class: "pill-input", data: { toggle: "tooltip", delay: { show: 300 }, title: "Number of peer approvals that are required for this #{ f.object.class.name.downcase } to be completed"  } },
+    input_html: { class: "custom-select pill-input-style-approvals-requires" },
+    collection: (0..5).map { |i| ["#{ pluralize(i, 'Peer Approval') } Required".html_safe, i] }  %>

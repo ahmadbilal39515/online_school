@@ -1,0 +1,36 @@
+<%= render "progress/challenges/defaults/survey_navigator", survey: current_survey %>
+
+<% if current_user.student? %>
+  <div class="box-nav">
+    <%= link_to school_studio_surveys_challenge_result_path(current_school, current_studio, current_survey, current_user),
+        class: "box #{'active' if current_page?(school_studio_surveys_challenge_result_path(current_school, current_studio, current_survey, current_user))}" do %>
+      My Results
+    <% end %>
+
+    <%= link_to school_studio_surveys_challenge_reports_reviews_path(current_school, current_studio, current_survey),
+        class: "box #{'active' if url_include?('reports')}" do %>
+      Reports
+    <% end %>
+  </div>
+<% end %>
+
+<% if current_user.admin_role? %>
+  <div class="box-nav">
+    <%= link_to school_studio_surveys_challenge_path(current_school, current_studio, current_survey),
+        class: "box #{'active' if current_page?(school_studio_surveys_challenge_path(current_school, current_studio, current_survey))}" do %>
+      Survey Dashboard
+    <% end %>
+
+    <% if current_survey.participants.present? %>
+      <%= link_to school_studio_surveys_challenge_result_path(current_school, current_studio, current_survey, current_survey.participants.first),
+          class: "box #{'active' if controller_name == 'results' }" do %>
+        <%= current_school.attendee_singular.humanize %> Results
+      <% end %>
+    <% end %>
+
+    <%= link_to school_studio_surveys_challenge_reports_avg_rating_path(current_school, current_studio, current_survey),
+        class: "box #{'active' if url_include?('reports')}" do %>
+      Reports
+    <% end %>
+  </div>
+<% end %>

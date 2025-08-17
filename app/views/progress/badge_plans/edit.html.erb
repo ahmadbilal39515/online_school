@@ -1,0 +1,23 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="image-and-content-card">
+        <%= image_tag avatar_url(@badge_plan.user), class: "avatar card-img" %>
+        <div class="card-content">
+          <h2>
+            <%= @badge_plan.user_first_name %>'s Badge Plan
+          </h2>
+        </div>
+      </div>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back",
+          [current_school, current_studio, :progress, @badge_plan.user, :badge_plan],
+          class: "button button-border nowrap" %>
+    </div>
+  </div>
+  <div class="box-body">
+    <p class="normal-weight">Change Badge Plan</p>
+    <%= render "form", badge_plan: @badge_plan %>
+  </div>
+</div>

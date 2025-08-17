@@ -1,0 +1,1 @@
+$("#notification_subscription_for_<%= dom_id @subscription.subscribable %>").html("<%= j render 'notifications/subscriptions/unsubscribe', subscribable: @subscription.subscribable, host: @subscription.host %>");

@@ -1,0 +1,24 @@
+<div class="date-and-time-wrapper mt-3" data-target="due-date-picker.dateAndTimeWrapper">
+  <div class="date-and-time-inputs-wrapper">
+    <div class="date-field-wrapper">
+      <%= f.input :due_date, label: false, placeholder: "Click to select a date",
+        as: :string,
+        required: local_assigns[:date_required],
+        wrapper_html: { class: "mb-0" },
+        input_html: {
+          class: "datepicker", autocomplete: :off,
+          value: f.object.formatted_due_date,
+          data: {
+            target: "due-date-picker.dateInput",
+            action: "change->due-date-picker#changeDueDate",
+            behavior: "#{ 'undeleteable' if local_assigns[:date_required] }"
+          }
+        } %>
+    </div>
+
+    <div class="time-field-wrapper">
+      <%= f.input :due_date_time, as: :deadline, label: false,
+          wrapper_html: { class: "mb-0" } %>
+    </div>
+  </div>
+</div> <!-- end date-and-time-wrapper -->

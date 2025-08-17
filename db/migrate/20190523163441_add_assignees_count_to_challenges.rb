@@ -1,0 +1,5 @@
+class AddAssigneesCountToChallenges < ActiveRecord::Migration[5.2]
+  def change
+    add_column :challenges, :assignees_count, :integer, null: false, default: 0
+  end
+end

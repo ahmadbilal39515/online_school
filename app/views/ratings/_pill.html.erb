@@ -1,0 +1,3 @@
+<div class="pill yellow" data-toggle="popover" data-trigger="manual" data-placement="top" data-content='<%= render "ratings/aggregated_summary", rateable: rateable %>'>
+  <%= fa_icon "star", class: "icon" %> <%= rateable.avg_rating ? rateable.avg_rating.round(1) : "Feedback" %>
+</div>

@@ -1,0 +1,83 @@
+<div class="chart-wrapper big"><div id="chart" data-target="reports.chart"></div></div>
+
+<script type="text/javascript">
+
+Highcharts.SVGRenderer.prototype.symbols['c-rect'] = function (x, y, w, h) {
+  return ['M', x, y + h / 2, 'L', x + w, y + h / 2];
+};
+
+Highcharts.chart('chart', {
+
+    colors: ['#27ae60'],
+
+    chart: {
+        type: 'columnrange',
+        inverted: true
+    },
+
+    title: {
+        text: "<%= @report.user_name %>, <%= @report.smart_method_name %>"
+    },
+
+    subtitle: {
+        text: "<%= @report.start_date.strftime('%A, %b %e, %Y') %> to <%= @report.end_date.strftime('%A, %b %e, %Y') %>"
+    },
+
+    xAxis: {
+        categories: <%= raw(@report.date_range.map { |date| date.strftime("%b %d") }) %>,
+    },
+
+    yAxis: {
+        title: {
+            text: '<%= (@report.smart_method_unit_of_measure_plural.presence || @report.smart_method_unit_of_measure).humanize %>'
+        }
+    },
+
+    tooltip: {
+        formatter: function () {
+            if (this.series.type == "scatter") {
+              return false
+            }
+            return '<b>Date: </b>' + this.point.category + '<br/>' +
+            '<b>Started at: </b>' + this.point.low + ' ' + this.series.name + '<br/>' +
+            '<b>Goal: </b>' + this.point.goal + ' ' + this.series.name + '<br/>' +
+            '<b>Ended at: </b>' + this.point.high + ' ' + this.series.name + '<br/>' +
+            '<b>Net change: </b>' + this.point.change + ' ' + this.series.name + '<br/>' +
+            '<b>Question: </b>' + this.point.question + '<br/>' +
+            '<b>Answer: </b>' + this.point.answer + '<br/>'
+            ;
+        }
+    },
+
+    plotOptions: {
+      columnrange: {
+          dataLabels: {
+              enabled: true,
+              format: '{y}'
+          }
+      }
+    },
+
+    legend: {
+        enabled: false
+    },
+
+    series: [{
+        name: '<%= (@report.smart_method_unit_of_measure_plural.presence || @report.smart_method_unit_of_measure).humanize %>',
+        data: <%= raw(@report.personal_smart_goal_progress.to_json) %>
+    }, {
+      marker: {
+        symbol: 'c-rect',
+        lineWidth: <%= (@report.date_range.count > 35) ? 2 : 3 %>,
+        lineColor: Highcharts.getOptions().colors[1],
+        radius: <%= (@report.date_range.count > 35) ? 4 : 8 %>
+      },
+      type: 'scatter',
+      data: <%= raw(@report.personal_smart_goal_progress.map { |g| g.compact.present? && g[:goal] }.to_json) %>
+    }],
+
+    credits: {
+        enabled: false
+    }
+});
+</script>

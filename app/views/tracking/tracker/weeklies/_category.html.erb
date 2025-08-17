@@ -1,0 +1,88 @@
+<% if @tracker.challenges_for(type: "OneOffTask", category: category).present? %>
+  <tr class="divider">
+    <th scope="row" colspan="99">
+      <div class="divider-content">
+        <div class="divider-content-left">
+          <div class="name"> One-off challenges </div>
+          <div class="category-name">
+            <i class="icon-in-line" data-feather="book" stroke-width="1"></i>
+            <%= category.name %>
+          </div>
+        </div>
+      </div>
+    </th>
+  </tr>
+  <tr>
+    <% @tracker.weekdays.each do |day| %>
+      <td class="day-col">
+        <%= render partial: "tracking/tracker/weeklies/challenge_card",
+            collection: @tracker.challenges_for(type: "OneOffTask", category: category, day: day),
+            as: :challenge %>
+      </td>
+    <% end %>
+  </tr>
+<% end %>
+
+<% if @tracker.challenges_for(type: "SurveyTask", category: category).present? ||
+      @tracker.challenges_for(type: "QualityScoringTask", category: category).present? %>
+  <tr class="divider">
+    <th scope="row" colspan="99">
+      <div class="divider-content">
+        <div class="divider-content-left">
+          <div class="name"> 360 Surveys </div>
+          <div class="category-name">
+            <i class="icon-in-line" data-feather="book" stroke-width="1"></i>
+            <%= category.name %>
+          </div>
+        </div>
+      </div>
+    </th>
+  </tr>
+  <tr>
+    <% @tracker.weekdays.each do |day| %>
+      <td class="day-col">
+        <%= render partial: "tracking/tracker/weeklies/challenge_card",
+            collection: @tracker.challenges_for(type: "SurveyTask", category: category, day: day),
+            as: :challenge %>
+        <%= render partial: "tracking/tracker/weeklies/challenge_card",
+            collection: @tracker.challenges_for(type: "QualityScoringTask", category: category, day: day),
+            as: :challenge %>
+      </td>
+    <% end %>
+  </tr>
+<% end %>
+
+<% @tracker.badges(category: category).each do |badge| %>
+  <tr class="divider">
+    <th scope="row" colspan="99">
+      <div class="divider-content">
+        <div class="divider-content-left">
+          <div class="name">
+            <%= link_to  badge.name,
+                [current_school, current_studio, :badge_mgmt, badge],
+                class: "subtle-link" %>
+
+            <% if badge.draft? %>
+              <div class="pill draft sm ml" data-toggle="tooltip" data-placement="top" title="Draft Badges don't show up in <%= current_school.attendee_singular %> Weekly Trackers">
+                Draft Badge
+              </div>
+            <% end %>
+          </div>
+          <div class="category-name">
+            <i class="icon-in-line" data-feather="book" stroke-width="1"></i>
+            <%= category.name %>
+          </div>
+        </div>
+      </div>
+    </th>
+  </tr>
+  <tr class="<%= 'draft' if badge.draft? %>">
+    <% @tracker.weekdays.each do |day| %>
+      <td class="day-col">
+        <%= render partial: "tracking/tracker/weeklies/challenge_card",
+            collection: @tracker.challenges_for(type: "BadgeTask", badge: badge, day: day),
+            as: :challenge %>
+      </td>
+    <% end %>
+  </tr>
+<% end %>

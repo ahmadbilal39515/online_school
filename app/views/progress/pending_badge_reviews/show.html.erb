@@ -1,0 +1,54 @@
+<%= render "badge_mgmt/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-0">Pending Badge Reviews</h2>
+    </div>
+    <div class="box-header-actions">
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">From</th>
+          <th scope="col">Badge name</th>
+          <th scope="col">Peer Reviews</th>
+          <th scope="col">Year to Date Reviews Given/Received</th>
+          <th scope="col">Submitted on</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @badge_assignments.present? %>
+          <% @badge_assignments.each do |badge_assignment| %>
+            <tr id="<%= dom_id badge_assignment %>" class="clickable" data-href="<%= school_studio_progress_user_badge_path(current_school, current_studio, badge_assignment.user, badge_assignment.badge) %>">
+              <th scope="row">
+                <span class="avatar-and-name">
+                  <%= image_tag avatar_url(badge_assignment.user), class: "avatar xs" %>
+                  <%= badge_assignment.user_name %>
+                </span>
+              </th>
+              <td> <%= badge_assignment.badge_name %> </td>
+              <td>
+                <span class="sorter hidden"><%= badge_assignment.peer_review_ratio %></span>
+                <%= render "progress/peer_reviews/pill", reviewable: badge_assignment %>
+              </td>
+              <td>
+                <%= badge_assignment.user_peer_reviews_given %>/<%= badge_assignment.user_peer_reviews_received %>
+              </td>
+              <td>
+                <% if badge_assignment.submitted_at %>
+                  <%= badge_assignment.submitted_at.strftime("%b %e, %Y at %l:%M%P") %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        <% else %>
+          <tr> <th colspan="99">No Badge Reviews pending....</th> </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

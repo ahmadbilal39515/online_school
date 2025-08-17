@@ -1,0 +1,16 @@
+<div class="box">
+  <p>👋 Hello <%= @badge_assignment.user_first_name %>, </p>
+
+  <p>
+    Your badge
+    <strong><%= @badge_assignment.badge_name %></strong>
+      has been set to
+    <strong><%= @badge_assignment.status.humanize %></strong>
+    by
+    <%= @badge_assignment.approver_first_name %>.
+  </p>
+
+  <p>
+    Happy <%= Time.current.strftime("%A") %>!
+  </p>
+</div>

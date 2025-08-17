@@ -1,0 +1,55 @@
+<div id="badge-form">
+  <div class="d-flex w-100 justify-content-between gap-2">
+    <%= simple_form_for [current_school, current_studio, :badge_mgmt, @badge],
+        url: update_schedule_school_studio_badge_mgmt_badge_path(current_school, current_studio, @badge),
+        method: :patch, remote: true, html: { class: 'd-inline-block' } do |form| %>
+
+      <div class="form-group">
+        <%= render "badge_mgmt/badges/auto_schedule_due_date_and_time_fields",
+            f: form,
+            date_required: @badge.launch_auto_schedule_start_date,
+            field_name: :launch_auto_schedule_start_date %>
+      </div>
+
+      <div class="form-group">
+        <%= render "badge_mgmt/badges/auto_schedule_due_date_and_time_fields",
+              f: form,
+              date_required: @badge.challenge_auto_schedule_start_date,
+              field_name: :challenge_auto_schedule_start_date %>
+      </div>
+
+      <div class="form-group">
+        <%= render "badge_mgmt/badges/auto_schedule_due_date_and_time_fields",
+              f: form,
+              date_required: @badge.close_auto_schedule_start_date,
+              field_name: :close_auto_schedule_start_date %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :delivery_days, "Quest Delivery Days", class: "delivery-days-label" %>
+
+        <div class="buttons has-addons is-multiline">
+          <% %w[monday tuesday wednesday thursday friday].each do |day| %>
+            <div class="button-container">
+              <%= check_box_tag "badge[delivery_days][]", day, @badge.delivery_days&.include?(day),
+                    id: "day_#{day}", autocomplete: "off", class: "checkbox", style: "display: none;" %>
+              <label class="button is-light" for="day_<%= day %>" style="min-width: 60px; text-align: center;">
+                <%= day[0, 3].capitalize %>
+              </label>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <%= form.submit "Schedule", class: "button is-primary is-small mt-2 is-left" %>
+    <% end %>
+      <div>
+        <% disable_class = @badge.unscheduleble? ? '' : 'disabled' %>
+
+        <%= link_to "Unschedule Badge", "#", class: "button button-border dropdown-item #{disable_class}",
+                  data: { toggle: "modal", target: "#confirm_unschedule_modal_for_#{dom_id @badge}" } %>
+
+        <%= render "badge_mgmt/badges/confirm_unschedule_badge", badge: @badge %>
+      </div>
+  </div>
+</div>

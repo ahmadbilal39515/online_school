@@ -1,0 +1,3 @@
+$(".remote-modal").remove();
+$("body").append("<%= j render 'versions/modal', version: @version %>");
+$("#<%= dom_id @version %>_version_modal").modal("show");

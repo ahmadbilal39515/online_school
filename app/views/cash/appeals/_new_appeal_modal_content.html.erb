@@ -1,0 +1,11 @@
+<div class="modal-content">
+  <div class="modal-body center">
+    <%= render "cash/transactions/transaction", transaction: @appeal.cash_transaction %>
+
+    <hr class="big">
+
+    <div class="left">
+      <%= render "cash/appeals/form", appeal: @appeal %>
+    </div>
+  </div>
+</div>

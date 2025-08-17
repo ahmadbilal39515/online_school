@@ -1,0 +1,67 @@
+<%= render "admin/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-0">
+        <% if params[:archived] %> Archived <% end %> All Network Users
+      </h2>
+    </div>
+
+    <div class="box-header-actions">
+      <%= view_archives_toggle_button(school_studio_admin_everyone_path) %>
+      <%= link_to "Add user", new_school_studio_admin_user_path(current_school, current_studio), class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table backend-table" id="everyone-table">
+      <thead>
+        <tr>
+          <th>First name</th>
+          <th>Last name</th>
+          <th>Email</th>
+          <th class="no-sort">User type</th>
+          <th class="no-sort">School</th>
+          <th class="no-sort">Primary Studio</th>
+          <th class="no-sort" data-filter="false">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="everyone-table-body">
+        <%= render partial: "user_row", collection: @users, as: :user %>
+      </tbody>
+    </table>
+
+    <!-- Loading spinner -->
+    <div id="loading-spinner" class="loading-spinner" style="display: none;">
+      <div class="spinner-content">
+        <div class="spinner"></div>
+        <p>Loading users...</p>
+      </div>
+    </div>
+
+    <div class="pager">
+      <div class="pager-controls">
+        <button class="first" title="First page">«</button>
+        <button class="prev" title="Previous page">‹</button>
+        <span class="pagedisplay"></span>
+        <button class="next" title="Next page">›</button>
+        <button class="last" title="Last page">»</button>
+      </div>
+      <div class="pager-size">
+        <label for="pagesize-select-everyone">Show:</label>
+        <select class="pagesize" id="pagesize-select-everyone">
+          <option value="20">20</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+        <span>per page</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% content_for :javascript do %>
+  <%= javascript_include_tag "backend_table_support" %>
+<% end %>

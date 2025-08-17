@@ -1,0 +1,24 @@
+<h2 class="subtitle with-progress-circle mt-3" data-toggle="collapse" data-target="#collapse_<%= dom_id @badge_facade.badge %>_badge_approval" aria-expanded="<%= are_approvals_expanded?(@badge_facade) ? 'true' : 'false' %>" aria-controls="collapse_<%= dom_id @badge_facade.badge %>_badge_approval">
+  <span class="d-flex align-items-center">
+    Approvals <i data-feather="chevron-down" stroke-width="3" class="ml-1"></i>
+  </span>
+  
+  <%= render "progress/layouts/progress_circle",
+      progress: @badge_facade.badge_assignment_earned? ? 100 : 0,
+      clickable: true %>
+</h2>
+
+<div class="collapse <%= 'show' if are_approvals_expanded?(@badge_facade) %>" id="collapse_<%= dom_id @badge_facade.badge %>_badge_approval">
+  <div class="pl-4">
+    <div class="trix-content">
+      <%= @badge_facade.badge_approval_process.html_safe %>
+    </div>
+
+    <% if @badge_facade.badge_assignment.number_of_peer_approvals_required > 0 %>
+      <%= render "progress/peer_reviews/section",
+          reviewable: @badge_facade.badge_assignment %>
+    <% end %>
+
+    <%= render "progress/badges/review" %>
+  </div>
+</div>

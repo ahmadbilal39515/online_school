@@ -1,0 +1,93 @@
+<%= simple_form_for (local_assigns[:form_action].presence || [current_school, current_studio, :tracking, challengeable]),
+    namespace: local_assigns[:form_namespace],
+    remote: local_assigns[:remote].presence || false,
+    html: {
+      data: {
+        controller: "challenge-form",
+        autosave: challengeable.class.name,  # e.g., "Close" or "BadgeTask"
+        record_id: challengeable.id
+      }
+    } do |f| %>
+
+  <%= f.input :name,
+      placeholder: "Type a title...",
+      input_html: { autofocus: true, class: "title-input" },
+      label: false, required: true %>
+
+  <%= render "tracking/challenges/forms/due_date_picker",
+      f: f, challengeable: challengeable,
+      form_namespace: local_assigns[:form_namespace],
+      date_owner_options: true %>
+
+  <div class="info-bits">
+    <%= f.input :required, as: :select, label: false,
+      include_blank: false,
+      wrapper_html: { class: "pill-input" },
+      input_html: { class: "custom-select" },
+      selected: f.object.persisted? ? f.object.required : true,
+      collection: [["Required", true], ["Optional", false]] %>
+
+    <%= f.input :status, include_blank: false, label: false,
+        wrapper_html: { class: "pill-input" },
+        input_html: { class: "custom-select" },
+        collection: Challenge::STATUSES_FOR_CREATE, label_method: :humanize %>
+
+    <%= render "tracking/challenges/forms/is_rateable_input", f: f %>
+
+   
+
+    <%= render "tracking/challenges/forms/number_of_peer_approvals_required_input", f: f %>
+    <% if challengeable.badge %>
+      <div class="bit">
+        <i data-feather="award"></i>
+        <%= link_to challengeable.badge_name,
+            [current_school, current_studio, :badge_mgmt, challengeable.badge],
+            class: "link" %>
+      </div>
+    <% end %>
+   
+
+    <% if challengeable.category %>
+      <div class="bit">
+        <i data-feather="book"></i>
+        <%= challengeable.category_name %>
+      </div>
+    <% end %>
+
+   <% if local_assigns[:available_launches] %>
+      <%= f.input :launch, as: :select,
+          prompt: "Pick a Launch",
+          label: false,
+          collection: local_assigns[:available_launches],
+          label_method: :name,
+          wrapper_html: { class: "pill-input pill-input-skip-style", data: { toggle: "tooltip", delay: { show: 300 }, title: "You can only add new challenges for launches that already have a challenge scheduled for this week. To add a challenge from a new launch, use the Launches screen." } },
+          input_html: { class: "custom-select pill-input-style-neutral" },
+          required: true %>
+    <% end %>
+  </div>
+
+  <%= render "tracking/challenges/forms/description", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <% if current_studio.uses_challenge_points %>
+    <%= render "tracking/challenges/forms/points_fields", f: f,
+        form_namespace: local_assigns[:form_namespace] %>
+  <% end %>
+
+  <%= render "tracking/challenges/forms/guide_notes", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <%= render "tracking/challenges/forms/advanced_options", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <div class="form-actions">
+    <% if local_assigns[:modal].present? %>
+      <button type="button" class="button button-border" data-dismiss="modal">Cancel</button>
+    <% else %>
+      <%= link_to "Cancel",
+          :back,
+          class: "button button-border" %>
+    <% end %>
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} close", class: "button" %>
+  </div>
+<% end %>

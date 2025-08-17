@@ -1,0 +1,81 @@
+<div class="chart-wrapper tall"><div id="badge_plan_chart"></div></div>
+
+<script type="text/javascript">
+Highcharts.chart('badge_plan_chart', {
+  chart: {
+    type: 'column',
+    inverted: true
+  },
+
+  title: {
+    text: 'Badge Plan'
+  },
+
+  xAxis: {
+    categories: <%= raw(@dashboard.badge_plan_levels.by_position.map(&:name)) %>,
+    labels: {
+      x: -60,
+      rotation: 90
+    }
+  },
+
+  yAxis: {
+    allowDecimals: false,
+    min: 0,
+    title: {
+      text: 'Badges'
+    },
+    stackLabels: {
+      enabled: true,
+      crop: false,
+      overflow: 'none',
+      align: 'left',
+      textAlign: 'right',
+      x: -5,
+      formatter: function() {
+        return this.stack.slice(0, 10);
+      },
+      style: {
+        fontSize: '8px'
+      }
+    }
+  },
+
+  tooltip: {
+    formatter: function() {
+      var stackName = this.series.userOptions.stack;
+      var indexP = this.point.x;
+
+      return '<b>' + this.x + '</b><br/>' +
+      '<b>Category: </b>' + stackName + '<br/>' +
+      '<b>' + 'Category Total' + ': </b>' + this.point.stackTotal + '<br/>' +
+      '<b>' + this.series.name + ': </b>' + this.y + '<br/>' +
+        '<b>' + 'Badges' + ': </b>' + this.series.userOptions.badge_names[indexP] + '<br/>';
+    }
+  },
+
+  plotOptions: {
+    column: {
+      stacking: 'normal'
+    },
+    series: {
+      pointPadding: 0.025,
+      groupPadding: 0.05,
+    }
+  },
+
+  series: <%= raw(@dashboard.badges_per_type_category_level.to_json) %>,
+
+  credits: {
+      enabled: false
+  },
+
+  exporting: {
+    buttons: {
+      contextButton: {
+        menuItems: Highcharts.getOptions().exporting.buttons.contextButton.menuItems.filter(item => item !== 'openInCloud')
+      }
+    }
+  }
+});
+</script>

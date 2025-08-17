@@ -1,0 +1,27 @@
+<%= render "directories/nav", user: @dashboard.user %>
+
+<div class="box mb-2">
+  <div class="box-header">
+    <div class="card-summary">
+      <%= render "directories/person_with_dropdown", user: @dashboard.user, navigator: true %>
+
+      <div class="card-content">
+        <h1>Mission Control</h1>
+      </div>
+    </div> <!-- end card-summary -->
+
+    <div class="box-header-actions">
+      <%= link_to "Back", :back, class: "button button-border" %>
+    </div>
+  </div>
+</div>
+
+<% if @dashboard.active? %>
+  <%= render "reports" %>
+<% else %>
+  <div class="box">
+    <div class="box-body">
+      <p class="grey mb-0 blank-slate">A Guide needs to set up Years and Sessions in order to use Mission Control.</p>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,4 @@
+$('#<%= dom_id @launch.challenge %>').replaceWith("<%= j render @launch %>");
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();
+$(document).trigger("js-items:reload");

@@ -1,0 +1,116 @@
+<div data-controller="reports">
+  <% if current_studio.uses_challenge_points %>
+    <div class="box mb-2">
+      <div class="box-header">
+        <div class="content">
+          <div class="card-summary">
+            <div class="card-content">
+              <h3>Weekly Points</h3>
+            </div>
+          </div> <!-- end card-summary -->
+        </div>
+      </div>
+
+      <div class="box-body no-padding-x with-separator-bottom">
+        <% if @dashboard.weeks_of_the_school_year.present? %>
+          <div id="points-chart" class="chart-wrapper blank_slate" data-remote-chart data-href="<%= school_studio_progress_user_remote_chart_path(current_school, current_studio, @dashboard.user) %>">
+            <div class="spinner">
+              <div class="bounce1"></div>
+              <div class="bounce2"></div>
+              <div class="bounce3"></div>
+            </div>
+          </div>
+          <div class="box-actions center">
+            <a data-action="click->reports#toggleLabels" data-target="reports.labelToggle" data-show="all" href="#" class="button button-border nowrap">
+              Hide all categories
+            </a>
+          </div>
+        <% else %>
+          <p class="grey mb-0 blank_slate">Not enough data to show this chart...</p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @dashboard.badge_plan.present? &&
+     ( current_studio.uses_badge_planning || current_studio.uses_time_based_badge_plans ) %>
+    <div class="box mb-2">
+      <div class="box-header">
+        <div class="content">
+          <div class="card-summary">
+            <div class="card-content">
+              <h3>Badges</h3>
+
+              <% if current_studio.uses_time_based_badge_plans %>
+                <div class="info-bits big">
+                  <div class="bit" data-toggle="tooltip" data-placement="top" title='"Recent pace" calculated from average badges earned in the last 3 completed sessions.'>
+                  <% if @dashboard.estimated_badge_plan_completion_date %>
+                      <div class="points-pill big blue">
+                        <%= @dashboard.estimated_badge_plan_completion_date.strftime('%b %e, %Y') %>
+                      </div>
+                      Estimated Badge Plan completion date based on recent pace (<%= pluralize @dashboard.sessions_remaining_at_current_pace, "session" %> remaining)
+                  <% else %>
+                      <div class="points-pill big blue">
+                        <%= @dashboard.sessions_remaining_at_current_pace.presence || "N/A" %>
+                      </div>
+                      Estimated Sessions remaining to complete badge plan based on recent pace
+                  <% end %>
+                </div>
+                </div>
+              <% end %>
+            </div>
+          </div> <!-- end card-summary -->
+        </div>
+      </div>
+
+      <div class="box-body">
+        <div class="row justify-content-center">
+          <% if current_studio.uses_badge_planning && current_studio.uses_time_based_badge_plans %>
+            <div class="col-lg-6">
+                <%= render "progress/dashboards/charts/scheduled_vs_earned_chart" %>
+            </div>
+          <% end %>
+          <% if current_studio.uses_badge_planning %>
+            <div class="<%= current_studio.uses_time_based_badge_plans ? 'col-lg-6' : 'col-lg-12' %>">
+              <%= render "progress/dashboards/charts/badge_plan_chart" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <% if current_studio.uses_eagle_bucks %>
+    <div class="box">
+      <div class="box-header">
+        <div class="content">
+          <div class="card-summary">
+            <div class="card-content">
+              <h3><%= cash_currency_name %></h3>
+
+              <div class="info-bits big">
+                <div class="bit">
+                  <div class="points-pill big <%= balance_pill_class(@dashboard.cash_balance) %>">
+                    <%= number_to_currency(@dashboard.cash_balance, precision: 0) %>
+                  </div>
+                  Current Balance
+                </div>
+              </div>
+            </div>
+          </div> <!-- end card-summary -->
+        </div>
+      </div>
+
+      <div class="box-body">
+        <div class="row">
+          <div class="col-lg-6">
+            <%= render "progress/dashboards/charts/cash_running_balance_chart" %>
+          </div>
+          <div class="col-lg-6">
+            <%= render "progress/dashboards/charts/eagle_bucks_asked_vs_asked_of_chart" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div> <!-- end reports -->

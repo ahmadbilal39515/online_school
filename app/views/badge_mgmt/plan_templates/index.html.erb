@@ -1,0 +1,45 @@
+<%= render "badge_mgmt/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-0">Badge Plan Templates</h2>
+    </div>
+    <div class="box-header-actions">
+      <%= view_archives_toggle_button(school_studio_badge_mgmt_plan_templates_path(current_school, current_studio)) %>
+      <%= link_to "Add plan template", new_school_studio_badge_mgmt_plan_template_path(current_school, current_studio), class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Subscribers</th>
+          <th scope="col">Last Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @plan_templates.each do |plan_template| %>
+          <tr class="clickable" data-href="<%= school_studio_badge_mgmt_plan_template_path(current_school, current_studio, plan_template) %>">
+            <th scope="row">
+              <div class="d-flex align-items-center">
+                <%= plan_template.name %>
+
+                <% if plan_template.is_default %>
+                  <%= render "default_pill", extra_classes: "sm ml-2" %>
+                <% end %>
+              </div>
+            </th>
+            <td> <%= pluralize_attendee_name(plan_template.subscribers.size) %> subscribed </td>
+            <td> <%= plan_template.updated_at.strftime("%b %e, %Y") %> </td>
+          </tr>
+        <% end %>
+        <% if @plan_templates.blank? %>
+          <tr> <th colspan="99">No Badge Plan Templates yet...</th> </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

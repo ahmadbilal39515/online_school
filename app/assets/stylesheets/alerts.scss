@@ -1,0 +1,99 @@
+.autosave_notice, .alert {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 8px 16px;
+  background: $green;
+  font-size: 14px;
+  color: white;
+  font-weight: bolder;
+  border-radius: 3px;
+  z-index: 10;
+  pointer-events: none;
+  max-width: 400px;
+  opacity: 0;
+  border: 0;
+
+  &.error {
+    background-color: $orange;
+  }
+
+  &.faded {
+    animation: fadeOutDown 200ms ease forwards;
+  }
+
+  &.active {
+    animation: fadeInUp 200ms ease forwards;
+  }
+}
+
+.alert {
+  pointer-events: auto;
+  border: 0;
+  opacity: 1;
+  animation: fadeInUp 200ms ease forwards;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+
+  &.alert-danger {
+    background-color: $red;
+  }
+
+  .close {
+    position: relative;
+    padding: 5px 5px 5px 15px;
+    &:hover, &:focus, &:active { color: white; outline: none; }
+  }
+}
+
+.help-widget {
+  background-color: $light-blue;
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  width: 60px;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  border-radius: 100px;
+  overflow: hidden;
+  color: white;
+  font-weight: bold;
+  font-size: 30px;
+  box-shadow: 0 2px 6px 0 rgba(0,0,0,.3);
+  transition: 200ms all;
+
+  &:hover, &:active, &:focus {
+    bottom: 25px;
+    color: white;
+    text-decoration: none;
+    outline: none;
+    box-shadow: 0 3px 8px 0 rgba(0,0,0,.45);
+  }
+}
+
+.info-bubble {
+  font-size: 0.9rem;
+  background-color: rgba($yellow, 0.1);
+  border: 1px solid $yellow;
+  color: $black;
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 5px 20px 20px 20px;
+
+  p {
+    color: $black;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &.red { background-color: rgba($red, 0.1); border-color: $red; }
+  &.yellow { background-color: rgba($yellow, 0.1); border-color: $yellow; }
+  &.green { background-color: rgba($green, 0.1); border-color: $green; }
+  &.light-blue { background-color: rgba($light-blue, 0.1); border-color: $light-blue; }
+  &.grey { background-color: $bg-grey; border-color: $grey; }
+}

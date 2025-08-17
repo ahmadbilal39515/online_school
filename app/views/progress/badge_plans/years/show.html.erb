@@ -1,0 +1,39 @@
+<%= render "badge_mgmt/layouts/nav", user: @badge_plan_facade.user %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <%= render "directories/person_with_dropdown", user: @badge_plan_facade.user, navigator: true %>
+
+        <div class="card-content">
+          <h5>Badge Plan</h5>
+          <% if @badge_plan_facade.badge_plan.persisted? %>
+            <h1><%= @badge_plan_facade.badge_plan_name %></h1>
+          <% else %>
+            <h1><%= @badge_plan_facade.user_first_name %>'s Badge Plan</h1>
+          <% end %>
+          <p class="mb-0">Year <%= @badge_plan_facade.year_index %> </p>
+        </div>
+      </div>
+    </div>
+    <div class="box-header-actions align-items-center">
+      <%= link_to "Back",
+          [current_school, current_studio, :progress, @badge_plan_facade.user, :badge_plan],
+          class: "button button-border" %>
+    </div>
+  </div>
+
+    <% if @badge_plan_facade.badge_plan.persisted? %>
+      <div class="box-table tracker-table">
+        <%= render @badge_plan_facade.year, badge_plan: @badge_plan_facade.badge_plan %>
+      </div>
+    <% else %>
+      <div class="box-body">
+        <p class="grey blank_slate mb-0">
+          <%= @badge_plan_facade.user_first_name %> hasn't added a badge plan yet...
+        </p>
+      </div>
+    <% end %>
+  </div>
+</div>

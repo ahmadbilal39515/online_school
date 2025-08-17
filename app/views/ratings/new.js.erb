@@ -1,0 +1,3 @@
+$(".remote-modal").remove();
+$("body").append("<%= j render 'ratings/new_modal', rating: @rating %>");
+$("#new_rating_modal").modal("show");

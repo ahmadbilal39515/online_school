@@ -1,0 +1,11 @@
+<div class="trix-content">
+  <%= resource.content.html_safe %>
+</div>
+
+<div class="info-bits">
+  <% if can_show_points?(resource) %>
+    <div class="bit">
+      <%= render "progress/challenges/defaults/points_pill", submission: resource %>
+    </div>
+  <% end %>
+</div>

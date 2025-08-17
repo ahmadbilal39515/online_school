@@ -1,0 +1,6 @@
+$(".remote-modal").remove();
+$("body").append('<%= j render "badge_mgmt/badge_tasks/edit_modal", challengeable: @badge_task, form_namespace: "form_for_badge_task_#{ @badge_task.id }", remote: true, form_action: [current_school, current_studio, :badge_mgmt, @badge_task.badge, @badge_task.milestone, @badge_task] %>');
+$('#edit_modal_<%= "form_for_badge_task_#{ @badge_task.id }" %>_modal').modal("show");
+$(document).trigger("datepickers:reload");
+$(document).trigger("js-items:reload");
+$(document).trigger("inputPills:reload");

@@ -1,0 +1,25 @@
+<div id="smart_goal_category_chooser" class="" data-controller="smart-goal" data-target="smart-goal.categoryChooser">
+  <%= simple_form_for :smart_goal,
+      url: [:new, current_school, current_studio, :progress, @tracker.user, :smart_goal],
+      method: :get,
+      remote: true,
+      html: { class: "smart-goal-category-form" } do |f| %>
+
+      <%= f.input :due_date, as: :hidden,
+          input_html: { value: @tracker.date }  %>
+
+    <div class="row">
+      <div class="col-md-4">
+        <div class="smart-goal-circle">
+          <%= f.input :category_id, as: :select, collection: current_studio.available_smart_method_categories.uniq,
+              label: "Set a new goal",
+              prompt: "Choose category",
+              input_html: { data: {
+                action: "smart-goal#categoryChange",
+                target: "smart-goal.categoryInput" }
+              } %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div> <!-- end data-controller -->

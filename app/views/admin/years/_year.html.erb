@@ -1,0 +1,16 @@
+<div class="year ui-resource-card">
+  <div class="resource-info">
+    <div class="title">
+      <%= year.dates_to_s %>
+    </div>
+
+    <div class="small">
+      <%= pluralize(year.sessions.size, "session") %>
+      <%= link_to "Edit", "#",
+           data: { toggle: "modal", target: "#edit_modal_for_#{ dom_id year }" },
+           class: "ml button-link" %>
+    </div>
+  </div>
+
+  <%= render "admin/years/edit_modal", year: year %>
+</div>

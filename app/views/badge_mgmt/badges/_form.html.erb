@@ -1,0 +1,123 @@
+<%= simple_form_for [current_school, current_studio, :badge_mgmt, @badge],
+    html: {
+      data: {
+        controller: "challenge-form",
+        autosave: "Badge",
+        record_id: @badge.id
+      }
+    } do |f| %>
+  <%= hidden_field_tag :origin_school_id, session[:origin_school_id] %>
+  <%= hidden_field_tag :origin_studio_id, session[:origin_studio_id] %>
+  <%= hidden_field_tag :view, params[:view] if params[:view].present? %>
+  <div class="d-flex mt-2 align-items-center">
+    <div data-controller="file-preview" class="mr-5">
+      <div class="badge-image-preview-wrapper file-preview-wrapper" data-action="click->file-preview#chooseFile">
+
+        <%= image_tag  f.object.image.attached? ? url_for(f.object.image) : "",
+            class: "#{ 'hidden' unless f.object.image.attached? }",
+            data: { target: "file-preview.preview" } %>
+
+        <% if !f.object.image.attached? %>
+          <div data-target="file-preview.placeholder" class="w-100 h-100">
+            <%= render "progress/badges/img_placehoder",
+                badge_name: f.object.name.present? ? f.object.name.truncate(19) : "New Badge" %>
+          </div>
+        <% end %>
+
+        <div class="bubble">
+          Change Image
+        </div>
+      </div>
+
+      <%= f.file_field :image, accept: 'image/png,image/gif,image/jpeg,image/jpg',
+                        class: "hidden",
+                        data: {
+                          target: "file-preview.fileInput",
+                          action: "change->file-preview#previewNewFile"
+                        } %>
+    </div>
+
+    <div class="w-100">
+      <%= f.input :name,
+          placeholder: "Type a title...",
+          input_html: { autofocus: true, class: "title-input",
+            data: { behavior: "input-binding", target: ".js-badge-img-placeholder-name", max: 19 }
+          },
+          label: false, required: true %>
+
+      <div class="info-bits">
+        <%= f.input :status, include_blank: false, label: false,
+            wrapper_html: { class: "pill-input" },
+            input_html: { class: "custom-select" },
+            collection: f.object.persisted? ? Badge::STATUSES : ["draft", "published"],
+            label_method: :humanize %>
+
+        <%= f.input :is_rateable, label: false,
+            as: :select,
+            include_blank: false,
+            wrapper_html: { class: "pill-input", data: { toggle: "tooltip", delay: { show: 300 }, title: "Enabling feedback will ask #{ current_school.attendee_plural } upon completion for ratings for Fun, Learning, and Importance."  } },
+            input_html: { class: "custom-select" },
+            collection: [["Collect Feedback", true], ["No Feedback", false]]  %>
+
+        <% if current_studio.uses_badge_planning %>
+          <%= render "tracking/challenges/forms/number_of_peer_approvals_required_input", f: f %>
+        <% end %>
+
+        <%= f.association :category, as: :select,
+            prompt: "Pick a Category",
+            label: false,
+            collection: current_studio.active_categories,
+            label_method: :name,
+            wrapper_html: { class: "pill-input pill-input-skip-style", data: { toggle: "tooltip", delay: { show: 300 } } },
+            input_html: { class: "custom-select pill-input-style-neutral" },
+            required: true %>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="subtitle with-separator"> <span>Description</span> </h2>
+  <%= render "tracking/challenges/forms/description", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <% if current_studio.uses_badge_planning %>
+      <div class="trix-wrapper">
+        <h2 class="subtitle with-separator"><span>Badge Requirements</span></h2>
+        <%= f.input :requirements, as: :hidden, input_html: { id: "badge_requirements" } %>
+        <trix-editor input="badge_requirements" class="trix-content" placeholder="Write away..."></trix-editor>
+      </div>
+
+      <div class="trix-wrapper">
+        <h2 class="subtitle with-separator"><span>Approval Process</span></h2>
+        <%= f.input :approval_process, as: :hidden, input_html: { id: "badge_approval_process" } %>
+        <trix-editor input="badge_approval_process" class="trix-content" placeholder="Write away..."></trix-editor>
+      </div>
+  <% end %>
+
+  <%= render "tracking/challenges/forms/guide_notes", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <div class="advanced-options-wrapper mt-4">
+    <a class="light-blue" data-toggle="collapse" href="#<%= form_input_custom_id(f.object, 'advanced_options', local_assigns[:form_namespace]) %>" role="button" aria-expanded="false" aria-controls="<%= form_input_custom_id(f.object, 'advanced_options', local_assigns[:form_namespace]) %>">
+      Advanced options <%= fa_icon "caret-down" %> <%= fa_icon "caret-up" %>
+    </a>
+
+    <div class="mt-3 collapse no-transition" id="<%= form_input_custom_id(f.object, 'advanced_options', local_assigns[:form_namespace]) %>">
+      <div class="form-group">
+        <div class="input custom-control custom-switch">
+          <%= f.input_field :can_have_submission_content,
+              as: :boolean, boolean_style: :inline,
+              checked: f.object.new_record? ? false : f.object.can_have_submission_content,
+              class: "custom-control-input" %>
+          <label class="custom-control-label" for="<%= form_input_custom_id(f.object, 'can_have_submission_content', local_assigns[:form_namespace]) %>">
+            This badge accepts work submissions.
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", [current_school, current_studio, :badge_mgmt, @badge], class: "button button-border" %>
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} badge", class: "button" %>
+  </div>
+<% end %>

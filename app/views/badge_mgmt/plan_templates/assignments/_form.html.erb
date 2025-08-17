@@ -1,0 +1,11 @@
+<%= simple_form_for assignment,
+    url: local_assigns[:action] || school_studio_badge_mgmt_plan_template_assignments_path(current_school, current_studio, plan_template, assignment) do |f| %>
+  <%= f.input :plan_template_level_id, as: :hidden, input_html: { value: assignment.plan_template_level_id } %>
+  <%= f.input :category_id, as: :hidden, input_html: { value: assignment.category_id } %>
+  <%= f.association :badge, collection: assignment.badges_available, prompt: "Placeholder" %>
+
+  <div class="form-actions">
+    <button type="button" class="button button-border" data-dismiss="modal">Cancel</button>
+    <%= f.submit "Add Requirement", class: "button" %>
+  </div>
+<% end %>

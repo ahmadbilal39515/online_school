@@ -1,0 +1,24 @@
+<div class="nested-fields session" data-target="year-form.session">
+  <h3 class="session_name" data-target="year-form.sessionName"></h3>
+  <div class="row">
+    <div class="col-md-6">
+      <%= f.input :start_date, as: :string,
+            placeholder: "Select date", label: "Session start date",
+            input_html: { class: "datepicker", autocomplete: :off, value: formatted_date(f.object.start_date) } %>
+    </div>
+    <div class="col-md-6">
+      <%= f.input :end_date, as: :string,
+            placeholder: "Select date", label: "Session end date",
+            input_html: { class: "datepicker", autocomplete: :off, value: formatted_date(f.object.end_date) } %>
+    </div>
+  </div>
+
+  <% if f.object.badge_assignments.empty? %>
+    <%= link_to_remove_association "#{fa_icon 'minus', class: 'mr'} Remove session".html_safe, f, class: "button button-border xs" %>
+  <% else %>
+    <p class="grey small">
+      This session has <%= pluralize(f.object.badge_assignments.size, "badge") %> assigned to it.
+      To remove it, you'll need to move the badges to another session first.
+    </p>
+  <% end %>
+</div>

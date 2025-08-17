@@ -1,0 +1,21 @@
+<div class="peer_review">
+  <div class="person">
+    <div class="avatar-wrapper">
+      <%= image_tag avatar_url(peer_review.reviewer), class: "avatar md" %>
+
+      <div class="icon-bubble sm <%= peer_review.status %>">
+        <%= badge_assignment_icon(peer_review.status) %>
+      </div>
+    </div>
+  </div>
+
+  <div class="content d-flex flex-column">
+    <div class="grey">
+      <%= peer_review.reviewer_first_name %> 
+      <span class="black normal-weight"> <%= peer_review.status %> </span> 
+      this <%= peer_review.peer_reviewable_parent.class.name.downcase %>.
+    </div>
+  
+    <span class="datetime grey small"><%= local_time_ago peer_review.created_at %></span>
+  </div>
+</div>

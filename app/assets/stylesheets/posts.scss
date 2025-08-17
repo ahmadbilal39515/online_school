@@ -1,0 +1,167 @@
+.posts, .comments {
+  .post:last-child {
+    box-shadow: none;
+  }
+
+  &.first-child-separator {
+    .post:first-child {
+      border-top: 1px solid #e6ebf1;
+    }
+  }
+
+  &.pinnable {
+    .pinned .post:last-child {
+      box-shadow: inset 0 -3px #e6ebf1;
+    }
+
+    .unpinned .post:last-child {
+      box-shadow: none;
+    }
+
+    .post:last-child {
+      border-bottom: 0;
+      box-shadow: none;
+    }
+
+    &.with-separator-top {
+      box-shadow: inset 0px 1px #e6ebf1;
+    }
+  }
+
+  &.hoverable {
+    .post:hover, .post:focus, .post:active {
+      background-color: $bg-grey;
+      text-decoration: none;
+      color: $black;
+    }
+  }
+
+  &.with-post-padding {
+    .post {
+      padding: 1.25rem;
+    }
+  }
+}
+
+.post {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.5rem 0;
+  box-shadow: inset 0 -1px #e6ebf1;
+
+  .person {
+    max-width: 64px;
+    margin-right: 1.75rem;
+  }
+
+  .content {
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+    max-width: calc(100% - ( 64px + 1.75rem ));
+
+    h2 {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .preview-text {
+      font-size: 0.9rem;
+    }
+
+    .info-bits {
+      margin-top: auto;
+      padding-top: 0.25rem;
+    }
+  }
+
+  .actions {
+    margin-left: 1rem;
+  }
+
+  &.bulletin-board-post .person {
+    max-width: 86px;
+  }
+
+  &.no-borders {
+    box-shadow: none;
+    border: 0;
+  }
+
+  &.slim {
+    padding: 0;
+    .person {
+      width: auto;
+      margin-right: 1rem;
+    }
+  }
+
+  &.featured {
+    padding: 1rem;
+    border-radius: 4px;
+    box-shadow: none;
+    border: 1px solid #e6ebf1;
+  }
+
+  &.new-comment {
+    box-shadow: inset 0 1px #e6ebf1;
+    padding-top: 1rem;
+  }
+
+  @media(max-width: 991px) {
+    flex-direction: column;
+
+    .content {
+      max-width: 100%;
+    }
+
+    .person {
+      flex-direction: row;
+      max-width: none;
+      justify-content: flex-start;
+      margin: 0 0 0.5rem 0;
+
+      .avatar {
+        margin-right: 0.5rem;
+        height: 32px;
+        width: 32px;
+        min-width: 32px;
+        line-height: 32px;
+      }
+    }
+
+    .actions {
+      margin: 0.5rem 0 0 0;
+      display: flex;
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+}
+
+.new-post-button {
+  background: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  color: $grey;
+  border: 1px solid #e6ebf1;
+  transition: 200ms all;
+
+  &:hover {
+    color: $black;
+    text-decoration: none;
+  }
+
+  &:focus, &:active {
+    border-color: $light-blue;
+  }
+
+  &[aria-expanded='true'] {
+    display: none;
+  }
+}

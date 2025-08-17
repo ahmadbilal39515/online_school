@@ -1,0 +1,3 @@
+$(".js_edit_plan_template_assignment_modal").remove();
+$("body").append("<%= j render 'badge_mgmt/plan_templates/assignments/edit_modal', assignment: @assignment %>");
+$("#edit_modal_for_<%= dom_id @assignment %>").modal("show");

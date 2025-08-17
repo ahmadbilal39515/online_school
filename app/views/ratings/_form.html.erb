@@ -1,0 +1,28 @@
+<%= simple_form_for [current_school, current_studio, rating],
+    html: { class: "left" },
+    remote: true do |f| %>
+  <%= f.input :rateable_type,
+              as: :hidden, input_html: { value: rating.rateable_type } %>
+  <%= f.input :rateable_id,
+              as: :hidden, input_html: { value: rating.rateable_id } %>
+  <%= f.input :submission_type,
+              as: :hidden, input_html: { value: rating.submission_type } %>
+  <%= f.input :submission_id,
+              as: :hidden, input_html: { value: rating.submission_id } %>
+
+  <div class="star-ratings-wrapper mb-4">
+    <div class="star-rating-wrapper justify-content-center">
+      <div class="star-rating-inputs">
+        <%= f.collection_radio_buttons :overall, [[5], [4], [3], [2], [1]], :first, :last, item_wrapper_tag: false, boolean_style: :inline do |b| %>
+          <%= b.radio_button(required: true) + b.label {''} %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <%= f.input :comment, label: "Why?" %>
+
+  <div class="center mt1">
+    <%= f.button :submit, "#{f.object.new_record? ? 'Submit' : 'Update'} rating", class: "button" %>
+  </div>
+<% end %>

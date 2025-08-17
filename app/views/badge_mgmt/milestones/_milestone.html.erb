@@ -1,0 +1,118 @@
+<article id="<%= dom_id milestone %>" class="milestone sortable"
+  data-resource-id="<%= milestone.id %>"
+  data-position="<%= milestone.position %>"
+  data-school-id="<%= current_school.id %>"
+  data-studio-id="<%= current_studio.id %>"
+  data-position-action="<%= school_studio_badge_mgmt_badge_milestone_path(current_school, current_studio, milestone.badge, milestone) %>">
+
+  <div class="milestone-header align-items-start">
+    <div class="main align-items-start">
+      <% if milestone.image.attached? %>
+        <%= image_tag milestone.image.variant(resize: "150x150^", gravity: "center", auto_orient: true),
+            class: "milestone-img mr-3" %>
+      <% end %>
+      <span class="drag-handle"><%= fa_icon "bars" %></span>
+      <div class="content">
+        <h2><%= milestone.name %></h2>
+        <% if milestone.description.present? %>
+          <div class="description"> <%= milestone.description %> </div>
+        <% end %>
+
+        <a class="challenges-trigger" data-toggle="collapse" href="#<%= dom_id milestone %>_challenges" role="button" aria-expanded="true" aria-controls="<%= dom_id milestone %>_challenges">
+          <i data-feather="chevron-down" stroke-width="3" class="mr-1"></i>
+          <div>
+            <span class="challenges-trigger--number">
+              <%= milestone.active_and_draft_badge_tasks.size %> 
+            </span>
+            <%= "challenge".pluralize(milestone.active_and_draft_badge_tasks.size) %>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="secondary">
+      <div class="more-menu">
+        <div class="dropdown show">
+          <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <%= fa_icon "ellipsis-h" %>
+          </a>
+
+          <div class="dropdown-menu dropdown-menu-right">
+            <%= link_to "Edit",
+                [:edit, current_school, current_studio, :badge_mgmt, milestone.badge, milestone],
+                class: "dropdown-item",
+                remote: :true %>
+
+            <%= link_to "Copy",
+                [:new, current_school, current_studio, :badge_mgmt, milestone.badge, milestone, :copy],
+                class: "dropdown-item" %>
+
+            <%= simple_form_for milestone,
+                url: [current_school, current_studio, :badge_mgmt, milestone.badge, milestone, :copy],
+                method: :post do |f| %>
+                <%= f.input :position, as: :hidden,
+                  input_html: { value: milestone.position + 1 } %>
+                <%= f.input :minutes_difference, as: :hidden,
+                  input_html: { value: (1.week.to_i / 60) } %>
+              <%= f.submit "Copy to same time next week", class: "dropdown-item" %>
+            <% end %>
+
+            <%= link_to "Shift Challenge Due Dates",
+                new_school_studio_badge_mgmt_badge_milestone_dateshift_path(current_school, current_studio, milestone.badge, milestone),
+                class: "dropdown-item" %>
+
+            <%= link_to "Set all challenges to draft in this milestone",
+                [current_school, current_studio, :badge_mgmt, milestone.badge, milestone, :publish_challenges],
+                method: :delete,
+                class: "dropdown-item" %>
+
+            <%= link_to "Publish all challenges in this milestone",
+                [current_school, current_studio, :badge_mgmt, milestone.badge, milestone, :publish_challenges],
+                method: :post,
+                class: "dropdown-item" %>
+
+            <div class="dropdown-divider"></div>
+
+            <%= link_to "Delete", "#", class: "dropdown-item",
+                data: { toggle: "modal", target: "#confirm_delete_modal_for_#{ dom_id milestone }" } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="collapse show" id="<%= dom_id milestone %>_challenges"> 
+  <div class="badge_tasks sortable" data-milestone-id="<%= milestone.id %>">
+    <% milestone.visible_challenges_for(current_school).each do |challenge| %>
+      <% if challenge.is_a?(BadgeTask) %>
+        <%= render "badge_mgmt/badge_tasks/badge_task", badge_task: challenge %>
+      <% elsif challenge.is_a?(Launch) %>
+        <%= render "badge_mgmt/launches/launch", launch: challenge %>
+      <% elsif challenge.is_a?(Close) %>
+        <%= render "badge_mgmt/closes/close", close: challenge %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="milestone-buttons mt-2">
+    <a href="#" id="add-challenge-button" class="button button-border" data-toggle="modal" data-target="#add_badge_task_for_milestone_<%= milestone.id %>_modal">
+      Add challenge
+    </a>
+    <% if Flipper.enabled?(:launch_module, current_school) %>
+      <a href="#" id="add-launch-button" class="button button-border" data-toggle="modal" data-target="#add_launch_for_milestone_<%= milestone.id %>_modal">
+        Add launch
+      </a>
+      <%= render "badge_mgmt/launches/add_modal", milestone: milestone %>
+
+      <a href="#" id="add-close-button" class="button button-border" data-toggle="modal" data-target="#add_close_for_milestone_<%= milestone.id %>_modal">
+        Add close
+      </a>
+      <%= render "badge_mgmt/closes/add_modal", milestone: milestone %>
+    <% end %>
+  </div>
+</div>
+
+  <%= render "badge_mgmt/badge_tasks/add_modal", milestone: milestone %>
+
+  <%= render "tracking/milestones/confirm_delete_modal", milestone: milestone %>
+</article>

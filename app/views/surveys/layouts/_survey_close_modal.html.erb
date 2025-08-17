@@ -1,0 +1,24 @@
+<div id="survey_close_modal" class="modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="survey_close_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body left">
+        <h3 class="center">Are you sure you want to permanently close this survey?</h3>
+
+        <p class="grey">
+          <%= current_studio.attendee_plural.humanize %> won't be able to add or edit any reviews after the survey is closed.
+          This can't be undone.
+        </p>
+
+        <p class="grey">
+          So far, <%= current_studio.attendee_plural.humanize %>
+          have written <span class="bold"><%= pluralize reviews.size, "review" %>.</span>
+        </p>
+
+        <%= f.button :submit,
+            "Permanently Close Survey",
+            class: "button w100" %>
+      </div>
+    </div>
+  </div>
+</div>

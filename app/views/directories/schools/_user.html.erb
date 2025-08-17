@@ -1,0 +1,20 @@
+<div class="ui-resource-card clickable <%= 'birthday-box' if user.is_birthday_today? %>"
+    data-href-remote="<%= school_studio_profile_path(current_school, current_studio, user) %>">
+  <%= image_tag avatar_url(user), class: "avatar" %>
+
+  <div class="resource-info">
+    <div class="name">
+      <%= user.name %>
+    </div>
+    <% if user.is_birthday_today? %>
+      <p class="happy-birthday mb-0">🎂 Happy Birthday!</p>
+    <% end %>
+    <% if council_member_for_current_school?(user) %>
+      <div class="pill purple sm">Council</div>
+    <% end %>
+
+    <% if user.is_birthday_today? %>
+      <canvas class="confetti-wrapper"></canvas>
+    <% end %>
+  </div>
+</div>

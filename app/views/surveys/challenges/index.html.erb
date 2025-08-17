@@ -1,0 +1,24 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>360 Surveys</h2>
+      <p>Surveys for everyone in a studio to give organized, constructive feedback to each other.</p>
+    </div>
+    <% if current_user.admin_role? %>
+      <div class="box-header-actions">
+        <%= link_to "New Survey",
+            new_school_studio_surveys_challenge_path(current_school, current_studio, :survey),
+            class: "button",
+            data: { toggle: "modal", target: "#add_survey_task_modal" } %>
+
+        <%= render "tracking/survey_tasks/add_modal" %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if current_user.admin_role? %>
+    <%= render "surveys/challenges/admin_table" %>
+  <% else %>
+    <%= render "surveys/challenges/student_table" %>
+  <% end %>
+</div>

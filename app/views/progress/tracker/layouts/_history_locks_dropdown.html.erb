@@ -1,0 +1,20 @@
+<div class="dropdown show">
+  <a class="button button-border dropdown-toggle nowrap" href="#" role="button" id="lock_unlock_badge_plan" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <% if @tracker.user_can_edit_history %>
+      <i data-feather='unlock' stroke-width='3' class="mr"></i> History Unlocked
+    <% else %>
+      <i data-feather='lock' stroke-width='3' class="mr"></i> History Locked
+    <% end %>
+  </a>
+
+  <div class="dropdown-menu" aria-labelledby="lock_unlock_badge_plan">
+    <%= link_to "Lock History",
+        [current_school, current_studio, :progress, @tracker.user, :history_lock],
+        method: :post,
+        class: "dropdown-item" %>
+    <%= link_to "Unlock History",
+        [current_school, current_studio, :progress, @tracker.user, :history_lock],
+        method: :delete,
+        class: "dropdown-item" %>
+  </div>
+</div>

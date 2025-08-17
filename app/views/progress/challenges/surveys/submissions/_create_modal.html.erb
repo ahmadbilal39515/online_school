@@ -1,0 +1,41 @@
+<div id="survey_submission_modal" class="modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="survey_submission_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body left">
+        <h3 class="center">Are you sure you're done with this survey?</h3>
+
+        <p class="grey">
+          You won't be able to add or edit any reviews after you submit. This can't be undone.
+        </p>
+
+        <% if reviews.present? %>
+          <div class="info-bubble green">
+            <p class="bold green">
+              You have written <%= pluralize reviews.size, "review" %> so far:
+            </p>
+
+            <ul>
+              <% reviews.each do |review| %>
+                <li><%= review.reviewee_name %></li>
+              <% end %>
+            </ul>
+
+            <div class="avatar-group">
+              <% reviews.each do |review| %>
+                <div class="avatar-wrapper sm">
+                  <%= image_tag avatar_url(review.reviewee), class: "avatar sm",
+                      data: { toggle: "tooltip", placement: "top", title: review.reviewee_first_name } %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <%= f.button :submit,
+            "Submit and Finish Survey",
+            class: "button w100" %>
+      </div>
+    </div>
+  </div>
+</div>

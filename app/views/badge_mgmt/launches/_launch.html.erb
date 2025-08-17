@@ -1,0 +1,136 @@
+<article id="<%= dom_id launch.challenge %>" class="launch"
+  data-resource-id="<%= launch.random_id %>"
+  data-due-date="<%= launch.due_date %>"
+  data-position="<%= milestone_challenge_position(launch) %>"
+  data-position-action="<%= school_studio_badge_mgmt_badge_milestone_launch_path(current_school, current_studio, launch.badge, launch.milestone, launch) %>">
+  <%= link_to school_studio_tracking_challenge_path(current_school, current_studio, launch.challenge),
+      class: "absolute-link" do %>
+  <% end %>
+
+  <div class="main">
+    <span class="drag-handle"><%= fa_icon "bars" %></span>
+    <div class="pill sm launch">
+      Launch
+    </div>
+    <div class="name">
+      <%= launch.name %>
+    </div>
+  </div>
+  <div class="secondary">
+    <div class="pills">
+      <% if launch.quick_link.present? %>
+        <%= render "progress/challenges/defaults/quick_link_pill", challenge: launch.challenge, sm: true %>
+      <% end %>
+      <% if launch.submissions.size > 0 %>
+        <div class="pill sm green">
+          <%= launch.submissions.size %> Completed
+        </div>
+      <% end %>
+      <% if launch.student_scheduled? %>
+        <span class="pill sm student-scheduled">Self-scheduled</span>
+      <% end %>
+      <% if launch.not_yet_scheduled? %>
+        <span class="pill sm not_yet_scheduled">Not yet scheduled</span>
+      <% end %>
+      <% if launch.optional? %>
+        <span class="pill sm optional">Optional</span>
+      <% end %>
+      <% if launch.guide_notes.present? %>
+        <span class="pill sm guide-notes">Guide Notes</span>
+      <% end %>
+      <% if launch.mentor_notes.present? %>
+        <span class="pill sm mentor-notes">Mentor Notes</span>
+      <% end %>
+      <% if launch.draft? %>
+        <span class="pill sm draft">Draft</span>
+      <% end %>
+      <% if launch.is_rateable %>
+        <span class="pill sm yellow">
+          <i data-feather="star" stroke-width="3"></i>
+          <%= launch.avg_rating.present? ? launch.avg_rating.round(1) : "Feedback" %>
+        </span>
+      <% end %>
+      <% if current_studio.uses_challenge_points && launch.can_have_points_claimed && (launch.points_target.presence || 0) > 0 %>
+        <div class="pill sm">
+          <%= launch.points_target %>pts
+        </div>
+      <% end %>
+      <% if launch.due_date %>
+        <span class="pill sm date"><%= launch.due_date.strftime("%l:%M%P on %b %e, %Y") %></span>
+      <% end %>
+      <% if launch.challenge.scheduled_day %>
+        <span class="pill sm"><%= "Day #{launch.challenge.scheduled_day}"  %></span>
+      <% end %>
+    </div>
+
+    <% unless local_assigns[:bare_bones] %>
+      <div class="more-menu ml-2">
+        <div class="dropdown show">
+          <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <%= fa_icon "ellipsis-h" %>
+          </a>
+
+          <% disabled = disable_for_non_admin?(current_user) %>
+
+          <div class="dropdown-menu dropdown-menu-right">
+            <% if disabled %>
+              <span class="dropdown-item text-muted disabled">Edit</span>
+              <span class="dropdown-item text-muted disabled">Copy</span>
+              <% if launch.due_date.present? %>
+                <span class="dropdown-item text-muted disabled">Copy to same time next week</span>
+              <% end %>
+              <% if launch.published? %>
+                <span class="dropdown-item text-muted disabled">Set to draft</span>
+              <% end %>
+              <% if launch.draft? %>
+                <span class="dropdown-item text-muted disabled">Publish</span>
+              <% end %>
+              <div class="dropdown-divider"></div>
+              <span class="dropdown-item text-muted disabled">Delete</span>
+            <% else %>
+              <%= link_to "Edit",
+                [:edit, current_school, current_studio, :badge_mgmt, launch.badge, launch.milestone, launch],
+                class: "dropdown-item",
+                remote: true %>
+     
+              <%= link_to "Copy",
+                  [:new, current_school, current_studio, :tracking, launch.challenge, :copy, redirect: "badge"],
+                  class: "dropdown-item" %>
+
+              <% if launch.due_date.present? %>
+                <%= simple_form_for launch.challenge,
+                    url: [current_school, current_studio, :tracking, launch.challenge, :copy],
+                    method: :post do |f| %>
+                  <%= f.input :due_date, as: :hidden, input_html: { value: (launch.due_date + 1.week) } %>
+                  <%= f.input :redirect, as: :hidden, input_html: { value: "badge" } %>
+                  <%= f.submit "Copy to same time next week", class: "dropdown-item" %>
+                <% end %>
+              <% end %>
+
+              <% if launch.published? %>
+                <%= link_to "Set to draft",
+                    school_studio_tracking_challenge_status_path(current_school, current_studio, launch, challenge: { status: "draft" }, partial: "badge"),
+                    method: :post, remote: true, class: "dropdown-item" %>
+              <% end %>
+
+              <% if launch.draft? %>
+                <%= link_to "Publish",
+                    school_studio_tracking_challenge_status_path(current_school, current_studio, launch, challenge: { status: "published" }, partial: "badge"),
+                    method: :post, remote: true, class: "dropdown-item" %>
+              <% end %>
+
+              <div class="dropdown-divider"></div>
+
+              <%= link_to "Delete", "#", class: "dropdown-item",
+                  data: { toggle: "modal", target: "#confirm_delete_modal_for_#{dom_id launch.challenge}" } %>
+            <% end %>
+          </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% unless local_assigns[:bare_bones] %>
+    <%= render "tracking/challenges/confirm_delete_modal", challenge: launch.challenge %>
+  <% end %>
+  <%= render "badge_mgmt/launches/edit_modal", launch: launch %>
+</article>

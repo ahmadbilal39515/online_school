@@ -1,0 +1,58 @@
+<%= render "cash/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-0">Reasons</h2>
+    </div>
+    <div class="box-header-actions">
+      <%= view_archives_toggle_button(school_studio_cash_reasons_path(current_school, current_studio)) %>
+      <%= link_to "Add reason", new_school_studio_cash_reason_path(current_school, current_studio), class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">Reason</th>
+          <th scope="col">Occasion</th>
+          <th scope="col">Council Only?</th>
+          <th scope="col">In Reports</th>
+          <th scope="col">Last updated</th>
+          <th scope="col" class="no-sort">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @reasons.each do |reason| %>
+          <tr class="clickable" data-href="<%= edit_school_studio_cash_reason_path(current_school, current_studio, reason) %>">
+            <th scope="row"> <%= reason.description.truncate(140) %> </th>
+            <td> <%= reason.occasion.humanize %> </td>
+            <td> <%= humanize_boolean reason.is_council_only %> </td>
+            <td> <%= humanize_boolean reason.is_reportable %> </td>
+            <td> <%= reason.updated_at.strftime("%b %e, %Y") %> </td>
+            <td>
+              <div class="more-menu">
+                <div class="dropdown show">
+                  <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <%= fa_icon "ellipsis-h" %>
+                  </a>
+
+                  <div class="dropdown-menu dropdown-menu-right">
+                    <%= link_to archives_action(reason),
+                        school_studio_cash_reason_path(current_school, current_studio, reason),
+                        method: :delete,
+                        class: "dropdown-item" %>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+        <% if @reasons.blank? %>
+          <tr> <th colspan="99">No reasons yet...</th> </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

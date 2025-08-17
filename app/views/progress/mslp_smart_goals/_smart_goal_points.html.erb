@@ -1,0 +1,43 @@
+<%= simple_form_for :smart_goal,
+    url: school_studio_progress_user_mslp_smart_goal_path(current_school, current_studio, smart_goal.creator, smart_goal),
+    method: :patch,
+    remote: true do |f| %>
+
+    <div class="smart-goal-panel">
+      <label>Goal</label>
+
+      <div class="smart-goal-panel-body">
+        <%= f.input :end_at_value, as: :integer, required: false,
+            label: false,
+            wrapper_html: { class: "input-madlib number" },
+            input_html: {
+              min: 0,
+              value: number_with_precision(smart_goal.end_at_value, strip_insignificant_zeros: true),
+              data: {
+                action: "keyup->mslp-smart-goal#inputChange",
+                target: "mslp-smart-goal.startAtValue"
+              },
+              onKeyPress: "if(this.value.length>=4) return false;"
+            } %>
+      </div>
+    </div>
+
+    <div class="smart-goal-panel">
+      <label>Earned</label>
+
+      <div class="smart-goal-panel-body">
+        <%= f.input :value_achieved, required: false, as: :integer,
+            label: false,
+            wrapper_html: { class: "input-madlib number" },
+            input_html: {
+              min: 0,
+              value: number_with_precision(smart_goal.value_achieved, strip_insignificant_zeros: true),
+              data: {
+                action: "keyup->mslp-smart-goal#inputChange",
+                target: "mslp-smart-goal.endAtValue"
+              },
+              onKeyPress: "if(this.value.length>=4) return false;"
+            } %>
+      </div>
+    </div>
+<% end %>

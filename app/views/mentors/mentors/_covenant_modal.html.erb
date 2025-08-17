@@ -1,0 +1,21 @@
+<div id="covenant_modal" class="modal remote-modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="covenant_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body center">
+        <%= text_renderer @mentorship.covenant_content %>
+      </div>
+      <div class="modal-footer">
+        <div class="e-signatures">
+          <p>
+            E-signed by <%= @mentorship.mentee_name %> on <%= @mentorship.mentee_e_signature_time.strftime('%b %e, %Y at %l:%M%P %Z') %>.
+          </p>
+
+          <p>
+            E-signed by <%= @mentorship.mentor_name %> on <%= @mentorship.mentor_e_signature_time.strftime('%b %e, %Y at %l:%M%P %Z') %>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

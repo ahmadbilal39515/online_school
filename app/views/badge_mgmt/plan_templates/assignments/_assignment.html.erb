@@ -1,0 +1,33 @@
+<div id="<%= dom_id assignment %>" class="badge-assignment-wrapper dropdown no-caret" data-trigger="hover">
+  <% if @plan_template.badge_size == "lg" %>
+    <a class="badge-assignment-grid-card dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <% if assignment.badge_id %>
+        <%= render "progress/badges/img", badge: assignment.badge %>
+      <% else %>
+        <div class="badge-dotted-circle"></div>
+      <% end %>
+    </a>
+  <% else %>
+    <a class="badge_assignment badge-plan-box <%= 'placeholder' if assignment.is_placeholder? %> dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    </a>
+  <% end %>
+
+  <div class="dropdown-menu narrow">
+    <div class="dropdown-header">
+      <h6 class="mb-0"> <%= assignment.badge_name.presence || "Placeholder" %> </h6>
+    </div>
+
+    <div class="dropdown-divider"></div>
+
+    <% if assignment.badge %>
+      <%= link_to "See Badge",
+          [current_school, current_studio, :badge_mgmt, assignment.badge],
+          class: "dropdown-item" %>
+    <% end %>
+
+    <%= link_to "Delete",
+        school_studio_badge_mgmt_plan_template_assignment_path(current_school, current_studio, assignment.plan_template, assignment),
+        method: :delete,
+        class: "dropdown-item" %>
+  </div>
+</div>

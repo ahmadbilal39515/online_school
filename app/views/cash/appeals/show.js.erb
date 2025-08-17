@@ -1,0 +1,3 @@
+$(".remote-modal").remove();
+$("body").append("<%= j render 'cash/appeals/appeal_modal', appeal: @appeal %>");
+$("#<%= dom_id @appeal %>_modal").modal("show");

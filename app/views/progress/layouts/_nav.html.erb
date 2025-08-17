@@ -1,0 +1,12 @@
+<% if current_user.admin_role? %>
+  <%= render "progress/layouts/admin_nav", user: user %>
+<% end %>
+
+<% if current_user.mentor? %>
+  <%= render "progress/layouts/mentor_nav", user: user,
+      studio: current_user.mentorships_as_mentor.first.studio %>
+<% end %>
+
+<% if current_user.student? %>
+  <%= render "progress/layouts/student_nav", user: user %>
+<% end %>

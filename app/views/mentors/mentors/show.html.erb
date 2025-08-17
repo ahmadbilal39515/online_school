@@ -1,0 +1,38 @@
+<% if current_user.mentor? %>
+  <%= render "progress/layouts/nav", user: @mentorship.mentee %>
+<% end %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <div class="person">
+          <%= image_tag avatar_url(@mentorship.mentee), class: "avatar card-img" %>
+          <p class="name"><%= @mentorship.mentee_first_name %></p>
+        </div>
+        <div class="card-content">
+          <h1><%= @mentorship.mentor_name %></h1>
+          <p>
+            Mentor since <%= @mentorship.created_at.strftime("%b %e, %Y") %>.
+          </p>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+
+    <div class="box-header-actions">
+      <% if current_user.student? || current_user.admin_role? %>
+        <%= link_to "Back to Mentorships", [current_school, current_studio, :mentors, @mentorship.mentee], class: "button button-border" %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<% if params[:mentor_welcome] == "true" %>
+  <%= render "mentor_welcome_modal" %>
+
+  <script type="text/javascript">
+    $(document).on("turbolinks:load", function() {
+      $("#mentor_welcome_modal").modal("show");
+    });
+  </script>
+<% end %>

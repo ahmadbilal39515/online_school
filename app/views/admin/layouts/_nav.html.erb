@@ -1,0 +1,22 @@
+<div class="box-nav">
+  <a href="<%= school_studio_admin_users_path(current_school, current_studio) %>" class="box <%= 'active' if current_page?( school_studio_admin_users_path(current_school, current_studio) ) %>">
+    Users
+  </a>
+  <a href="<%= school_studio_admin_studios_path(current_school, current_studio) %>" class="box <%= 'active' if current_page?( school_studio_admin_studios_path(current_school, current_studio) ) %>">
+    Studios
+  </a>
+  <a href="<%= edit_school_studio_admin_school_path(current_school, current_studio, current_school) %>" class="box <%= 'active' if current_page?( edit_school_studio_admin_school_path(current_school, current_studio, current_school) ) %>">
+    School
+  </a>
+  <a href="<%= school_studio_admin_categories_path(current_school, current_studio) %>" class="box <%= 'active' if current_page?( school_studio_admin_categories_path(current_school, current_studio) ) %>">
+    Categories
+  </a>
+  <a href="<%= school_studio_admin_years_path(current_school, current_studio) %>" class="box <%= 'active' if current_page?( school_studio_admin_years_path(current_school, current_studio) ) %>">
+    Years and Sessions
+  </a>
+  <% if current_user.super_admin? %>
+    <a href="<%= school_studio_admin_schools_path(current_school, current_studio) %>" class="box <%= 'active' if current_page?( school_studio_admin_schools_path(current_school, current_studio) ) %>">
+      All Schools
+    </a>
+  <% end %>
+</div>

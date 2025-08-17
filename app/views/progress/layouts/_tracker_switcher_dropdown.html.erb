@@ -1,0 +1,16 @@
+<div class="dropdown show">
+  <a class="dropdown-toggle nowrap button button-border sm h32" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <% if url_include?("dailies") %> Daily <% end %>
+    <% if url_include?("weeklies") %> Weekly <% end %>
+  </a>
+
+  <div class="dropdown-menu">
+    <%= link_to "Daily",
+        school_studio_progress_user_tracker_daily_path(current_school, current_studio, user, request.query_parameters),
+        class: "dropdown-item" %>
+
+    <%= link_to "Weekly",
+        school_studio_progress_user_tracker_weekly_path(current_school, current_studio, user, request.query_parameters),
+        class: "dropdown-item" %>
+  </div>
+</div>

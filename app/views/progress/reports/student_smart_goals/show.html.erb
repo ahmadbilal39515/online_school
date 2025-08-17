@@ -1,0 +1,50 @@
+<%= render "tracking/layouts/nav" %>
+<%= render "progress/reports/nav" %>
+
+<div class="box" data-controller="reports">
+  <div class="box-header">
+    <div class="card-summary">
+      <%= render "directories/person_with_dropdown", user: @report.user, navigator: true %>
+
+      <div class="card-content">
+        <h1> <%= current_school.attendee_singular.humanize %> SMART Goals </h1>
+      </div>
+    </div> <!-- end card-summary -->
+
+    <div class="box-header-actions">
+      <div class="dropdown show">
+        <a class="dropdown-toggle button button-border nowrap" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <%= @report.smart_method_name %>
+        </a>
+
+        <div class="dropdown-menu dropdown-menu-right">
+          <% current_studio.active_smart_methods.alphabetically.each do |smart_method| %>
+            <%= link_to smart_method.name,
+                request.query_parameters.merge( smart_method: smart_method.id ),
+                class: "dropdown-item #{ 'active' if smart_method == @report.smart_method }" %>
+          <% end %>
+        </div>
+      </div>
+
+      <a id="daterangepicker" class="button button-border nowrap" href="#"
+         data-turbolinks="false"
+         data-session-default="true"
+         data-session-dates='<%= [last_active_studio_session.start_date.to_s, last_active_studio_session.end_date.to_s] %>'
+         data-year-dates='<%= [last_active_studio_year.start_date.to_s, Date.current.to_s] %>'>
+        <%= params[:label].presence || ( last_active_studio_session.start_date ? 'This Session' : 'This Week' ) %> <%= fa_icon "caret-down" %>
+      </a>
+    </div>
+  </div>
+
+  <% if @report.active? %>
+    <div class="box-body no-padding-x">
+      <%= render "chart" %>
+    </div>
+  <% else %>
+    <div class="box-body">
+      <p class="blank_slate grey mb-0">
+        There were no challenges scheduled for this period.
+      </p>
+    </div>
+  <% end %>
+</div>

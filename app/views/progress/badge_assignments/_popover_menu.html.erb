@@ -1,0 +1,66 @@
+<div class="badge-assignment-preview">
+  <div class="badge-assignment-preview__header">
+    <h6 class="black mb-2"> <%= badge_assignment.badge_name.presence || "Placeholder" %> </h6>
+
+    <div class="d-flex align-items-center">
+      <% if badge_assignment.badge_id %>
+        <span class="pill sm <%= badge_assignment.full_status %> mr-1">
+          <i class="check" data-feather="check" stroke-width="3"></i>
+          <%= badge_assignment.full_status.humanize %>
+        </span>
+      <% end %>
+
+      <% if badge_assignment.is_extra? %>
+        <%= render "progress/badge_assignments/extra_badge_pill", sm: true %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if ( (can? :edit, badge_assignment) &&  (badge_assignment.is_removable? || current_studio.uses_time_based_badge_plans) ) ||
+    ( can? :set_to_transfer, badge_assignment ) || ( can? :destroy, badge_assignment ) %>
+    <div class="badge-assignment__divider"></div>
+  <% end %>
+
+  <div class="badge-assignment-preview__body">
+    <% if can? :set_to_transfer, badge_assignment %>
+      <%= link_to "Mark as Transfer Credit",
+          school_studio_progress_user_badge_assignment_set_to_transfer_path(
+            current_school, current_studio, badge_assignment.user, badge_assignment
+          ), method: :post,
+          class: "menu-link" %>
+    <% end %>
+
+    <% if (can? :edit, badge_assignment) && !url_include?("schedule") && badge_assignment.is_removable? %>
+      <%= link_to "Move to another level",
+          [:edit, current_school, current_studio, :progress, badge_assignment.user, badge_assignment, :level],
+          class: "menu-link", remote: true %>
+    <% end %>
+
+    <% if current_studio.uses_time_based_badge_plans && (can? :edit, badge_assignment) && badge_assignment.badge_id %>
+      <% if badge_assignment.session_id %>
+        <%= link_to "Move to another session",
+            [:edit, current_school, current_studio, :progress, badge_assignment.user, badge_assignment],
+            class: "menu-link", remote: true %>
+      <% else %>
+        <%= link_to "Schedule",
+            [:edit, current_school, current_studio, :progress, badge_assignment.user, badge_assignment],
+            class: "menu-link", remote: true %>
+      <% end %>
+
+      <% if current_studio.uses_time_based_badge_plans && url_include?("schedule") && badge_assignment.session_id %>
+        <%= link_to "Unschedule",
+            school_studio_progress_user_badge_assignment_path(
+              current_school, current_studio, badge_assignment.user,
+              badge_assignment, badge_assignment: { session_id: nil }
+            ),
+            method: :patch,
+            class: "menu-link" %>
+      <% end %>
+    <% end %>
+
+    <% if can? :destroy, badge_assignment %>
+      <%= link_to "Remove Badge", "#", class: "menu-link",
+          data: { toggle: "modal", target: "#confirm_delete_modal_for_#{ dom_id badge_assignment }" } %>
+    <% end %>
+  </div>
+</div>

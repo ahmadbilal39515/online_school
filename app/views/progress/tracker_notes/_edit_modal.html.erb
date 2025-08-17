@@ -1,0 +1,10 @@
+<div id="<%= note.idify %>" class="modal remote-modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="<%= note.idify %>_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body center">
+        <%= render "progress/tracker_notes/form", note: note %>
+      </div>
+    </div>
+  </div>
+</div>

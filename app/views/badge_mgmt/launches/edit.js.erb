@@ -1,0 +1,7 @@
+$(".remote-modal").remove();
+$("body").append('<%= j render "badge_mgmt/launches/edit_modal", launch: @launch, form_namespace: "form_for_launch_#{@launch.id}", remote: true, form_action: [current_school, current_studio, :badge_mgmt, @launch.badge, @launch.milestone, @launch] %>');
+$('#edit_modal_<%= "form_for_launch_#{@launch.id}" %>_modal').modal("show");
+
+$(document).trigger("datepickers:reload");
+$(document).trigger("js-items:reload");
+$(document).trigger("inputPills:reload");

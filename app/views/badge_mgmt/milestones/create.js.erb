@@ -1,0 +1,5 @@
+$('.milestones').append("<%= j render @milestone %>");
+$(document).trigger("sortable:reload");
+document.getElementById("new_milestone_collapsable").dispatchEvent(new Event("collapse"));
+$(document).trigger("datepickers:reload");
+$(document).trigger("inputPills:reload");

@@ -1,0 +1,44 @@
+<div class="box-body no-padding-x with-separator-top">
+  <h4>Guide Review</h4>
+
+  <% if can? :review, @badge_facade.badge_assignment %>
+    <p class="mt-3">
+      Change the status of the badge below:
+    </p>
+
+    <%= simple_form_for @badge_facade.badge_assignment,
+        url: school_studio_badge_mgmt_review_path(current_school, current_studio, @badge_facade.badge_assignment),
+        method: :patch do |f| %>
+        <%= f.input :status, label: false, as: :select, include_blank: false,
+            collection: [
+            ["Approved", "approved"],
+            ["Denied", "denied"],
+            ["In Review", "in_review"],
+            ["In Progress / Late", "in_progress"],
+            ["Transfer", "transfer"]
+          ] %>
+      <%= f.submit "Update status", class: "button width-auto" %>
+    <% end %>
+  <% else %>
+    <% if @badge_facade.badge_assignment.earned? || @badge_facade.badge_assignment.denied? %>
+      <p class="grey">
+        This badge has a status of
+        <span class="pill <%= @badge_facade.full_status %>">
+          <%= @badge_facade.full_status.humanize %>
+        </span>.
+
+        <% if @badge_facade.badge_assignment_status_changed_at && @badge_facade.badge_assignment_approver %>
+            It was last changed by a Guide <%= local_time_ago @badge_facade.badge_assignment_status_changed_at %>.
+        <% end %>
+      </p>
+    <% else %>
+      <p class="grey mb-0"> 
+        No Guide reviews yet... 
+
+        <% if @badge_facade.user == current_user && @badge_facade.badge_assignment.not_ready_for_peer_review? %>
+          Once you submit this badge, Guides will be able to review it.
+        <% end %>
+      </p>  
+    <% end %>
+  <% end %>
+</div>

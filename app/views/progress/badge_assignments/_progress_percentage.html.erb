@@ -1,0 +1,6 @@
+<% if badge_assignment.full_status == "in_progress" && badge_assignment.badge_id && badge_assignment.progress.available? %>
+  <div class="badge-assignment-progress-percent-wrapper">
+    <span class="progress-percent"><%= badge_assignment.progress.percentage(round: 0) %></span>
+    <span class="progress-percent-sign">%</span>
+  </div>
+<% end %>

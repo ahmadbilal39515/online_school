@@ -1,0 +1,103 @@
+.avatar {
+  display: block;
+  border-radius: 50%;
+  height: 86px;
+  width: 86px;
+  min-width: 86px;
+  line-height: 86px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: $bg-grey;
+  box-shadow: 0 2px 4px 0 rgba(0,0,0,.1);
+
+  &.sm {
+    height: 32px;
+    width: 32px;
+    min-width: 32px;
+    line-height: 32px;
+  }
+
+  &.xxs {
+    height: 16px;
+    width: 16px;
+    min-width: 16px;
+    line-height: 16px;
+  }
+
+  &.xs {
+    height: 24px;
+    width: 24px;
+    min-width: 24px;
+    line-height: 24px;
+  }
+
+  &.md {
+    height: 48px;
+    width: 48px;
+    min-width: 48px;
+    line-height: 48px;
+  }
+
+  &.lg {
+    height: 128px;
+    width: 128px;
+    min-width: 128px;
+    line-height: 128px;
+  }
+
+  &.xl {
+    height: 192px;
+    width: 192px;
+    min-width: 192px;
+    line-height: 192px;
+  }
+
+  &.blur-up {
+    filter: blur(5px);
+  }
+
+  &.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75em;
+    font-weight: bold;
+  }
+
+  &.styled {
+    background-color: white;
+    color: $purple;
+    border: 2px solid $purple;
+  }
+}
+
+.avatar-and-name {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  .avatar {
+    margin-right: 4px;
+  }
+}
+
+.avatar-group {
+  display: flex;
+  flex-wrap: wrap;
+
+  .avatar-wrapper {
+    margin: 0 -16px 0 0;
+
+    .avatar {
+      box-shadow: 0 0 0 3px #fff;
+
+      &.border-green { box-shadow: 0 0 0 3px $green; }
+      &.border-red { box-shadow: 0 0 0 3px $red; }
+    }
+
+    &.sm {
+      margin-right: -8px;
+    }
+
+    &:last-child { margin: 0; }
+  }
+}

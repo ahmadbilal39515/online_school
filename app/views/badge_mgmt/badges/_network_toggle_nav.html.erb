@@ -1,0 +1,13 @@
+<% if show_network_toggle? %>
+  <div class="box-nav mb-3">
+    <%= link_to school_studio_badge_mgmt_badges_path(params[:school_id], params[:studio_id], view: 'school'),
+        class: "box #{'active' if params[:view] == 'school' || params[:view].blank?}" do %>
+      My Library
+    <% end %>
+
+    <%= link_to school_studio_badge_mgmt_badges_path(params[:school_id], params[:studio_id], view: 'global_network'),
+        class: "box #{'active' if params[:view] == 'global_network'}" do %>
+      Global Library
+    <% end %>
+  </div>
+<% end %>

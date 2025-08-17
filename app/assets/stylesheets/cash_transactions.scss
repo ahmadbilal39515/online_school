@@ -1,0 +1,66 @@
+.transaction-form {
+  .transaction-amount-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  .input-transaction-amout-big {
+    text-align: center;
+    font-weight: 300;
+    font-size: 7rem;
+    line-height: 1;
+    border: 0;
+    max-width: 330px;
+    box-shadow: none;
+  }
+}
+
+.transaction.summary {
+  color: $grey;
+  font-size: 0.9rem;
+
+  .name, .amount, .description {
+    font-size: 0.9rem;
+    color: $black;
+    font-weight: normal;
+  }
+
+  .avatar {
+    margin: 0 4px;
+    &:first-child { margin-left: 0; }
+  }
+}
+
+.transaction-modal {
+  color: $grey;
+
+  .who {
+    margin: 1rem 0 4rem;
+  }
+
+  .name {
+    font-weight: bold;
+    color: $black;
+  }
+
+  .amount {
+    font-weight: 500;
+    color: $black;
+    font-size: 3rem;
+    line-height: 1;
+    margin: 0 0 0.5rem;
+  }
+
+  .status {
+    margin-top: 4rem;
+  }
+
+  .pill {
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    margin-bottom: 0.333rem;
+  }
+}

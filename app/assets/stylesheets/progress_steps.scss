@@ -1,0 +1,75 @@
+.progress-steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  max-width: 640px;
+}
+
+.progress-step {
+  flex: 1;
+  display: block;
+  list-style: none;
+  text-align: center;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  text-overflow: ellipsis;
+  color: $icon-grey;
+}
+
+.progress-bubble {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+  background: $icon-grey image-url(check-sm) no-repeat center center;
+  background-size: 50%;
+  border: 2px solid $icon-grey;
+  margin: 0 auto 0.5em;
+  z-index: 2;
+}
+
+.progress-step:after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  top: 14px;
+  right: 0;
+  height: 8px;
+  content: '';
+  background-color: $icon-grey;
+}
+
+.progress-step--completed {
+  color: $green;
+  .progress-label { color: $green; }
+}
+
+.progress-step--completed:after {
+  background-color: $green !important;
+}
+
+.progress-step--completed .progress-bubble {
+  background-color: $green;
+  border-color: $green;
+}
+
+.progress-label {
+  display: block;
+  margin-top: 36px;
+  padding: 0 0.5rem;
+  font-size: 0.8em;
+  line-height: 1.2;
+  color: $grey;
+}
+
+.progress-step--completed + .progress-step:not(.progress-step--completed) {
+  .progress-label {
+    color: $black;
+    font-weight: 600;
+  }
+}

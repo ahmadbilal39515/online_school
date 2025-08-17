@@ -1,0 +1,68 @@
+<%= render "cash/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <%= render "directories/person_with_dropdown", user: @cash_user.user, navigator: true %>
+        <div class="card-content">
+          <h1>Balance and Activity</h1>
+
+          <div class="info-bits big">
+            <div class="bit">
+              <div class="points-pill big <%= balance_pill_class(@cash_user.balance) %>" data-toggle="tooltip" data-placement="top" title="Balance since last reset (<%= @cash_user.last_reset_date.strftime('%b %e, %Y') %>)">
+                <%= number_to_currency(@cash_user.balance, precision: 0) %>
+              </div>
+              Current Balance
+            </div>
+          </div>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+
+    <div class="box-header-actions">
+      <%= link_to "Ask/Give",
+          [:new, current_school, current_studio, :cash, :transaction],
+          class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <p class="grey smallish">
+      <%= @cash_user.user_first_name %>'s activity during
+      <a id="daterangepicker" class="button button-border nowrap" href="#"
+         data-turbolinks="false"
+         data-session-default="true"
+         data-session-dates='<%= [last_active_studio_session.start_date.to_s, last_active_studio_session.end_date.to_s] %>'
+         data-year-dates='<%= [last_active_studio_year.start_date.to_s, Date.current.to_s] %>'
+         data-cash-reset-dates='<%= [last_cash_reset_date.to_date.to_s, Date.current.to_s] %>'>
+        <%= params[:label].presence || ( last_active_studio_session.start_date ? 'This Session' : 'This Week' ) %> <%= fa_icon "caret-down" %>
+      </a>
+    </p>
+
+    <div class="info-bits big">
+      <div class="bit">
+        <div class="pill green mr">
+          <span>$<%= @cash_user.earned_total %></span>
+        </div>
+        Earned by <%= @cash_user.user_first_name %>
+      </div>
+      <div class="bit">
+        <div class="pill mr red">
+          <span>$<%= @cash_user.asked_of_you_total %></span>
+        </div>
+        Asked of <%= @cash_user.user_first_name %>
+      </div>
+      <div class="bit">
+        <div class="pill mr">
+          <span>$<%= @cash_user.asked_of_others_total %></span>
+        </div>
+        <%= @cash_user.user_first_name %> asked of others
+      </div>
+    </div>
+  </div>
+
+  <%= render "cash/transactions/table",
+      transactions: @cash_user.transactions,
+      with_per_transaction_balance: true %>
+</div>

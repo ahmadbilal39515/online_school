@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <title>Agreement</title>
+  <style>
+
+    .scrollable-box {
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 100%;
+      height: 60vh;
+      overflow-y: scroll;
+      background-color: white;
+    }
+
+    .signature-section {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    
+    .contract-row {
+      display: table;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    
+    .contract-column {
+      display: table-cell;
+      width: 48%;
+      padding: 10px;
+    }
+    
+    .signature-container {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    
+    .signature-line {
+      border-bottom: 1px solid #000;
+      display: inline-block;
+      width: 300px;
+      margin-bottom: 5px;
+    }
+    
+    .signature-label {
+      margin-top: 5px;
+      font-weight: bold;
+    }
+    
+    .contract-field {
+      margin-bottom: 20px;
+    }
+    
+    .contract-field strong {
+      display: inline-block;
+      width: 150px;
+      text-align: right;
+      margin-right: 10px;
+    }
+    
+    .contract-field span {
+      display: inline-block;
+      width: calc(100% - 160px);
+      text-align: left;
+      font-size: 1.5em;
+    }
+    
+    .signature-span {
+      font-family: 'Pacifico', cursive;
+      font-style: i;
+      font-size: 1.2em;
+  }
+
+  #agree-terms {
+    color: gray;
+    font-weight: normal; 
+  }
+  #agree-checkbox:checked {
+    background-color: gray !important; 
+    border-color: gray !important;
+  }
+   
+  </style>
+</head>
+<body>
+  <% current_user = user %>
+  <% current_school = school %>
+
+  <div class="signature-section <%= 'pdf-visible' if defined?(pdf) && pdf %>">
+    <div class="contract-row">
+      <div class="contract-column">
+        <% if defined?(signature) %>
+        <div class="signature-container">
+          <div class="signature-line">
+            <span class="signature-span"><%= signature.presence || "&nbsp;" %></span>
+          </div>
+          <p class="signature-label">Authorized Signature</p>
+        </div>
+      <% else %>
+        <div class="signature-container">
+          <div class="signature-line">
+            <span id="signature-display" class="signature-span">&nbsp;</span>
+          </div>
+          <p class="signature-label">Authorized Signature</p>
+        </div>
+      <% end %>
+      </div>
+      <div class="contract-column">
+        <div class="signature-container">
+          <div class="signature-line">
+            <span><%= Date.today.strftime("%B %d, %Y") %></span>
+          </div>
+          <p class="signature-label">Date</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contract-row">
+      <div class="contract-column">
+        <div class="signature-container">
+          <div class="signature-line">
+            <span><%= current_user.name %></span>
+          </div>
+          <p class="signature-label">Printed Name</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contract-row">
+      <div class="contract-column">
+        <div class="signature-container">
+          <div class="signature-line">
+            <span><%= current_school.name %></span>
+          </div>
+          <p class="signature-label">Organization</p>
+        </div>
+      </div>
+    </div>
+  
+    <div class="contract-row">
+    <div class="contract-column">
+      <div class="agreement-terms">
+        <span id="agree-terms">
+          <%= defined?(signed) && signed ? '☑' : '☐' %> I agree to the terms
+        </span>
+      </div>
+    </div>
+  </div>
+  </div>
+</body>
+</html>

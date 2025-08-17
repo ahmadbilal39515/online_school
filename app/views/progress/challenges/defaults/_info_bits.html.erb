@@ -1,0 +1,72 @@
+<div class="info-bits">
+  <% if @challenge_facade.challenge_quick_link.present? %>
+    <div class="bit">
+      <%= render "progress/challenges/defaults/quick_link_pill", challenge: @challenge_facade.challenge %>
+    </div>
+  <% end %>
+  
+  <% if !can_show_points?(@challenge_facade.submission) %>
+    <div class="bit">
+      <%= render "progress/submissions/status", submission: @challenge_facade.submission %>
+    </div>
+  <% end %>
+
+  <% if @challenge_facade.challenge_number_of_peer_approvals_required > 0 %>
+    <div class="bit">
+      <%= render "progress/peer_reviews/pill", reviewable: @challenge_facade.submission %>
+    </div>
+  <% end %>
+
+  <% if can_show_points?(@challenge_facade.submission) %>
+    <div class="bit">
+      <%= render "progress/challenges/defaults/points_pill",
+          submission: @challenge_facade.submission, challengeable: @challenge_facade.challengeable %>
+    </div>
+  <% end %>
+
+  <% if @challenge_facade.challenge_optional? %>
+    <div class="bit">
+      <div class="pill optional"> Optional </div>
+    </div>
+  <% end %>
+
+  <% if @challenge_facade.challenge_student_scheduled? %>
+    <div class="bit">
+      <span class="pill student-scheduled"> Self-scheduled </span>
+    </div>
+  <% end %>
+
+  <% if @challenge_facade.challenge_student_created? %>
+    <div class="bit" data-toggle="tooltip" title="This challenge was created by <%= @challenge_facade.challenge_creator_first_name %>.">
+      <div class="pill student-scheduled">
+        <%= current_school.attendee_singular.humanize %>-created
+      </div>
+    </div>
+  <% end %>
+
+  <% if @challenge_facade.challenge_not_yet_scheduled? %>
+    <div class="bit">
+      <span class="pill not_yet_scheduled"> Not yet scheduled </span>
+    </div>
+  <% end %>
+
+  <% if @challenge_facade.challenge_draft? %>
+    <div class="bit">
+      <div class="pill draft required">Draft</div>
+    </div>
+  <% end %>
+
+  <% if @challenge_facade.badge %>
+    <div class="bit">
+      <i data-feather="award"></i>
+      <%= link_to @challenge_facade.badge_name,
+          [current_school, current_studio, :progress, @challenge_facade.user, @challenge_facade.badge],
+          class: "link" %>
+    </div>
+  <% end %>
+
+  <div class="bit">
+    <i data-feather="book"></i>
+    <%= @challenge_facade.challenge_category_name %>
+  </div>
+</div>

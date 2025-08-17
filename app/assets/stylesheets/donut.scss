@@ -1,0 +1,78 @@
+#donut {
+  border: 1px solid #aaa;
+  width: 433px;
+  height: 483px;
+  background: #fff image-url("donut.png") no-repeat;
+  margin-bottom: 1rem;
+  position: relative;
+  pointer-events: none;
+
+  &.active {
+    pointer-events: auto;
+
+    &:hover { cursor: pointer; }
+  }
+}
+
+.donut-point-forms {
+  counter-reset: item 0;
+}
+
+.donut_circle_id {
+  counter-increment: item 1;
+  border-radius: 50%;
+  background-color: #aaa;
+  color: #fff;
+  text-align: center;
+  color: white;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  line-height: 30px;
+  font-size: 15px;
+
+  &::before {
+    line-height: 1;
+    content: counter(item);
+    font-weight: bold;
+  }
+
+  &.panic { background-color: $yellow; }
+  &.challenge { background-color: $green; }
+  &.comfort { background-color: $light-blue; }
+}
+
+.donut_point {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  min-height: 15px;
+  line-height: 15px;
+  font-size: 10px;
+}
+
+.donut_point_form {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  width: 100%;
+
+  .donut_circle_id {
+    margin-right: 1rem;
+    margin-bottom: 3px;
+  }
+
+  form { width: 100%; }
+
+  .input { margin: 0; width: 100%; }
+
+  .action {
+    margin-left: 1rem;
+    color: $grey;
+    transition: 200ms all;
+
+    &:hover, &:focus, &:active { color: $black; }
+  }
+}

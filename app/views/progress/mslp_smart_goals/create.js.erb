@@ -1,0 +1,3 @@
+$("#<%= mslp_smart_goal_form_custom_id(@smart_goal.smart_method, @smart_goal.due_date) %>").replaceWith('<%= j render layout: "progress/mslp_smart_goals/layout", partial: "progress/mslp_smart_goals/smart_goal_#{ @smart_goal.smart_method_structure }", locals: { smart_goal: @smart_goal } %>');
+$("#<%= dom_id @smart_goal %>").find("#smart_goal_start_at_value").focus();
+$("#smart_goal_divider_for_smart_method_<%= @smart_goal.smart_method_id %>").find(".js-delete-row-button").hide();

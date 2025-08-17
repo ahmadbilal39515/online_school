@@ -1,0 +1,11 @@
+<div class="box-nav">
+  <%= link_to school_studio_badge_mgmt_reports_earned_badges_path(current_school, current_studio),
+      class: "box #{ 'active' if url_include?('earned_badges') }" do %>
+    Studio Badges Earned
+  <% end %>
+
+  <%= link_to school_studio_badge_mgmt_reports_badge_approvers_path(current_school, current_studio),
+      class: "box #{ 'active' if url_include?('badge_approvers') }" do %>
+    Badge Reviews
+  <% end %>
+</div>

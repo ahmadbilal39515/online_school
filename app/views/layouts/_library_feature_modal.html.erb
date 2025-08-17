@@ -1,0 +1,42 @@
+<div class="modal wide fade" id="library_feature_modal" tabindex="-1" role="dialog" aria-labelledby="library_feature_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <h5 id="library_feature_label">New: Global Library Feature</h5>
+
+        <p>
+          You now have access to a shared Global Library! This allows you to distribute badges and content across all studios in your network.
+        </p>
+
+        <h6>How to Set It Up:</h6>
+        <ol>
+          <li>Go to the <strong>Settings</strong> page.</li>
+          <li>Select the studio you'd like to set up the Global Library for.</li>
+          <li>Under <strong>"Which studio are you creating?"</strong>, choose one of the following:
+            <ul>
+              <li>Other</li>
+              <li>Spark</li>
+              <li>Elementary</li>
+              <li>Middle School</li>
+              <li>Launch Pad</li>
+              <li>Parent</li>
+            </ul>
+          </li>
+          <li>This will allow you to see Global Library badges available for that studio type.</li>
+        </ol>
+
+        <div class="text-center my-3">
+          <%= image_tag "studiosettings.jpeg", class: "img-fluid rounded", alt: "Screenshot of global library setup" %>
+        </div>
+
+        <button type="button" class="btn btn-primary" data-dismiss="modal" id="close-library-modal">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

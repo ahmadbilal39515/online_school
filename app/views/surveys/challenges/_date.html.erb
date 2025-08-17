@@ -1,0 +1,7 @@
+<i data-feather="clock"></i>
+
+<%= link_to school_studio_tracking_tracker_weekly_path(current_school, current_studio, date: survey.due_date.to_date),
+    class: "link" do %>
+  <span class="show-on-desktop">Due on <%= survey.due_date.strftime("%A %b %e, %Y by %l:%M%P") %></span>
+  <span class="show-on-mobile"><%= survey.due_date.strftime("%l:%M%P, %a %b %e") %></span>
+<% end %>

@@ -1,0 +1,7 @@
+<%= f.input :is_rateable, label: false,
+    as: :select,
+    selected: f.object.new_record? ? current_studio.rating_by_default : f.object.is_rateable,
+    include_blank: false,
+    wrapper_html: { class: "pill-input", data: { toggle: "tooltip", delay: { show: 300 }, title: "Enabling feedback will ask #{ current_school.attendee_plural } upon completion for ratings for Fun, Learning, and Importance."  } },
+    input_html: { class: "custom-select" },
+    collection: [["Collect Feedback", true], ["No Feedback", false]]  %>

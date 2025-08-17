@@ -1,0 +1,12 @@
+<div class="post no-borders">
+  <div class="person">
+    <%= image_tag(avatar_url(user), class: "avatar sm") %>
+    <p class="name"><%= user.first_name %></p>
+  </div>
+
+  <div class="content">
+    <p class="blank_slate grey mb-0">
+      <%= user.first_name %> hasn't completed this challenge yet...
+    </p>
+  </div>
+</div>

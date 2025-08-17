@@ -1,0 +1,31 @@
+<%= simple_form_for transaction, url: school_studio_cash_transactions_path,
+    data: { controller: "cash-transaction-finish" } do |f| %>
+  <h3 class="amount center">
+    <%= prettify_amount(transaction.amount) %>
+  </h3>
+
+  <%= f.input :amount, as: :hidden, input_html: { value: transaction.amount } %>
+  <%= f.input :occasion, as: :hidden, input_html: { value: transaction.occasion } %>
+
+  <div class="right mb-2">
+    <a data-action="click->cash-transaction-finish#allRecipientsToggle" data-target="cash-transaction-finish.allRecipientsToggle"
+       data-show="all" href="#" class="button-link grey">
+      Add everyone
+    </a>
+  </div>
+
+  <%= f.input :to_ids, label: "To:", as: :select, collection: current_studio_students_without_me,
+        label_method: :name,
+        input_html: { multiple: true, class: "js-chosen",
+          data: { placeholder: "Type in a name...", target: "cash-transaction-finish.recipientsInput" } },
+        wrapper_html: { class: "one-line-input" } %>
+  <%= f.association :for,
+      collection: transaction.available_reasons,
+      label_method: :description, label: "For:",
+      wrapper_html: { class: "one-line-input" } %>
+  <%= f.input :comment, as: :text,
+      label_method: :description, label: false, placeholder: "Comment (optional)",
+      input_html: { autocomplete: "off" },
+      wrapper_html: { class: "one-line-input" } %>
+  <%= f.button :submit, transaction.occasion.humanize, class: "button big" %>
+<% end %>

@@ -1,0 +1,8 @@
+<%= f.input :inspire_intent, 
+    as: :select, 
+    include_blank: false,
+    label: false,
+    wrapper_html: { class: "pill-input", data: { toggle: "tooltip", delay: { show: 300 }, title: "Select inspire categories associated with this challenge." } },
+    input_html: { class: "custom-select" },
+    collection: ["Inspire", "Equip", "Connect"],
+    selected: f.object.inspire_intent.present? ? f.object.inspire_intent.name : "Inspire" %>

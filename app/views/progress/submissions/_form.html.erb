@@ -1,0 +1,33 @@
+<%= simple_form_for [current_school, current_studio, :progress, submission.user, submission.challenge, submission],
+    data: { behavior: "autosave" },
+    html: { class: "w-100" },
+    remote: true do |f| %>
+
+  <% if ["Launch", "Close"].include?(submission.challenge.type) %>
+    <%= f.hidden_field :content, value: "I Attended" %>
+  <% elsif submission.can_have_content? %>
+    <%= f.input :content, as: :hidden %>
+    <div class="trix-wrapper">
+      <trix-editor input="submission_content" class="trix-content" placeholder="Write away..."></trix-editor>
+    </div>
+  <% end %>
+
+  <% if current_studio.uses_challenge_points && submission.challenge_can_have_points_claimed %>
+    <%= f.input :points_earned, label: "Earned points", input_html: { max: 999 } %>
+  <% end %>
+
+  <div class="form-actions no-padding">
+    <%= f.button :submit,
+        f.object.new_record? ? submission_creation_button_text(submission.challenge) : 'Update',
+        class: "button w100" %>
+
+    <% if submission.challenge_student_scheduled? && submission.challenge_due_date_for(submission.user).nil?  %>
+      <%= link_to "<i data-feather='clock' stroke-width='2'></i> Schedule for later".html_safe, "#", class: "button button-border",
+          data: { toggle: "modal", target: "#new_custom_due_date_for_#{ dom_id submission.challenge }_modal" } %>
+    <% end %>
+  </div>
+<% end %>
+
+<% if submission.challenge_student_scheduled? && submission.challenge_due_date_for(submission.user).nil? %>
+  <%= render "progress/custom_due_dates/modal", custom_due_date: submission.new_custom_due_date %>
+<% end %>

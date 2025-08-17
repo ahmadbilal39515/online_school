@@ -1,0 +1,12 @@
+<p class="semi-bold mb-1">Notifications</p>
+<p class="small mb-2">
+  You're not subscribed.
+  You won’t be notified when comments are posted.
+</p>
+<%= button_to "Subscribe me",
+    school_studio_notifications_subscriptions_path(current_school, current_studio,
+      notification_subscription: { subscribable_type: subscribable.class.name, subscribable_id: subscribable.id, host: host}
+    ),
+    method: :post,
+    remote: true,
+    class: "button button-border w-auto xs" %>

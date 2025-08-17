@@ -1,0 +1,50 @@
+<%= render "badge_mgmt/layouts/nav", user: @badge_library.user %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <%= render "directories/person_with_dropdown", user: @badge_library.user %>
+
+        <div class="card-content">
+          <h1><%= current_studio.name %></h1>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <th scope="col">Name</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @badge_library.badges.each do |badge| %>
+          <tr class="clickable" data-href="<%= school_studio_progress_user_badge_path(current_school, current_studio, @badge_library.user, badge) %>">
+            <th scope="row">
+              <%= badge.category_name %>
+            </th>
+            <td> <%= badge.name %> </td>
+            <td>
+              <% if current_studio.uses_badge_planning || !@badge_library.status_for(badge).in?(["in_progress", "not_on_badge_plan"]) %>
+                <div class="bit">
+                  <span class="pill <%= @badge_library.status_for(badge) %>">
+                    <i class="check" data-feather="check" stroke-width="3"></i>
+                    <%= @badge_library.status_for(badge).humanize %>
+                  </span>
+                </div>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+        <% if @badge_library.badges.empty? %>
+          <tr> <th colspan="99">No badges yet...</th> </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

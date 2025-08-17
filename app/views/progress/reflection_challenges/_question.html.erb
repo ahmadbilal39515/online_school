@@ -1,0 +1,20 @@
+<div id="<%= dom_id reflection_question %>" class="reflection disabled" data-target="reflection.question">
+  <h3 class="mb-0"> <%= reflection_question.content %> </h3>
+
+  <div class="info-bubble yellow mb-3" data-target="reflection.disclaimer">
+    Please add all the required experiences by <span class="semi-bold">clicking on the challenge donut</span> before
+    answering the question.
+  </div>
+
+  <% if reflection_question.submission_by(user).persisted? %>
+    <%= render "progress/reflection_challenges/answer", answer: reflection_question.submission_by(user) %>
+  <% else %>
+    <% if can? :create, reflection_question.submission_by(user) %>
+      <%= render "progress/reflection_challenges/form",
+          submission: reflection_question.submission_by(user),
+          action: school_studio_challenge_submissions_path(current_school, current_studio, reflection_question) %>
+    <% else %>
+      <div class="text-bubble grey blank-slate"> No answer yet... </div>
+    <% end %>
+  <% end %>
+</div>

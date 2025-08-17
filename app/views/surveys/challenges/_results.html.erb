@@ -1,0 +1,37 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h1> <%= @survey.name %> </h1>
+
+      <% if @survey.due_date.present? %>
+        <p>
+          <%= render "surveys/challenges/date", survey: @survey %>
+        </p>
+      <% end %>
+
+      <%= render "surveys/layouts/steps", survey: @survey %>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back to all Surveys",
+          [current_school, current_studio, :surveys, :challenges],
+          class: "button button-border" %>
+      <%= link_to "Edit Challenge",
+          edit_school_studio_tracking_challenge_path(current_school, current_studio, @survey),
+          class: "button button-border nowrap" %>
+    </div>
+  </div>
+
+  <%= render "surveys/questions/questions", survey: @survey %>
+
+  <div class="box-body with-separator-top">
+    <h4>Summary</h4>
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <%= render "surveys/layouts/reviewees", survey_task: @survey %>
+      </div>
+      <div class="col-md-6">
+        <%= render "surveys/layouts/reviewers", survey_task: @survey %>
+      </div>
+    </div>
+  </div>
+</div>

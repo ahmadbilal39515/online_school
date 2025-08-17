@@ -1,0 +1,13 @@
+<span class="triggerer"><%= notification.triggerer_first_name %></span>
+
+<% if notification.notifiable_occasion == "give" || notification.notifiable_occasion == "ask" %>
+  <%= ( notification.notifiable_occasion == "give" ) ? "gave you" : "asked you for" %>
+  <%= notification.notifiable_amount %>
+  <%= cash_currency_name(singular: true).pluralize(notification.notifiable_amount) %>
+  for
+  <span class="notifiable"><%= notification.notifiable_for_description %>.</span>
+<% end %>
+
+<% if notification.notifiable_occasion == "reset" %>
+  reset your <%= cash_currency_name %>
+<% end %>

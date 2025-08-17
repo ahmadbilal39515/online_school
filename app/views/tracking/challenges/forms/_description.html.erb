@@ -1,0 +1,5 @@
+<div class="trix-wrapper mt-4">
+  <%= f.input :description, as: :hidden %>
+  <trix-editor input="<%= form_input_custom_id(f.object, 'description', local_assigns[:form_namespace]) %>" class="trix-content"
+  placeholder="Write a description..."></trix-editor>
+</div>

@@ -1,0 +1,36 @@
+<% if current_studio.uses_badges %>
+  <div class="box-nav">
+    <% if current_studio.elementary? %>
+      <%= link_to [current_school, current_studio, :progress, user, :tracker, :daily],
+          class: "box #{'active' if url_include?('tracker')}" do %>
+        Daily Tracker
+      <% end %>
+    <% end %>
+
+    <% if current_studio.mslp? %>
+      <%= link_to [current_school, current_studio, :progress, user, :tracker, :weekly],
+          class: "box #{'active' if url_include?('tracker')}" do %>
+        Weekly Tracker
+      <% end %>
+    <% end %>
+
+    <% if current_studio.uses_badge_planning %>
+      <%= link_to [current_school, current_studio, :progress, user, :badge_plan],
+          class: "box #{'active' if url_include?('badge_plans')}" do %>
+          Badge Plan
+      <% end %>
+    <% end %>
+
+    <%= link_to [current_school, current_studio, :progress, user, :badge_library],
+        class: "box #{'active' if url_include?('badge_libraries')}" do %>
+      All Available Badges
+    <% end %>
+
+    <% if can_see_mission_control? %>
+      <%= link_to [current_school, current_studio, :progress, user, :dashboard],
+          class: "box #{'active' if url_include?('dashboards')}" do %>
+          Mission Control
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

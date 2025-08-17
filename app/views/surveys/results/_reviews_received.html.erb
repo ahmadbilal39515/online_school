@@ -1,0 +1,23 @@
+<h4>Reviews Received</h4>
+
+<% survey.questions.each do |question| %>
+  <div class="survey-question">
+    <div class="question-header">
+      <p class="question">
+        <%= question.content %>
+      </p>
+
+      <% if question.avg_rating_received_for(user: user).present? %>
+        <span class="pill blue mr" data-toggle="tooltip" data-placement="top" title="Avg. rating received for this question."><%= question.avg_rating_received_for(user: user).round(2)  %></span>
+      <% end %>
+    </div>
+
+    <% if question.distributable_answers_for(user: user).present? %>
+      <%= render partial: "surveys/answers/answer",
+          collection: question.distributable_answers_for(user: user),
+          as: :answer %>
+    <% else %>
+      <p class="grey mb-0">You didn't receive any feedback for this question.</p>
+    <% end %>
+  </div>
+<% end %>

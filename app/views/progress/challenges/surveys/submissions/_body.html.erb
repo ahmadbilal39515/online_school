@@ -1,0 +1,34 @@
+<% if @challenge_facade.challengeable.results_published? %>
+  <div class="box-body with-separator-top">
+    <h4>My results</h4>
+    <p>Survey completed. Go to the 360s module to see your results.</p>
+    <%= link_to "See Results",
+        school_studio_surveys_challenge_result_path(current_school, current_studio, @challenge_facade.challengeable, @challenge_facade.user),
+        class: "button" %>
+  </div>
+<% end %>
+
+<div class="box-body with-separator-top">
+  <%= render "surveys/results/reviews_written" %>
+</div>
+
+<% if (can? :create, @challenge_facade.new_submission) && @challenge_facade.submission.new_record? &&
+   @challenge_facade.challengeable.survey_status == "survey_open" %>
+  <div class="box-body with-separator-top">
+    <h4>Submit Survey</h4>
+      <% if can? :create, @challenge_facade.new_submission %>
+        <%= render "progress/challenges/surveys/submissions/form",
+            submission: @challenge_facade.new_submission,
+            reviews: @challenge_facade.challengeable.reviewee_submissions_by_reviewer(@challenge_facade.user) %>
+      <% else %>
+        <%= render "progress/submissions/no_submission",
+            user: @challenge_facade.user %>
+      <% end %>
+  </div>
+<% end %>
+
+<% if @challenge_facade.submission.persisted? %>
+  <div class="box-body with-separator-top">
+    <%= render @challenge_facade.submission %>
+  </div>
+<% end %>

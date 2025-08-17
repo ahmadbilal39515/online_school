@@ -1,0 +1,28 @@
+$("#new_submission_for_challenge_<%= @submission.challenge_random_id %>").replaceWith("<%= j render 'progress/submissions/submission', submission: @submission, effects: true %>");
+$(".js-pill-challenge-status").replaceWith("<%= j render 'progress/submissions/status', submission: @submission, effects: true %>");
+$(".js-pill-points").replaceWith("<%= j render 'progress/challenges/defaults/points_pill', submission: @submission, challengeable: @submission.challengeable %>");
+
+if ( $('.js-challenge-due-date').hasClass("hidden") ) {
+  $(".js-challenge-due-date").replaceWith("<%= j render 'progress/challenges/defaults/due_date', submission: @submission, challenge: @submission.challenge, user: @submission.user %>");
+  $('.js-challenge-due-date').removeClass("hidden");
+}
+
+<% if @submission.number_of_peer_approvals_required > 0 %>
+  if ($(".js-peer-reviews-section").length) {
+    $(".js-peer-reviews-section").replaceWith("<%= j render 'progress/peer_reviews/section', reviewable: @submission %>");
+  }
+<% end %>
+
+$(document).trigger("icons:reload");
+$(document).trigger("js-items:reload");
+
+if (["Launch", "Close"].includes("<%= @submission.challenge.type %>")) {
+  const modalEl = document.getElementById("new_rating_modal");
+
+  if (!window.ratingAlreadySubmitted && modalEl) {
+    $(modalEl).modal('show');
+    window.ratingAlreadySubmitted = true; // prevent double trigger even within this cycle
+  } else {
+    $(modalEl).modal('hide'); // just in case
+  }
+}

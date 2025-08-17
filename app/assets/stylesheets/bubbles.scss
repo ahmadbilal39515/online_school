@@ -1,0 +1,39 @@
+.bubble {
+  position: relative;
+  padding: 1rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $bg-grey;
+  color: $grey;
+  margin: 0.5rem 0;
+  transition: 200ms all;
+
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba($purple, 0.1);
+    color: $purple;
+    margin-right: 2rem;
+    min-height: 48px;
+    height: 48px;
+    min-width: 48px;
+    width: 48px;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .bubble-actions {
+    margin-top: 1rem;
+  }
+
+  &.draft {
+    background-color: rgba($orange, 0.1);
+    .icon { color: $orange; background-color: rgba($orange, 0.15); }
+  }
+}

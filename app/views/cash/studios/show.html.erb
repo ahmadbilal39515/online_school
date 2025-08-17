@@ -1,0 +1,27 @@
+<%= render "cash/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h1>Studio Activity</h1>
+    </div>
+
+    <div class="box-header-actions">
+      <a id="daterangepicker" class="button button-border nowrap" href="#"
+         data-turbolinks="false"
+         data-session-default="true"
+         data-session-dates='<%= [last_active_studio_session.start_date.to_s, last_active_studio_session.end_date.to_s] %>'
+         data-year-dates='<%= [last_active_studio_year.start_date.to_s, Date.current.to_s] %>'
+         data-cash-reset-dates='<%= [last_cash_reset_date.to_date.to_s, Date.current.to_s] %>'>
+        <%= params[:label].presence || ( last_active_studio_session.start_date ? 'This Session' : 'This Week' ) %> <%= fa_icon "caret-down" %>
+      </a>
+      <% if current_user.admin_role? %>
+        <%= link_to "Ask/Give",
+            [:new, current_school, current_studio, :cash, :transaction],
+            class: "button" %>
+      <% end %>
+    </div>
+  </div>
+
+  <%= render "cash/transactions/table", transactions: @transactions %>
+</div>

@@ -1,0 +1,23 @@
+<div id="<%= dom_id user %>" class="dropdown with-path-menu ui-resource-card <%= 'birthday-box' if user.is_birthday_today? %>">
+  <div class="dropdown-toggle absolute-link bring-to-front" href="#" role="button" data-toggle="dropdown" data-flip="false" data-offset="23,-10" aria-haspopup="true" aria-expanded="false"></div>
+
+  <%= image_tag avatar_url(user), class: "avatar" %>
+
+  <div class="resource-info">
+    <div class="name">
+      <%= user.name %>
+    </div>
+    <% if user.is_birthday_today? %>
+      <p class="happy-birthday mb-0">🎂 Happy Birthday!</p>
+    <% end %>
+    <% if council_member_for_current_studio?(user) %>
+      <div class="pill purple sm">Council</div>
+    <% end %>
+
+    <% if user.is_birthday_today? %>
+      <canvas class="confetti-wrapper"></canvas>
+    <% end %>
+  </div>
+
+  <%= render "directories/studios/user_dropdown", user: user %>
+</div>

@@ -1,0 +1,37 @@
+<div class="challenge-navigator">
+  <div class="box-nav arrow-navigator">
+    <% if survey_nav_prev(survey).present? %>
+      <%= link_to survey_nav_dynamic_path(survey_nav_prev(survey)),
+          class: "prev box", id: "people-navigator-prev",
+          data: { toggle: "tooltip", title: "Press 'i' to click this button.", delay: { show: 1000 } } do %>
+        <i data-feather="chevron-left" stroke-width="2"></i>
+      <% end %>
+    <% else %>
+      <div class="prev box disabled"><i data-feather="chevron-left" stroke-width="2"></i></div>
+    <% end %>
+
+    <div class="picker box active dropdown show">
+      <a class="dropdown-toggle" href="#" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <%= survey.name %>
+      </a>
+
+      <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+        <% survey_nav_available_surveys.each do |survey| %>
+          <%= link_to survey.name,
+              survey_nav_dynamic_path(survey, options: local_assigns[:options]),
+              class: "dropdown-item #{ 'active' if current_survey_scope?(survey) }" %>
+        <% end %>
+      </div>
+    </div>
+
+    <% if survey_nav_next(survey).present? %>
+      <%= link_to survey_nav_dynamic_path(survey_nav_next(survey)),
+          class: "next box", id: "people-navigator-next",
+          data: { toggle: "tooltip", title: "Press 'k' to click this button.", delay: { show: 1000 } } do %>
+        <i data-feather="chevron-right" stroke-width="2"></i>
+      <% end %>
+    <% else %>
+      <div class="next box disabled"><i data-feather="chevron-right" stroke-width="2"></i></div>
+    <% end %>
+  </div>
+</div>

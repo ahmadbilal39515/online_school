@@ -1,0 +1,59 @@
+<% if reviewable.reviewers.present? %>
+  <% if reviewable.deniers.present? %>
+    <div class="info-bubble red">
+      <p class="bold red">
+        The following peers marked as denied:
+      </p>
+
+      <ul>
+        <% reviewable.deniers.each do |reviewer| %>
+          <li><%= reviewer.name %></li>
+        <% end %>
+      </ul>
+
+      <div class="avatar-group">
+        <% reviewable.deniers.each do |reviewer| %>
+          <div class="avatar-wrapper sm">
+            <%= image_tag avatar_url(reviewer), class: "avatar sm",
+                data: { toggle: "tooltip", placement: "top", title: reviewer.first_name } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if reviewable.approvers.present? %>
+    <div class="info-bubble green">
+      <p class="bold green">
+        The following peers marked as approved:
+      </p>
+
+      <ul>
+        <% reviewable.approvers.each do |reviewer| %>
+          <li><%= reviewer.name %></li>
+        <% end %>
+      </ul>
+
+      <div class="avatar-group">
+        <% reviewable.approvers.each do |reviewer| %>
+          <div class="avatar-wrapper sm">
+            <%= image_tag avatar_url(reviewer), class: "avatar sm",
+                data: { toggle: "tooltip", placement: "top", title: reviewer.first_name } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% end %>
+
+<% if reviewable.reviewers.empty? %>
+  <div class="info-bubble yellow">
+    <p class="yellow mb-0">
+      <span class="bold mr"> No peer approvals yet... </span>
+
+      <% if current_user_scope? %>
+        Your peers can review your work by visiting this page from their account.
+      <% end %>
+    </p>
+  </div>
+<% end %>

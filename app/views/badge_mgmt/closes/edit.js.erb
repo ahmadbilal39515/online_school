@@ -1,0 +1,9 @@
+$('#edit_modal_form_for_close_<%= close.id %>_modal').on('hidden.bs.modal', function () {
+  // Reset the form inside the modal
+  $(this).find('form')[0].reset();
+});
+
+$('#edit_modal_form_for_close_<%= close.id %>_modal').on('shown.bs.modal', function () {
+  $(document).trigger("datepickers:reload");
+  $(document).trigger("js-items:reload");
+})

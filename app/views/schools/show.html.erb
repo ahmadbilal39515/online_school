@@ -1,0 +1,24 @@
+<%= no_sidebar %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2><%= current_school.name %></h2>
+      <% if can? :update, current_school %>
+        <div class="info-bubble light-blue">
+          <span>
+            👋 Welcome to Journey Tracker. Let's get started by adding your first Studio:
+          </span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if can? :update, current_school %>
+      <%= render "admin/studios/new_studio_form", studio: current_school.studios.build %>
+    <% else %>
+      <p class="grey blank_slate mb-0">👋 You are not currently enrolled in any Studios. Ask a Guide or School Admin to give you access to a Studio...</p>
+    <% end %>
+  </div>
+</div>

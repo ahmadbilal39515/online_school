@@ -1,0 +1,101 @@
+<%= simple_form_for [current_school, current_studio.presence || NoStudio.new, :admin, studio],
+    data: { controller: "new-studios" } do |f| %>
+      <%= f.input :name, label: "Studio Name", required: true, placeholder: "Elementary" %>
+
+  <%= f.association :school, include_blank: false, as: :hidden,
+      collection: [current_school] %>
+
+    <%= simple_fields_for :extra do |e| %>
+      <%= e.input :template_or_blank, as: :select,
+          label: "Start from an existing template or a blank studio?",
+          collection: [
+            ["Template", "template"],
+            ["Blank Studio", "blank"]
+          ], include_blank: false, 
+          input_html: { 
+            data: { 
+              target: "new-studios.templateOrBlank",
+              action: "new-studios#toggleStudioOffering", "expand-value": "blank"
+            }
+          } %>
+    <% end %>
+
+    <div class="template-studio-options-wrapper mb-2">
+      <label class="mb-0"> Available templates: </label>
+      <div class="template-studio-options">
+        <%= f.input :studio_source_id_for_create, as: :hidden, input_html: {
+            data: { target: "new-studios.selectedTemplateId" }
+        } %>
+
+        <% ([Studio.default_studios] + [current_school.active_studios]).flatten.uniq.each do |studio| %>
+          <div class="template-studio-option" data-id="<%= studio.id %>" 
+              data-start-date='<%= studio.years.first ? studio.years.first.start_date.strftime("%b %e, %Y") : "" %>'
+              data-start-day='<%= studio.years.first ? studio.years.first.start_date.strftime("%A") : "" %>'
+              data-action="click->new-studios#selectNewStudioTemplateOption">
+            <a href="#" class="absolute-link"></a>
+            <div class="template-studio-option--header">
+              <div class="studio-name"> <%= studio.name %> </div>
+              <div class="school-name"> <%= studio.school_name %> </div>
+            </div>
+            <% if studio.description.present? %>
+              <div class="studio-description"> <%= studio.description %> </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="weekly-tracker-style-wrapper">
+
+    <% if Flipper.enabled?(:badge_module, studio.school) %>
+    <%= f.input :weekly_tracker, label: "Which style of the weekly tracker does this studio use?",
+        as: :select,
+        collection: [
+          ["Simple", "elementary"],
+          ["Advanced", "mslp"]
+        ],
+        include_blank: false %>
+
+    <%= f.input :studio_type, label: "Which studio are you creating?", 
+        as: :select,
+        collection: [
+          ["Other", "other"], 
+          ["Spark", "spark"],
+          ["ES", "es"],
+          ["MS", "ms"],
+          ["LP", "lp"],
+          ["Parent", "parent"]
+        ],
+        include_blank: false %>
+  <% else %>
+    <%= f.input :weekly_tracker, label: "Which style of the weekly tracker does this studio use?",
+        as: :select,
+        collection: [
+          ["Elementary School", "elementary"],
+          ["Middle School/Launchpad", "mslp"]
+        ],
+        include_blank: false %>
+  <% end %>
+
+    </div>
+    <div data-target="new-studios.startDateWrapper">
+      <label> Studio Start Date </label>
+      <p class="top-hint js-new-studio-start-date-hint"></p>
+      <%= f.input :start_date, placeholder: "Click here to select a date",
+          as: :string,
+          label: false,
+          required: false,
+          wrapper_html: { class: "mb-0" },
+          input_html: {
+            class: "datepicker", autocomplete: :off,
+          } %>
+    </div>
+
+  <div class="form-actions">
+    <% if current_studio %>
+      <%= link_to "Cancel", [current_school, current_studio, :admin, :studios], class: "button button-border" %>
+    <% end %>
+
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add Studio' : 'Save settings'}", class: "button" %>
+  </div>
+<% end %>

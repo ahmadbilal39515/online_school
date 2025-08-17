@@ -1,0 +1,9 @@
+<span class="triggerer"><%= notification.triggerer_first_name %></span>
+<span class="action">appealed</span>
+
+<% if notification.notifiable_appealee == current_user %>
+  your
+<% else %>
+  <%= possessive notification.notifiable_appealee_first_name %>
+<% end %>
+<%= cash_currency_name(singular: true) %> transaction

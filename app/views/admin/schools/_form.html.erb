@@ -1,0 +1,153 @@
+<%= simple_form_for [current_school, current_studio, :admin, @school] do |f| %>
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Basic Information</h4>
+      </div>
+      
+      <div class="col-lg-8">
+        <div data-controller="file-preview" class="mb-3 d-flex align-items-center">
+          <%= image_tag school_logo_path(f.object),
+              class: "logo-preview mr-3",
+              data: { target: "file-preview.preview" } %>
+
+          <div class="button sm button-border d-block" data-action="click->file-preview#chooseFile">
+            Change picture
+          </div>
+
+          <%= f.file_field :logo, accept: 'image/png,image/gif,image/jpeg,image/jpg',
+              class: "hidden",
+              data: {
+                target: "file-preview.fileInput",
+                action: "change->file-preview#previewNewFile"
+              } %>
+        </div>
+
+        <%= f.input :name %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Location</h4>
+        <p class="grey small">
+          Location information such as time zone will be used to determine
+          the correct due dates for challenges.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <%= f.input :city %>
+        <%= f.input :region, label: "State/Province" %>
+        <%= f.input :zip %>
+        <%= f.input :country, selected: @school.country.presence || "US" %>
+        <%= f.input :time_zone, include_blank: false, priority: /US/ %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Attendees</h4>
+        <p class="grey small">
+          Choose how Attendees of this school are called.
+          At Acton Academy Austin, we call them Eagles. Other examples include Heroes and Learners.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <%= f.input :attendee_singular,
+            input_html: { value: f.object.attendee_singular.presence || "Eagle" } %>
+        <%= f.input :attendee_plural,
+            input_html: { id: "attendee_plural_input", value: f.object.attendee_plural.presence || "Eagles" } %>
+      </div>
+    </div>
+  </div>
+
+  <% if f.object.new_record? %>
+    <div class="form-section">
+      <div class="row">
+        <div class="col-lg-4">
+          <h4>Primary School Admin</h4>
+          <p class="grey small">
+            This user will receive an invite automatically upon school creation and then
+            will be able to add
+            all subsequent users to the school.
+          </p>
+          <p class="grey small">
+            If you don't specify a school admin here, a super admin will need to create the 
+            first studio in the school before other users can be added.
+          </p>
+        </div>
+        <div class="col-lg-8">
+          <div data-controller="collapsable-inputs" data-collapsable-inputs-clear="true">
+            <%= simple_fields_for :extra do |e| %>
+              <%= e.input :has_studio_admin_fields,
+                  as: :select,
+                  label: "Do you want to add a School Admin?",
+                  include_blank: false,
+                  input_html: { data: { target: "collapsable-inputs.parent",
+                    action: "collapsable-inputs#collapse", "collapse-value": false
+                  } } %>
+            <% end %>
+            <div data-target="collapsable-inputs.collapsible">
+              <%= simple_fields_for :school_admin do |u| %>
+                <div class="row">
+                  <div class="col-lg-6">
+                    <%= u.input :first_name %>
+                  </div>
+                  <div class="col-lg-6">
+                    <%= u.input :last_name %>
+                  </div>
+                </div>
+                <%= u.input :email %>
+              <% end %>
+              
+              <%= f.error :school_admin %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+ <% if Flipper.enabled?(:badge_module, @school) %>
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Sync with Global Network</h4>
+        <p class="grey small">
+            Syncing with the Standard School will allow campuses to be a part of the global forums and adopt synchronized network learning design.
+        </p>
+      </div>
+     
+        <div class="col-lg-8">
+          <% raw_attendee = f.object.attendee_plural.presence || "Students" %>
+          <% attendee_label = raw_attendee.titleize %>
+          <% attendee_value = 'students' %> <%# Keep the internal value consistent %>
+          <% roles = [['Owners', 'owners'], ['Guides', 'guides'], [attendee_label, attendee_value], ['Parents', 'parents']] %>
+      
+          <%= f.input :global_network, as: :select, collection: [['Yes', true], ['No', false]], 
+              label: "Join Global Network?", include_blank: false, 
+              selected: f.object.global_network.nil? ? false : f.object.global_network %>
+
+          <div class="form-group">
+ <label>Automatically add users to global network</label><br />
+          <% default_selected_roles = f.object.auto_global_roles.present? ? f.object.auto_global_roles.map(&:downcase) : roles.map(&:last) %>
+          <%= f.input :auto_global_roles, as: :check_boxes,
+              collection: roles,
+               label: false,
+              label_method: ->(role) { role.first },
+              value_method: ->(role) { role.last },
+              selected: default_selected_roles,
+              input_html: { class: "checkbox-inline" } %>
+        </div>
+    </div>
+  </div>
+<% end %>
+  <div class="form-actions">
+    <%= link_to "Cancel", [current_school, current_studio, :admin, :schools],
+        class: "button button-border" %>
+    <%= f.button :submit, class: "button" %>
+  </div>
+<% end %>

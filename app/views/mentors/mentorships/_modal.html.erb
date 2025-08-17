@@ -1,0 +1,40 @@
+<div id="<%= dom_id mentorship %>_modal" class="modal remote-modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="<%= dom_id mentorship %>_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header justify-content-center center">
+        <h3 class="mb-0">
+          <i data-feather="users" class="mb-2"></i> <br> <%= mentorship.mentor_name %></span>
+        </h3>
+        <button type="button" class="close absolute" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body center pt-5 pb-5">
+        <p>
+          Share the <span class="semi-bold">magic link</span> below with your Mentor and they'll be able to log in instantly.
+        </p>
+
+        <div data-controller="clipboard">
+          <input class="form-control mb-2" readonly type="text" value="<%= magic_login_link(mentorship.mentor) %>" data-target="clipboard.source">
+
+          <a href="#" class="button" data-target="clipboard.button" data-action="clipboard#copy">
+            Copy Magic Link
+          </a>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="center">
+          <p class="grey mb-3">
+            You can revoke access at any time by removing them as a mentor.
+          </p>
+
+          <%= link_to "Remove Mentor",
+              [current_school, current_studio, :mentors, mentorship],
+              method: :delete,
+              class: "button button-border" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

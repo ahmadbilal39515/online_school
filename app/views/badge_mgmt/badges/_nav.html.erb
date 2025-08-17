@@ -1,0 +1,10 @@
+<div class="box-nav">
+  <%= link_to [current_school, current_studio, :badge_mgmt, @badge],
+      class: "box #{'active' if controller_name == 'badges'}" do %>
+    Description, Approval and Challenges
+  <% end %>
+  <%= link_to [current_school, current_studio, :badge_mgmt, @badge, :guide_notes],
+      class: "box #{'active' if controller_name == 'badge_guide_notes'}" do %>
+    Guide Notes
+  <% end %>
+</div>

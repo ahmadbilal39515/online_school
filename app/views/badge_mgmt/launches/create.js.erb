@@ -1,0 +1,12 @@
+$('#<%= dom_id @close.milestone %>').find(".closes").append("<%= j render @close %>");
+$(document).trigger("sortable:reload");
+$(document).trigger("datepickers:reload");
+
+$('#<%= dom_id @close.milestone %>').find(".challenges-trigger--number").text($('#<%= dom_id @close.milestone %>').find("article.close").length);
+
+$("#add_close_for_milestone_<%= @close.milestone_id %>_modal").find("form").trigger("reset");
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();
+
+$(document).trigger("inputPills:reload");
+$(document).trigger("js-items:reload");

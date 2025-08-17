@@ -1,0 +1,2 @@
+$("#comment_box_for_<%= dom_id @comment.commentable %>").replaceWith("<%= j render 'comments/box', commentable: @comment.commentable, host: @comment.host %>");
+$("#<%= dom_id @comment %>").closest("[data-mslp-smart-goal-has-comment]").attr("data-mslp-smart-goal-has-comment", true);

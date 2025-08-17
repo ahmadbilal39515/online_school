@@ -1,0 +1,131 @@
+<div id="<%= dom_id transaction %>_modal" class="modal remote-modal fade transaction-modal"
+     tabindex="-1" role="dialog" aria-labelledby="<%= dom_id transaction %>_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body center">
+        <div class="avatar-group justify-content-center">
+          <%= link_to image_tag(avatar_url(transaction.from), class: "avatar"),
+              [current_school, current_studio, :cash, transaction.from],
+              class: "avatar-wrapper" %>
+          <%= link_to image_tag(avatar_url(transaction.to), class: "avatar"),
+              [current_school, current_studio, :cash, transaction.to],
+              class: "avatar-wrapper" %>
+        </div>
+        <div class="who">
+          <%= link_to transaction.from_first_name,
+              [current_school, current_studio, :cash, transaction.from],
+              class: "name" %>
+          <span class="action"><%= cash_transaction_ocassion_to_action(transaction.occasion) %></span>
+          <%= link_to transaction.to_first_name,
+              [current_school, current_studio, :cash, transaction.to],
+              class: "name" %>
+        </div>
+        <div class="amount"><%= prettify_amount(transaction.amount) %></div>
+
+        <div class="details">
+          <p class="description"><%= transaction.for_description %></p>
+          <% if transaction.comment.present? %>
+            <p class="comment">
+              <span class="eagle-dot"></span>
+              <%= transaction.comment %>
+            </p>
+          <% end %>
+
+          <% if transaction.cash_reset.present? %>
+            <p class="comment">
+              <span class="eagle-dot"></span>
+              Balances were reset to
+              <% if transaction.cash_reset_min %>
+                a min of <%= transaction.cash_reset_min %> and
+              <% end %>
+              <% if transaction.cash_reset_max %>
+                a max of <%= transaction.cash_reset_max %>
+              <% end %>
+              by <%= transaction.resetter_first_name %>
+            </p>
+          <% end %>
+        </div>
+
+        <div class="status">
+          <div class="pill <%= transaction.status %>">
+            <%= transaction.status.humanize %>
+          </div>
+          <p class="date nowrap"><%= transaction.created_at.strftime("%b %e, %Y at %l:%M%P") %></p>
+          <% if transaction.undone_at %>
+            <p class="date nowrap">
+              Undone on <%= transaction.undone_at.strftime("%b %e, %Y at %l:%M%P") %>
+              <% if transaction.undoer %>
+                by <%= transaction.undoer_first_name %>
+              <% end %>
+            </p>
+          <% end %>
+        </div>
+      </div>
+
+      <% if transaction.appeal %>
+        <div class="modal-footer justify-content-center center">
+          <%= render "cash/appeals/appeal", appeal: transaction.appeal %>
+        </div>
+
+        <% if can? :review, transaction.appeal %>
+          <%= render "cash/appeals/review", appeal: transaction.appeal %>
+        <% end %>
+      <% end %>
+
+      <% if (can? :appeal, transaction) && transaction.appeal.blank? %>
+        <div class="modal-footer justify-content-center">
+          <div class="content center">
+            <p class="grey mb-3">
+              Appealing a transaction will send it to Council for review.
+            </p>
+
+            <%= link_to "Appeal this transaction",
+                new_school_studio_cash_transaction_appeal_path(current_school, current_studio, transaction),
+                remote: :true,
+                class: "button button-border" %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if can? :undo, transaction %>
+        <div class="modal-footer justify-content-center">
+          <div class="content center">
+            <% if current_user.admin_role? %>
+              <p class="grey mb-3">
+                Guides can undo transactions at any time.
+                <%= current_school.attendee_plural.humanize %> have until midnight to undo their transactions.
+              </p>
+            <% end %>
+
+            <% if current_user.student? %>
+              <p class="grey mb-3">
+                You can undo a transaction until midnight of the day you created it.
+              </p>
+            <% end %>
+
+            <%= link_to "Undo Transaction",
+                school_studio_cash_transaction_path(current_school, current_studio, transaction),
+                method: :delete,
+                class: "button button-border" %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if (can? :destroy, transaction) %>
+        <div class="modal-footer justify-content-center">
+          <div class="content center">
+            <p class="grey mb-3">
+              Only Guides can delete a transaction after it's been undone.
+              This action cannot be reversed.
+            </p>
+
+            <%= link_to "Delete Transaction",
+                school_studio_cash_transaction_path(current_school, current_studio, transaction, delete: true),
+                method: :delete,
+                class: "button button-danger" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

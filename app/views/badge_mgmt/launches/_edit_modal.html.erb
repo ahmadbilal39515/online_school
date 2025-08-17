@@ -1,0 +1,23 @@
+<div class="modal fade wide remote-modal"
+     id="edit_modal_form_for_launch_<%= launch.id %>_modal"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="edit_modal_form_for_launch_<%= launch.id %>_modal_label"
+     aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h5>Edit Launch</h5>
+        <%= render "tracking/launches/form",
+              form_action: [current_school, current_studio, :badge_mgmt, launch.badge, launch.milestone, launch],
+              challengeable: launch,
+              form_namespace: "form_for_launch_#{launch.id}",
+              modal: true,
+              remote: true %>
+      </div>
+    </div>
+  </div>
+</div>

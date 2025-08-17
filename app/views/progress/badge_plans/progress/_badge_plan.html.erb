@@ -1,0 +1,90 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <% badge_plan.levels.by_position.each do |level| %>
+        <th>
+          <%= level.name %>
+        </th>
+      <% end %>
+      <% if badge_plan.unleveled_assignments.present? %>
+        <th class="buffer-cell">Extra</th>
+      <% end %>
+      <th class="compact-cell"> <span class="vertical-writing">Earned</span> </th>
+      <th class="compact-cell"> <span class="vertical-writing">Goal</span> </th>
+      <th class="compact-cell"> <span class="vertical-writing">Needed Minimum</span> </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% badge_plan.categories_visible_for(current_user).alphabetically.each do |category| %>
+      <tr>
+        <th scope="row" data-category-id="<%= category.id %>">
+          <%= category.name %>
+        </th>
+        <% badge_plan.levels.by_position.each_with_index do |level, index| %>
+          <th>
+            <div class="assignments-wrapper wrap">
+              <%= render partial: 'progress/badge_assignments/badge_assignment',
+                  collection: badge_plan.assignments_for_category_level(category, level), as: :badge_assignment %>
+            </div>
+          </th>
+        <% end %>
+
+        <% if badge_plan.unleveled_assignments.present? %>
+          <th class="buffer-cell">
+            <div class="assignments-wrapper wrap">
+              <%= render partial: 'progress/badge_assignments/badge_assignment',
+                  collection: badge_plan.unleveled_assignments_for_category(category),
+                  as: :badge_assignment %>
+            </div>
+          </th>
+        <% end %>
+
+        <th>
+          <%= badge_plan.assignments_for_category(category).earned.size %>
+        </th>
+        <th>
+          <%= badge_plan.assignments_for_category(category).size %>
+        </th>
+        <th>
+          <%= badge_plan.requirements_for_category(category).size %>
+        </th>
+      </tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>
+        <!-- Category Name -->
+      </th>
+      <% badge_plan.levels.by_position.each_with_index do |level, index| %>
+        <th>
+          Earned
+          <%= badge_plan.assignments_for_level(level).earned.size %>
+          /
+          Needed
+          <%= badge_plan.assignments_for_level(level).size %>
+        </th>
+      <% end %>
+
+      <% if badge_plan.unleveled_assignments.present? %>
+        <th class="buffer-cell">
+          <span class="pill green">
+            <i data-feather="star" stroke-width="3" class="yellow yellow-fill mr-1"></i> <%= badge_plan.unleveled_assignments.size %>
+          </div>
+        </th>
+      <% end %>
+
+      <th>
+        <%= badge_plan.assignments.active.earned.size %>
+      </th>
+      <th>
+        <%= badge_plan.assignments.active.size %>
+      </th>
+      <th>
+        <%= badge_plan.requirement_total %>
+      </th>
+    </tr>
+  </tfoot>
+</table>

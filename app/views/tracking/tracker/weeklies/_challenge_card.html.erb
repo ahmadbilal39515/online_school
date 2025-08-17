@@ -1,0 +1,130 @@
+<article id="<%= dom_id challenge %>" 
+         class="challenge-card 
+         <%= challenge.status %> 
+         <%= 'optional' if challenge.optional? %> 
+         <%= 'launch-card' if ['Launch', 'Close'].include?(challenge.type) %>
+         <%= 'draft' if challenge.draft? %>">
+  <div class="challenge-card-header">
+    <div class="info">
+      <div class="due_date"> <%= challenge.due_date.strftime("%l:%M%P") %> </div>
+      <% if current_studio.uses_challenge_points && challenge.can_have_points_claimed && challenge.points_target.present? %>
+        <div class="points">
+          <%= challenge.points_target %>pts
+        </div>
+      <% end %>
+    </div>
+    <div class="more-menu">
+      <div class="dropdown show">
+        <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <%= fa_icon "ellipsis-h" %>
+        </a>
+
+        <div class="dropdown-menu">
+           <% if challenge.editable? && !['Launch', 'Close'].include?(challenge.type) %>
+          <%= link_to "Edit",
+                edit_school_studio_tracking_challenge_path(current_school, current_studio, challenge),
+                class: "dropdown-item" %>
+          <% end %>
+          <% if challenge.type == "Launch" %>
+          <%= link_to "Edit",
+            edit_school_studio_tracking_launch_path(current_school, current_studio, challenge),
+            class: "dropdown-item" %>
+           <% end %>
+           <% if challenge.type == "Close" %>
+           <%= link_to "Edit Close",
+                 edit_school_studio_tracking_close_path(current_school, current_studio, challenge),
+                 class: "dropdown-item" %>
+         <% end %>
+          <% if challenge.type == "QualityScoringTask" %>
+          <%= link_to "Edit",
+                edit_school_studio_tracking_challenge_path(current_school, current_studio, challenge.survey_task),
+                class: "dropdown-item" %>
+          <% end %>
+
+          <% if challenge.copiable? %>
+          <%= link_to "Copy",
+                [:new, current_school, current_studio, :tracking, challenge, :copy],
+                class: "dropdown-item" %>
+          <%= simple_form_for challenge,
+                url: [current_school, current_studio, :tracking, challenge, :copy],
+                method: :post do |f| %>
+          <%= f.input :due_date, as: :hidden,
+                input_html: { value: (challenge.due_date + 1.week) } %>
+          <%= f.submit "Copy to same time next week", class: "dropdown-item" %>
+          <% end %>
+          <% end %>
+          <% if challenge.published? && challenge.editable? %>
+          <%= link_to "Set to draft",
+                school_studio_tracking_challenge_status_path(current_school, current_studio, challenge, challenge: { status: "draft" }),
+                method: :post, remote: true,
+                class: "dropdown-item" %>
+          <% end %>
+          <% if challenge.draft? && challenge.editable? %>
+          <%= link_to "Publish",
+                school_studio_tracking_challenge_status_path(current_school, current_studio, challenge, challenge: { status: "published" }),
+                method: :post, remote: true,
+                class: "dropdown-item" %>
+          <% end %>
+
+
+          <% if challenge.editable? %>
+          <div class="dropdown-divider"></div>
+
+          <%= link_to "Delete", "#", class: "dropdown-item",
+                data: { toggle: "modal", target: "#confirm_delete_modal_for_#{ dom_id challenge }" } %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="challenge-card-body">
+    <div class="name"> <%= challenge.name %> </div>
+
+    <div class="card-pills">
+      <% if challenge.quick_link.present? %>
+      <%= render "progress/challenges/defaults/quick_link_pill", challenge: challenge, sm: true %>
+      <% end %>
+      <% if challenge.submissions.size > 0 %>
+      <div class="pill green">
+        <%= challenge.submissions.size %> Submitted
+      </div>
+      <% end %>
+      <% if challenge.number_of_peer_approvals_required > 0 %>
+      <span class="pill peer-approvals">
+        <%= pluralize challenge.number_of_peer_approvals_required, "approval" %> required
+      </span>
+      <% end %>
+      <% if challenge.optional? %>
+      <div class="pill optional">
+        Optional
+      </div>
+      <% end %>
+      <% if challenge.draft? %>
+      <div class="pill draft">
+        Draft
+      </div>
+      <% end %>
+      <% if challenge.guide_notes.present? %>
+      <div class="pill guide-notes">
+        Guide Notes
+      </div>
+      <% end %>
+      <% if challenge.mentor_notes.present? %>
+      <div class="pill mentor-notes">
+        Mentor Notes
+      </div>
+      <% end %>
+      <% if challenge.is_rateable %>
+      <span class="pill yellow">
+        <i data-feather="star" stroke-width="3"></i>
+        <%= challenge.avg_rating.present? ? challenge.avg_rating.round(1) : "Feedback" %>
+      </span>
+      <% end %>
+    </div>
+  </div>
+
+  <a class="card-absolute-link" href="<%= school_studio_tracking_challenge_path(current_school, current_studio, challenge) %>"></a>
+</article>
+
+<%= render "tracking/challenges/confirm_delete_modal", challenge: challenge %>

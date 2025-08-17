@@ -1,0 +1,5 @@
+$("#years_for_studio_<%= @year.studio_id %>").find(".blank_slate").remove();
+$("#years_for_studio_<%= @year.studio_id %>").html("<%= j render @year.studio.years.chronological %>");
+$("#edit_modal_for_<%= dom_id @year %>").find("form").trigger("reset");
+$("#edit_modal_for_<%= dom_id @year %>").modal('hide');
+$(".modal-backdrop").remove();

@@ -1,0 +1,96 @@
+<% if @tracker.challenges_for(type: "OneOffTask", category: category).present? %>
+  <tr class="divider">
+    <th scope="row" colspan="9">
+      <div class="divider-content">
+        <div class="divider-content-left">
+          <div class="divider-title-name">
+            <i data-feather="calendar" class="mr-1"></i>
+            One-off challenges
+          </div>
+          <div class="category-name">
+            <i class="icon-in-line" data-feather="book" stroke-width="1"></i>
+            <%= category.name %>
+          </div>
+        </div> <!-- end divider content left -->
+        <div class="divider-content-right">
+          <% if current_studio.uses_tracker_notes %>
+            <%= render "progress/tracker_notes/tracker_note", note: @tracker.find_tracker_note(category: category, parent: category) %>
+          <% end %>
+
+          <% if current_studio.uses_challenge_points %>
+            <div class="points-fraction">
+              <div class="points-pill blue" data-toggle="tooltip" data-placement="top" title="Earned points over Target points">
+                <%= @tracker.points_for(points_type: "earned", type: "OneOffTask", category: category) %>/<%= @tracker.points_for(points_type: "target", type: "OneOffTask", category: category) %>pts
+              </div>
+            </div>
+          <% end %>
+        </div> <!-- end divider content right -->
+      </div> <!-- end divider content -->
+    </th>
+  </tr>
+  <tr>
+    <% @tracker.weekdays.each do |day| %>
+      <td class="day-col">
+        <%= render partial: "challenge_card",
+            collection: @tracker.challenges_for(type: "OneOffTask", category: category, day: day),
+            as: :challenge,
+            locals: { user: @tracker.user } %>
+      </td>
+    <% end %>
+  </tr>
+<% end %>
+
+<% if @tracker.challenges_for(type: "SurveyTask", category: category).present? ||
+      @tracker.challenges_for(type: "QualityScoringTask", category: category).present? %>
+  <tr class="divider">
+    <th scope="row" colspan="9">
+      <div class="divider-content">
+        <div class="divider-content-left">
+          <div class="divider-title-name">
+            <i data-feather="aperture" class="mr-1"></i>
+            360 Surveys
+          </div>
+          <div class="category-name">
+            <i class="icon-in-line" data-feather="book" stroke-width="1"></i>
+            <%= category.name %>
+          </div>
+        </div> <!-- end divider content left -->
+        <div class="divider-content-right">
+          <% if current_studio.uses_challenge_points %>
+            <div class="points-fraction">
+              <div class="points-pill blue" data-toggle="tooltip" data-placement="top" title="Earned points over Target points">
+                <%= @tracker.points_for(points_type: "earned", type: "SurveyTask", category: category) %>/<%= @tracker.points_for(points_type: "target", type: "SurveyTask", category: category) %>pts
+              </div>
+            </div>
+          <% end %>
+        </div> <!-- end divider content right -->
+      </div> <!-- end divider content -->
+    </th>
+  </tr>
+  <tr>
+    <% @tracker.weekdays.each do |day| %>
+      <td class="day-col">
+        <%= render partial: "challenge_card",
+            collection: @tracker.challenges_for(type: "SurveyTask", category: category, day: day),
+            as: :challenge,
+            locals: { user: @tracker.user } %>
+        <%= render partial: "challenge_card",
+            collection: @tracker.challenges_for(type: "QualityScoringTask", category: category, day: day),
+            as: :challenge,
+            locals: { user: @tracker.user } %>
+      </td>
+    <% end %>
+  </tr>
+<% end %>
+
+<% if current_studio.uses_badge_planning %>
+  <% @tracker.badges(category: category, enrolled: true).each do |badge| %>
+    <%= render "progress/tracker/layouts/badge_row",
+        badge: badge, category: category %>
+  <% end %>
+<% else %>
+  <% @tracker.badges(category: category).each do |badge| %>
+    <%= render "progress/tracker/layouts/badge_row",
+        badge: badge, category: category %>
+  <% end %>
+<% end %>

@@ -1,0 +1,147 @@
+<%= simple_form_for [current_school, current_studio, :admin, @user] do |f| %>
+
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Basic Information</h4>
+      </div>
+      <div class="col-lg-8">
+        <div data-controller="file-preview" class="mb-2 d-flex align-items-center">
+          <%= image_tag avatar_url(@user), class: "avatar mr",
+              data: { target: "file-preview.preview" } %>
+
+          <div class="button button-border d-block" data-action="click->file-preview#chooseFile">
+            Change picture
+          </div>
+
+          <%= f.file_field :avatar, accept: 'image/png,image/gif,image/jpeg,image/jpg',
+              class: "hidden",
+              data: {
+                target: "file-preview.fileInput",
+                action: "change->file-preview#previewNewFile"
+              } %>
+        </div>
+
+        <%= f.input :first_name, label: "First Name" %>
+        <%= f.input :last_name, label: "Last Name" %>
+
+        <%= f.input :birth_date, as: :string,
+            placeholder: "Select date", label: "Birth Date",
+            input_html: { class: "datepicker", autocomplete: :off,
+              value: formatted_date(@user.birth_date) } %>
+
+        <label for="user_email">Email</label>
+
+        <% if @user.new_record? %>
+          <div class="top-hint mb-1">
+            An invitation email will be sent as soon as you create this user. Please make sure this email address
+            <span class="semi-bold yellow">
+              already exists before creating
+            </span>  this user.
+          </div>
+        <% end %>
+
+        <% if !@user.mentor? %>
+          <%= f.input :email, label: false,
+              wrapper_html: { class: "mb-2" },
+              placeholder: "name@actonacademy.org" %>
+        <% end %>
+
+        <% if @user.new_record? %>
+          <div data-controller="collapsable-inputs">
+            <label>Password</label>
+            <%= f.input :set_manual_password,
+                as: :select,
+                label: false,
+                include_blank: false,
+                collection: [["User selects their own password", false], ["Set Password for User", true]],
+                input_html: { data: { target: "collapsable-inputs.parent",
+                  action: "collapsable-inputs#collapse", "collapse-value": false
+                } } %>
+            <div data-target="collapsable-inputs.collapsible">
+              <%= f.input :temporary_password,
+                  as: :string,
+                  placeholder: "SuperSecretPassword",
+                  label: false %>
+            </div>
+          </div>
+        <% end %>
+
+        <% if @user.persisted? && @user.last_seen_at.nil? %>
+          <div class="info-bubble yellow mt-3">
+            <p class="yellow">
+              This user hasn't accepted their invite to Journey Tracker. 
+              Resend them the invite below.
+            </p>
+
+            <%= link_to "Resend invite", [current_school, current_studio, :admin, @user, :invite_resends],
+                method: :post,
+                class: "button button-border" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <% if current_user.super_admin? && f.object.new_record? %>
+    <div class="form-section">
+      <div class="row">
+        <div class="col-lg-4">
+          <h4>School</h4>
+          <p class="grey small">
+            Choose this user's Default School.
+          </p>
+        </div>
+        <div class="col-lg-8">
+          <%= f.input :school_id_for_create, as: :select, include_blank: "Choose a School",
+              label: "School",
+              collection: accessible_schools,
+              selected: current_school.id %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>User Role</h4>
+        <p class="grey small">
+          Roles determine what parts of the app and which functionality a user
+          is able to access.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <% if !f.object.mentor? %>
+          <%= f.input :role, as: :select, include_blank: "Choose a role",
+              collection: available_role_assignments(current_user, attendee_singular: current_school.attendee_singular) %>
+        <% else %>
+          <label>Role</label>
+          <input type="text" name="" value="Mentor" disabled="true">
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Notes</h4>
+        <p class="grey small">
+          These notes are accessible only by Guides and School Admins.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <%= f.input :notes %>
+      </div>
+    </div>
+  </div>
+
+  <%= f.error :base %>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", :back,
+          class: "button button-border" %>
+    <%= f.button :submit, class: "button" %>
+  </div>
+<% end %>

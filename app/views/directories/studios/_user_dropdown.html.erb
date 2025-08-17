@@ -1,0 +1,99 @@
+<div class="dropdown-menu with-arrow">
+  <% if current_studio.uses_mission_control? %>
+    <%= link_to [current_school, current_studio, :progress, user, :dashboard],
+        class: "dropdown-item" do %>
+      <div class="d-flex align-items-center">
+        <span class="icon">
+          <i data-feather="activity" stroke-width="2"></i>
+        </span>
+        <span class="text">
+          Mission Control
+        </span>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%= link_to [current_school, current_studio, :progress, user, :tracker, active_studio.elementary? ? :daily : :weekly],
+      class: "dropdown-item" do %>
+    <div class="d-flex align-items-center">
+      <span class="icon">
+        <i data-feather="calendar" stroke-width="2"></i>
+      </span>
+      <span class="text">
+        Weekly Tracker
+      </span>
+    </div>
+  <% end %>
+
+  <% if current_studio.uses_badge_planning %>
+    <%= link_to [current_school, current_studio, :progress, user, :badge_plan],
+        class: "dropdown-item" do %>
+      <div class="d-flex align-items-center">
+        <span class="icon">
+          <i data-feather="award" stroke-width="2"></i>
+        </span>
+        <span class="text">
+          Badge Plan
+        </span>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if current_studio.uses_eagle_bucks %>
+    <%= link_to [current_school, current_studio, :cash, user],
+        class: "dropdown-item" do %>
+      <div class="d-flex align-items-center">
+        <span class="icon">
+          <i data-feather="dollar-sign" stroke-width="2"></i>
+        </span>
+        <span class="text">
+          <%= cash_currency_name %>
+        </span>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if current_studio.uses_360_surveys && current_user.admin_role? && current_studio_latest_survey_task %>
+    <%= link_to school_studio_surveys_challenge_result_path(current_school, current_studio, current_studio_latest_survey_task, user),
+        class: "dropdown-item" do %>
+      <div class="d-flex align-items-center">
+        <span class="icon">
+          <i data-feather="aperture" stroke-width="2"></i>
+        </span>
+        <span class="text">
+          360 Surveys
+        </span>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if can? :update_council_membership, user %>
+    <% if council_member_for_current_studio?(user) %>
+      <%= link_to school_studio_progress_user_council_membership_path(current_school, current_studio, user),
+          method: :delete, remote: true,
+          class: "dropdown-item" do %>
+        <div class="d-flex align-items-center">
+          <span class="icon">
+            <i data-feather="minus" stroke-width="2"></i>
+          </span>
+          <span class="text">
+            Remove from Council
+          </span>
+        </div>
+      <% end %>
+    <% else %>
+    <%= link_to school_studio_progress_user_council_membership_path(current_school, current_studio, user),
+          method: :post, remote: true,
+          class: "dropdown-item" do %>
+        <div class="d-flex align-items-center">
+          <span class="icon">
+            <i data-feather="plus" stroke-width="2"></i>
+          </span>
+          <span class="text">
+            Add to Council
+          </span>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

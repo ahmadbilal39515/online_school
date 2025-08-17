@@ -1,0 +1,15 @@
+<div class="box">
+  <p>👋 Hello <%= @user.first_name %>,</p>
+
+  <p>
+    An account has been created for you on Journey Tracker.
+    Your password has already been set by an administrator.
+  </p>
+
+  <%= link_to "Go to Journey Tracker",
+      root_url, class: "button" %>
+</div>
+
+<p class="grey">
+  <%= @user.main_school_name %>
+</p>

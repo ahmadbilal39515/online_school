@@ -1,0 +1,14 @@
+<div class="d-flex align-items-center">
+  <div class="grey mr">
+    Reviewed by:
+  </div>
+  <div class="avatar-group">
+    <% reviewable.peer_reviews.newest.each do |review| %>
+      <div class="avatar-wrapper sm">
+        <%= image_tag avatar_url(review.reviewer),
+          class: "avatar xs #{ 'border-green' if review.approved? } #{ 'border-red' if review.denied? }",
+            data: { toggle: "tooltip", placement: "top", title: review.reviewer_first_name } %>
+      </div>
+    <% end %>
+  </div>
+</div>

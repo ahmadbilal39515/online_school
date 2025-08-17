@@ -1,0 +1,23 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-4 col-md-6">
+      <div class="login-box">
+        <% if flash[:goodbye].present? %>
+          <div class="info-bubble yellow w-100 mt-0 center">
+            👋 Until next time!
+          </div>
+        <% end %>
+
+        <%= image_tag dynamic_logo_url, class: "logo" %>
+
+        <div class="copy">
+          <p class="grey mb-0">
+            Log in to continue to Journey Tracker.
+          </p>
+        </div>
+
+        <%= link_to 'Log In', 'auth/auth0', class: "button big w-100", method: :post %>
+      </div>
+    </div>
+  </div>
+</div>

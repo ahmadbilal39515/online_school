@@ -1,0 +1,65 @@
+<%= render "admin/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-0">Schools</h2>
+    </div>
+    <div class="box-header-actions">
+      <% if current_user.super_admin? %>
+        <%= link_to "Manage Default Intro Video",
+              school_studio_admin_default_studio_intro_video_path(current_school, current_studio),
+              class: "button button-border" %>
+      <% end %>
+      <%= view_archives_toggle_button(school_studio_admin_schools_path(current_school, current_studio)) %>
+      <% if can? :create, School %>
+        <%= link_to "Add school",
+            new_school_studio_admin_school_path(current_school, current_studio),
+            class: "button" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">School name</th>
+          <th scope="col">City</th>
+          <th scope="col">State/Province</th>
+          <th scope="col">Country</th>
+          <th scope="col" class="no-sort">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @schools.each do |school| %>
+          <tr class="clickable" data-href="<%= school_path(school) %>">
+            <th scope="row"> <%= school.name %> </th>
+            <td> <%= school.city %> </td>
+            <td> <%= school.region %> </td>
+            <td> <%= school.country_name %> </td>
+            <td>
+              <div class="more-menu">
+                <div class="dropdown show">
+                  <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <%= fa_icon "ellipsis-h" %>
+                  </a>
+
+                  <div class="dropdown-menu dropdown-menu-right">
+                    <%= link_to archives_action(school),
+                        school_studio_admin_school_path(current_school, current_studio, school),
+                        method: :delete,
+                        class: "dropdown-item" %>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+        <% if @schools.blank? %>
+          <tr> <th colspan="99">No schools yet...</th> </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

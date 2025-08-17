@@ -1,0 +1,48 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h1> <%= @survey.name %> </h1>
+
+      <% if @survey.due_date.present? %>
+        <p>
+          <%= render "surveys/challenges/date", survey: @survey %>
+        </p>
+      <% end %>
+
+      <%= render "surveys/layouts/steps", survey: @survey %>
+
+      <div class="info-bubble yellow d-inline-block mt-3">
+        <div class="grey">
+          Quality Scorers will go through anonymized reviews and rate each review on a scale of -3 to 3. Reviews with an average rating of below zero <span class="semi-bold yellow">will be excluded</span> from the final results. A Guide is required to manually close this step when Quality Scoring is done.
+        </div>
+      </div>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back to all Surveys",
+          [current_school, current_studio, :surveys, :challenges],
+          class: "button button-border" %>
+      <%= link_to "Edit Challenge",
+          edit_school_studio_tracking_challenge_path(current_school, current_studio, @survey),
+          class: "button button-border nowrap" %>
+    </div>
+  </div>
+  <div class="box-body">
+
+    <% if @survey.pending_quality_scorers.present? %>
+      <%= render "surveys/layouts/pending_quality_scorers", survey: @survey %>
+    <% end %>
+    <% if @survey.quality_scorers.present? %>
+      <%= render "surveys/layouts/quality_scorers", survey: @survey %>
+    <% end %>
+
+
+    <%= simple_form_for @survey,
+        url: school_studio_surveys_challenge_review_status_path(current_school, current_studio, @survey),
+        method: :post do |f| %>
+      <%= f.simple_fields_for :quality_scoring_task do |q| %>
+        <%= q.input :closed_at, as: :hidden, input_html: { value: Time.now } %>
+      <% end %>
+      <%= f.submit "Close Quality Scoring and Publish Results", class: "button" %>
+    <% end %>
+  </div>
+</div>

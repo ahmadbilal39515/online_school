@@ -1,0 +1,18 @@
+<div class="survey-question">
+  <div class="question-header">
+    <p class="question">
+      <%= question.content %>
+    </p>
+  </div>
+
+  <%= render partial: "surveys/answers/answer",
+      collection: question.accepted_answers,
+      as: :answer,
+      locals: { discardable: local_assigns[:discardable_answers] } %>
+
+  <% if local_assigns[:discardable_answers].present? %>
+    <%= render partial: "surveys/answers/discarded_answer",
+        collection: question.discarded_answers,
+        as: :answer %>
+  <% end %>
+</div>

@@ -1,0 +1,42 @@
+<%= simple_form_for [current_school, current_studio, :progress, reviewee_submission.reviewer, reviewee_submission.survey_task, reviewee_submission] do |f| %>
+
+  <% if f.object.new_record? %>
+    <%= f.association :reviewee, collection: reviewee_submission.potential_reviewees_for(reviewee_submission.reviewer),
+        label: "Who are you reviewing?",
+        prompt: "Choose someone to review",
+        required: true,
+        label_method: :name  %>
+  <% else %>
+    <%= f.label "Who are you reviewing?" %>
+    <p class="grey"><%= reviewee_submission.reviewee_name %></p>
+  <% end %>
+
+  <hr class="mb-4 mt-4">
+
+  <%= f.simple_fields_for :answers, reviewee_submission.answers_with_blank_fallback do |a| %>
+    <p class="semi-bold mb-1">
+      <%= a.object.survey_question.content %>
+    </p>
+
+    <%= a.input :survey_question_id, as: :hidden, input_html: { value: a.object.survey_question.id } %>
+    <% if a.object.survey_question.rating == 'required' %>
+      <%= a.input :rating, required: true,
+          hint: "Min of #{ reviewee_submission.min_rating.presence || 'N/A' } and Max of #{ reviewee_submission.max_rating.presence || 'N/A' }",
+          input_html: { min: reviewee_submission.min_rating, max: reviewee_submission.max_rating }  %>
+    <% elsif a.object.survey_question.rating == 'optional' %>
+      <%= a.input :rating, required: false, label: "Rating (optional)",
+          input_html: { min: reviewee_submission.min_rating, max: reviewee_submission.max_rating }  %>
+    <% end %>
+
+    <% if a.object.survey_question.comment == 'required' %>
+      <%= a.input :comment, required: true, input_html: { rows: 6 } %>
+    <% elsif a.object.survey_question.comment == 'optional' %>
+      <%= a.input :comment, required: false, label: "Comment (optional)", input_html: { rows: 6 } %>
+    <% end %>
+  <% end %>
+
+  <div class="form-actions">
+    <a href="#" class="button button-border cancel_button" data-action="click->collapsable-form#collapse">Cancel</a>
+    <%= f.button :submit, "Save review", class: "button" %>
+  </div>
+<% end %>

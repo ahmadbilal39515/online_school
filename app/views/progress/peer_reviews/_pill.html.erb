@@ -1,0 +1,3 @@
+<span class="pill peer-approvals <%= 'sm' if local_assigns[:sm] %> <%= 'pending' if !reviewable.are_reviews_met? %>">
+  <%= reviewable.peer_approvals.size %>/<%= pluralize reviewable.number_of_peer_approvals_required, "peer approval" %><% if reviewable.peer_denials.present? %>, <%= pluralize reviewable.peer_denials.size, "Denial" %><% end %>
+</span>

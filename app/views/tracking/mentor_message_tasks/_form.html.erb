@@ -1,0 +1,71 @@
+<%= simple_form_for [current_school, current_studio, :tracking, challengeable],
+    data: { controller: "challenge-form" } do |f| %>
+
+  <%= f.input :name,
+      placeholder: "Type a title...",
+      input_html: { autofocus: true, class: "title-input" },
+      label: false, required: true %>
+
+  <%= render "tracking/challenges/forms/due_date_picker",
+      f: f, date_owner_options: false %>
+
+  <div class="info-bits">
+    <%= f.input :required, as: :select, label: false,
+        include_blank: false,
+        wrapper_html: { class: "pill-input" },
+        input_html: { class: "custom-select" },
+        collection: [["Required", true], ["Optional", false]]  %>
+
+    <%= f.input :status, include_blank: false, label: false,
+        wrapper_html: { class: "pill-input" },
+        input_html: { class: "custom-select" },
+        collection: Challenge::STATUSES_FOR_CREATE, label_method: :humanize %>
+
+    <%= render "tracking/challenges/forms/is_rateable_input", f: f %>
+  </div>
+
+  <h2 class="subtitle with-separator"> <span>Message Title</span> </h2>
+  <div class="input-explanation">
+    This title will serve as the subject of the message and automated email sent to Mentors.
+    The subject of the email will be: <br>
+    Message from [<%= current_school.attendee_singular.humanize %>]: [Message Title].
+  </div>
+  <%= f.input :message_title, label: false %>
+
+  <h2 class="subtitle with-separator"> <span>Challenge Description</span> </h2>
+  <div class="trix-wrapper">
+    <%= f.input :description, as: :hidden %>
+    <trix-editor input="mentor_message_task_description" class="trix-content"
+      placeholder="Write away..."></trix-editor>
+  </div>
+
+  <% if current_studio.uses_challenge_points %>
+    <%= render "tracking/challenges/forms/points_fields", f: f,
+        form_namespace: local_assigns[:form_namespace] %>
+  <% end %>
+
+  <%= render "tracking/challenges/forms/guide_notes", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <% if current_studio.uses_mentors_module %>
+    <h2 class="subtitle with-separator"> <span>Mentor Notes</span> </h2>
+    <div class="trix-wrapper">
+      <%= f.hidden_field :mentor_notes, id: "mentor_message_task_mentor_notes" %>
+      <trix-editor input="mentor_message_task_mentor_notes" placeholder="Write away..." style="min-height: 200px;"></trix-editor>
+    </div>
+  <% end %>
+
+  <%= render "tracking/challenges/forms/advanced_options", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <div class="form-actions">
+    <% if local_assigns[:modal].present? %>
+      <button type="button" class="button button-border" data-dismiss="modal">Cancel</button>
+    <% else %>
+      <%= link_to "Cancel",
+          :back,
+          class: "button button-border" %>
+    <% end %>
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} challenge", class: "button" %>
+  </div>
+<% end %>

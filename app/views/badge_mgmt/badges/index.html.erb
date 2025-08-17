@@ -1,0 +1,195 @@
+<% if Flipper.enabled?(:badge_module, current_school) %>
+  <%= render "badge_mgmt/layouts/nav" %>
+
+<div class="box">
+  <% if current_studio&.not_other_type? %>
+    <%= render "badge_mgmt/badges/network_toggle_nav" %>
+  <% end %>
+
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-0">Badges</h2>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "See archived", archive_school_studio_badge_mgmt_badges_path(current_school, current_studio), class: "button button-border" %>
+      <%= link_to "Add badge", new_school_studio_badge_mgmt_badge_path(current_school, current_studio), class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <th>Name</th>
+          <th class="custom-date-filter">Last Updated</th>
+          <% if show_last_copied_column? %>
+            <th>Last Copied</th>
+          <% end %>
+          <th>Status</th>
+          <th class="no-sort">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @badges.each do |badge| %>
+          <% if badge_row_disabled?(current_user) %>
+            <tr>  
+          <% else %>
+            <tr class="clickable" data-href="<%= school_studio_badge_mgmt_badge_path(effective_school, effective_studio, badge) %>">
+          <% end %>
+            <th scope="row"><%= badge.category_name %></th>
+            <td>
+              <span title="<%= strip_tags(badge.description) %>"><%= badge.name %></span>
+              <% if school_is_network_school?(params[:school_id])  %>  
+                <div class="pill sm green-pill ml-2">
+                  <% # Count the number of copies of this badge %>
+                  <% copy_count = Badge.where(clone_source_id: badge.id).count %>
+
+                  <% # Display the copy count %>
+                  <%= "#{copy_count} Adopted" %>
+                </div>   
+              <% end %>
+
+              <% if badge.avg_rating.present? %>
+                <div class="pill sm yellow-pill ml-2">
+                  <span>★ <%= badge.avg_rating %></span>
+                </div>
+              <% end %>
+            </td>
+            <td>
+              <span class="date hidden"><%= badge.updated_at.to_i %></span>
+              <%= badge.updated_at.strftime("%b %e, %Y") %>
+            </td>
+            <% if show_last_copied_column? %>
+            <td>
+              <% if badge.last_copied_at.present? %>
+                <%= badge.last_copied_at.strftime("%b %e, %Y") %>
+              <% else %>
+                <span class="badge-new">New</span>
+              <% end %>
+            </td>
+          <% end %>
+            <td>
+              <%= badge_status_tag(badge, view: params[:view]) %>
+            </td>
+            <td>
+            <%= hidden_field_tag :origin_school_id, params[:origin_school_id] %>
+            <%= hidden_field_tag :origin_studio_id, params[:origin_studio_id] %>
+            <div class="more-menu">
+              <div class="dropdown show">
+                <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <%= fa_icon "ellipsis-h" %>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                  <% disabled = disable_for_global_view?(current_user) %>
+          
+                  <% if disabled %>
+                    <span class="dropdown-item text-muted disabled">View</span>
+                    <span class="dropdown-item text-muted disabled">Edit info</span>
+                    <%= link_to "Copy", new_school_studio_badge_mgmt_badge_copy_path(current_school, current_studio, badge, global_view_param), class: "dropdown-item" %>
+                    <%= link_to "Schedule Badge", "#", class: "dropdown-item text-muted disabled" %> <!-- 👈 disabled version -->
+                    <span class="dropdown-item text-muted disabled"><%= archives_action(badge) %></span>
+                  <% else %>
+                    <%= link_to "View", school_studio_badge_mgmt_badge_path(effective_school, effective_studio, badge), class: "dropdown-item" %>
+                    <%= link_to "Edit info", 
+                      edit_school_studio_badge_mgmt_badge_path(
+                        effective_school, 
+                        effective_studio, 
+                        badge, 
+                        global_view_param.merge(
+                          origin_school_id: current_school.random_id, 
+                          origin_studio_id: current_studio.random_id
+                        )), 
+                      class: "dropdown-item" %>
+                    <%= link_to "Copy", new_school_studio_badge_mgmt_badge_copy_path(current_school, current_studio, badge, global_view_param), class: "dropdown-item" %>
+                    <%= link_to "Schedule Badge", 
+                      auto_schedule_school_studio_badge_mgmt_badge_path(current_school, current_studio, badge), 
+                      class: "dropdown-item" %> <!-- 👈 enabled version -->
+                    <%= link_to archives_action(badge), school_studio_badge_mgmt_badge_path(effective_school, effective_studio, badge), method: :delete, class: "dropdown-item" %>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </td>
+          </tr>
+        <% end %>
+        <% if @badges.blank? %>
+          <tr><th colspan="99">No badges yet...</th></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<% else %>
+  <%= render "badge_mgmt/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-0">Badges</h2>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "See archived", archive_school_studio_badge_mgmt_badges_path(current_school, current_studio), class: "button button-border" %>
+      <%= link_to "Add badge", new_school_studio_badge_mgmt_badge_path(current_school, current_studio), class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table tablesortable">
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <th>Name</th>
+          <th class="custom-date-filter">Last Updated</th>
+          <th>Status</th>
+          <th class="no-sort">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @badges.each do |badge| %>
+          <tr class="clickable" data-href="<%= school_studio_badge_mgmt_badge_path(current_school, current_studio, badge) %>">
+            <th scope="row">
+              <%= badge.category_name %>
+            </th>
+            <td> <%= badge.name %> </td>
+            <td>
+              <span class="date hidden"><%= badge.updated_at.to_i %></span>
+              <%= badge.updated_at.strftime("%b %e, %Y") %>
+            </td>
+            <td> <%= badge.status.humanize %> </td>
+            <td>
+              <div class="more-menu">
+                <div class="dropdown show">
+                  <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <%= fa_icon "ellipsis-h" %>
+                  </a>
+
+                  <div class="dropdown-menu dropdown-menu-right">
+                    <%= link_to "View",
+                        school_studio_badge_mgmt_badge_path(current_school, current_studio, badge),
+                        class: "dropdown-item" %>
+                    <%= link_to "Edit info",
+                        edit_school_studio_badge_mgmt_badge_path(current_school, current_studio, badge),
+                        class: "dropdown-item" %>
+                    <%= link_to "Copy",
+                        new_school_studio_badge_mgmt_badge_copy_path(current_school, current_studio, badge),
+                        class: "dropdown-item" %>
+                    <%= link_to archives_action(badge),
+                        school_studio_badge_mgmt_badge_path(current_school, current_studio, badge),
+                        method: :delete,
+                        class: "dropdown-item" %>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+        <% if @badges.blank? %>
+          <tr> <th colspan="99">No badges yet...</th> </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<% end %>

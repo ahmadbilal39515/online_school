@@ -1,0 +1,80 @@
+<div class="box-table">
+  <table class="table tablesortable">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th class="custom-date-filter">Due date</th>
+        <th># Responded</th>
+        <th>Status</th>
+        <th>More</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @surveys.each do |survey| %>
+        <tr class="clickable" data-href="<%= school_studio_surveys_challenge_path(current_school, current_studio, survey) %>">
+          <th scope="row">
+            <%= survey.name %>
+          </th>
+          <td>
+            <span class="date hidden"><%= survey.due_date.to_i if survey.due_date %></span>
+            <%= survey.due_date.strftime("%l:%M%P on %b %e, %Y") if survey.due_date %>
+          </td>
+          <td>
+            <%= survey.submissions.size %> responded
+          </td>
+          <td>
+            <div class="pill <%= survey.survey_status %>">
+              <%= survey.survey_status.humanize %>
+            </div>
+          </td>
+          <td>
+            <div class="more-menu">
+              <div class="dropdown show">
+                <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <%= fa_icon "ellipsis-h" %>
+                </a>
+
+                <div class="dropdown-menu dropdown-menu-right">
+                    <%= link_to "Edit",
+                        edit_school_studio_tracking_survey_task_path(current_school, current_studio, survey),
+                        remote: true,
+                        class: "dropdown-item" %>
+
+                    <% if survey.copiable? %>
+                      <%= link_to "Copy",
+                          [:new, current_school, current_studio, :tracking, survey.challenge, :copy],
+                          class: "dropdown-item" %>
+                    <% end %>
+
+                    <% if survey.published? %>
+                      <%= link_to "Set to draft",
+                          school_studio_tracking_challenge_status_path(current_school, current_studio, survey.challenge, challenge: { status: "draft" }),
+                          method: :post,
+                          class: "dropdown-item" %>
+                    <% end %>
+
+                    <% if survey.draft? %>
+                      <%= link_to "Publish",
+                          school_studio_tracking_challenge_status_path(current_school, current_studio, survey.challenge, challenge: { status: "published" }),
+                          method: :post,
+                          class: "dropdown-item" %>
+                    <% end %>
+
+                    <div class="dropdown-divider"></div>
+
+                    <%= link_to "Archive",
+                        school_studio_tracking_survey_task_path(current_school, current_studio, survey, survey_task: { status: "archived" }),
+                        method: :patch,
+                        class: "dropdown-item" %>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+      <% if @surveys.blank? %>
+        <tr> <th colspan="99">No 360 surveys yet...</th> </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

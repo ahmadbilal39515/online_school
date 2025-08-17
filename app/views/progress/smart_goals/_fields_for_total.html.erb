@@ -1,0 +1,35 @@
+<div class="mad-lib-sentence">
+  I will <%= smart_goal.smart_method_verb_present_tense.presence || "complete" %>
+  <%= f.input :start_at_value, as: :hidden, required: false,
+      label: false,
+      input_html: {
+        value: number_with_precision(smart_goal.start_at_value, strip_insignificant_zeros: true),
+        data: {
+          action: "keyup->smart-goal#valueChange",
+          target: "smart-goal.startAtValue"
+        },
+        onKeyPress: "if(this.value.length>=4) return false;"
+      } %>
+
+  <span data-controller="pluralizer" data-action="change->pluralizer#nounChange" data-pluralizer-singular="<%= smart_goal.unit_of_measure %>" data-pluralizer-plural="<%= smart_goal.unit_of_measure_plural %>">
+    <%= f.input :end_at_value, as: :integer, required: false,
+        label: false,
+        wrapper_html: { class: "input-madlib number" },
+        input_html: {
+          value: number_with_precision(smart_goal.end_at_value, strip_insignificant_zeros: true),
+          min: 0,
+          data: {
+            action: "keyup->smart-goal#valueChange",
+            target: "smart-goal.endAtValue pluralizer.number"
+          },
+          onKeyPress: "if(this.value.length>=4) return false;"
+        } %>
+    <span data-target="pluralizer.word">unit</span>.
+  </span>
+  <% if show_points_for_smart_goal?(smart_goal) %>
+    <span class="green">
+      (<span data-target="smart-goal.pointsConversionRate"><%= number_to_human(smart_goal.smart_method_points_conversion) %></span>
+      <%= "point".pluralize(smart_goal.smart_method_points_conversion) %> each)
+    </span>
+  <% end %>
+</div>

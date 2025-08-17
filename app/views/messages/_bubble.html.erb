@@ -1,0 +1,12 @@
+<div class="bubble">
+  <div class="icon">
+    <i data-feather="send" stroke-width="2"></i>
+  </div>
+  <div class="content">
+    <p class="mb-0">This submission started a new message thread with <%= message.recipient_name %>.</p>
+
+    <div class="bubble-actions">
+      <%= link_to "View and reply", message.notifiable_path, class: "button sm" %>
+    </div>
+  </div>
+</div>

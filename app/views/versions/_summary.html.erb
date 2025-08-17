@@ -1,0 +1,18 @@
+<div class="post slim no-borders grey align-items-center w-100">
+  <div class="person">
+    <%= image_tag avatar_url(version.user), class: "avatar sm" %>
+  </div>
+  <div class="content">
+    <div class="text">
+      <%= version.user_first_name %>
+
+      <% if version.event == "update" %>
+        edited
+      <% else %>
+        created
+      <% end %>
+
+      <%= version.object_from.strftime('%b %e, %Y at %l:%M%P %Z') %>
+    </div>
+  </div>
+</div>

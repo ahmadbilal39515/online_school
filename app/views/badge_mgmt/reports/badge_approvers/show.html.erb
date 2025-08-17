@@ -1,0 +1,36 @@
+<%= render "badge_mgmt/layouts/nav" %>
+<%= render "badge_mgmt/reports/nav" %>
+
+<div class="box overflow-auto">
+  <div class="box-header">
+    <div class="card-summary">
+      <div class="card-content">
+        <h1>Badge Reviews</h1>
+      </div>
+    </div> <!-- end card-summary -->
+
+    <div class="box-header-actions">
+      <a id="daterangepicker" class="button button-border nowrap" href="#"
+         data-turbolinks="false"
+         data-session-default="true"
+         data-session-dates='<%= [last_active_studio_session.start_date.to_s, last_active_studio_session.end_date.to_s] %>'
+         data-year-dates='<%= [last_active_studio_year.start_date.to_s, Date.current.to_s] %>'>
+        <%= params[:label].presence || ( last_active_studio_session.start_date ? 'This Session' : 'This Week' ) %> <%= fa_icon "caret-down" %>
+      </a>
+    </div>
+  </div>
+
+  <% if @report.active? %>
+    <div class="box-body no-padding-x">
+      <%= render "chart" %>
+    </div>
+  <% else %>
+    <div class="box-body">
+      <p class="blank_slate grey mb-0">
+        There were no challenges scheduled for this period.
+      </p>
+    </div>
+  <% end %>
+</div>
+
+<%= render "tracking/layouts/help" %>

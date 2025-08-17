@@ -1,0 +1,14 @@
+<div id="<%= dom_id version %>_version_modal" class="modal remote-modal wide fade"
+     tabindex="-1" role="dialog" aria-labelledby="<%= dom_id version %>_version_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <%= render "versions/summary", version: version %>
+
+        <hr>
+
+        <%= render "versions/types/#{ version.item_type.underscore }", resource: version.resurrect %>
+      </div>
+    </div>
+  </div>
+</div>

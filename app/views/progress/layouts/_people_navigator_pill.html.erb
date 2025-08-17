@@ -1,0 +1,41 @@
+<div class="pill-navigator xs">
+  <% if people_nav_prev_user(user).present? %>
+    <%= link_to people_nav_dynamic_path(people_nav_prev_user(user), options: local_assigns[:options]),
+          class: "prev arrow", id: "people-navigator-prev",
+          data: { toggle: "tooltip", title: "Press 'i' to click this button.", delay: { show: 1000 } } do %>
+      <i data-feather="chevron-left" stroke-width="2"></i>
+    <% end %>
+  <% else %>
+    <div class="prev arrow disabled"><i data-feather="chevron-left" stroke-width="2"></i></div>
+  <% end %>
+
+  <div class="center picker dropdown no-caret show">
+    <a class="dropdown-toggle" href="#" id="dropdownPeopleNavigatorPill" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <div class="name">
+        <% if local_assigns[:image] %>
+          <%= image_tag(avatar_url(user), class: "avatar xxs") %>
+        <% end %>
+
+        <%= user.first_name %>
+      </div>
+    </a>
+
+    <div class="dropdown-menu" aria-labelledby="dropdownPeopleNavigatorPill">
+      <% (local_assigns[:people].presence || accessible_students_for_current_studio).each do |dropdown_user| %>
+        <%= link_to dropdown_user.name,
+            people_nav_dynamic_path(dropdown_user, options: local_assigns[:options]),
+            class: "dropdown-item #{ 'active' if user_scope?(dropdown_user, active_user: local_assigns[:user]) }" %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if people_nav_next_user(user).present? %>
+    <%= link_to people_nav_dynamic_path(people_nav_next_user(user), options: local_assigns[:options]),
+          class: "next arrow", id: "people-navigator-next",
+          data: { toggle: "tooltip", title: "Press 'k' to click this button.", delay: { show: 1000 } } do %>
+      <i data-feather="chevron-right" stroke-width="2"></i>
+    <% end %>
+  <% else %>
+    <div class="next arrow disabled"><i data-feather="chevron-right" stroke-width="2"></i></div>
+  <% end %>
+</div>

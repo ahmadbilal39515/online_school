@@ -1,0 +1,36 @@
+<div id="<%= dom_id badge_assignment %>" class="badge-assignment-wrapper dropdown no-caret"
+    data-template-status="<%= badge_assignment.status_in_plan_template %>"
+    tabindex="0" role="button"
+    data-content='<%= render "progress/badge_assignments/popover_menu", badge_assignment: badge_assignment %>'
+    data-toggle="popover"
+    data-trigger="manual"
+    data-placement="top"
+    data-delay="0"
+    data-boundary="viewport"
+    data-container="body">
+
+  <% if badge_assignment.badge_id %>
+    <%= link_to school_studio_progress_user_badge_path(current_school, current_studio, badge_assignment.user, badge_assignment.badge),
+        class: "absolute-link bring-to-front" do %> <% end %>
+  <% end %>
+
+  <% if (can? :edit, badge_assignment) && badge_assignment.badge_id.nil? %>
+    <%= link_to [:edit, current_school, current_studio, :progress, badge_assignment.user, badge_assignment],
+        class: "absolute-link bring-to-front", remote: true do %>
+    <% end %>
+  <% end %>
+
+  <div class="badge_assignment badge-plan-box <%= 'placeholder' if badge_assignment.is_placeholder? %> <%= 'extra' if badge_assignment.is_extra? %> <%= badge_assignment.full_status %>">
+    <%= render "progress/badge_assignments/progress_percentage",
+        badge_assignment: badge_assignment %>
+
+    <% if !badge_assignment.is_placeholder? %>
+      <%= badge_assignment_icon(badge_assignment.full_status, is_extra: badge_assignment.is_extra?) %>
+    <% end %>
+  </div>
+</div>
+
+<% if can? :destroy, badge_assignment %>
+  <%= render "progress/badge_assignments/confirm_delete_modal",
+      badge_assignment: badge_assignment %>
+<% end %>

@@ -1,0 +1,8 @@
+<%= f.input :raise_intent, 
+    as: :select, 
+    include_blank: false,
+    label: false,
+    wrapper_html: { class: "pill-input", data: { toggle: "tooltip", delay: { show: 300 }, title: "Select raise categories associated with this challenge." } },
+    input_html: { class: "custom-select" },
+    collection: ["Raise Intentionality", "Raise Civility", "Raise Energy", "Raise Excellence"],
+    selected: f.object.raise_intent.present? ? f.object.raise_intent.name : "Raise Intentionality" %>

@@ -1,0 +1,35 @@
+.file-preview {
+  max-height: 400px;
+  max-width: 100%;
+  height: auto;
+  width: auto;
+  display: block;
+}
+
+.file-preview-wrapper {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .bubble {
+    position: absolute;
+    opacity: 0;
+    font-size: 0.8rem;
+    color: $black;
+    padding: 0.5rem 0.25rem;
+    width: 100%;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+    transition: 80ms all ease-in;
+  }
+
+  &:hover {
+    .bubble {
+      opacity: 1;
+      box-shadow: 0 3px 7px 0 rgba(0,0,0,.25);
+    }
+  }
+}

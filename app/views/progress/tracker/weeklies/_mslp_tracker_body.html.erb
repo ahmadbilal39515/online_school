@@ -1,0 +1,75 @@
+<% cache @tracker.smart_goals_cache do %>
+  <% if @tracker.smart_goal_rows.present? %>
+    <% @tracker.smart_goal_rows.each do |smart_goal_row| %>
+      <%= render "progress/tracker/layouts/smart_goal_row",
+          smart_goal_row: smart_goal_row,
+          tracker: @tracker, smart_method: smart_goal_row.smart_method %>
+    <% end %>
+  <% end %>
+
+  <% if @tracker.smart_methods_from_challenges.present? %>
+    <% @tracker.smart_methods_from_challenges.each do |smart_method| %>
+      <%= render "progress/tracker/layouts/smart_goal_row", tracker: @tracker, smart_method: smart_method %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% cache @tracker.challenge_table_cache_key do %>
+  <% @tracker.categories.each do |category| %>
+      <%= render partial: "progress/tracker/weeklies/category",
+          locals: { category: category } %>
+  <% end %>
+
+  <% if @tracker.challenges_for(type: "ReflectionQuestion").present? %>
+    <tr class="divider">
+      <th scope="row" colspan="9">
+        <div class="divider-content">
+          <div class="divider-content-left">
+            <div class="divider-title-name">
+              <i data-feather="calendar" class="mr-1"></i>
+              Reflection Questions
+            </div>
+          </div> <!-- end divider content left -->
+          <div class="divider-content-right">
+          </div> <!-- end divider content right -->
+        </div> <!-- end divider content -->
+      </th>
+    </tr>
+    <tr>
+      <% @tracker.weekdays.each do |day| %>
+        <td class="day-col">
+          <%= render partial: "tracking/tracker/weeklies/challenge_card",
+              collection: @tracker.challenges_for(type: "ReflectionQuestion", day: day),
+              as: :challenge %>
+        </td>
+      <% end %>
+    </tr>
+  <% end %>
+
+  <% if @tracker.challenges_for(type: "MentorMessageTask").present? %>
+    <tr class="divider">
+      <th scope="row" colspan="9">
+        Mentor Messages
+      </th>
+    </tr>
+    <tr>
+      <% @tracker.weekdays.each do |day| %>
+        <td class="day-col">
+          <%= render partial: "challenge_card",
+              collection: @tracker.challenges_for(type: "MentorMessageTask", day: day),
+              as: :challenge,
+              locals: { user: @tracker.user, tracker_facade: @tracker } %>
+        </td>
+      <% end %>
+    </tr>
+  <% end %>
+
+  <% if current_studio.uses_badge_planning %>
+    <% cache [@tracker.studio, @tracker.timestamp, @tracker.badge_plan] do %>
+      <% @tracker.badges(enrolled: false).each do |badge| %>
+        <%= render "progress/tracker/layouts/badge_row",
+            badge: badge, category: badge.category %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,41 @@
+<div class="advanced-options-wrapper mt-4">
+  <a class="light-blue" data-toggle="collapse" href="#<%= form_input_custom_id(f.object, 'advanced_options', local_assigns[:form_namespace]) %>" role="button" aria-expanded="false" aria-controls="<%= form_input_custom_id(f.object, 'advanced_options', local_assigns[:form_namespace]) %>">
+    Advanced options <%= fa_icon "caret-down" %> <%= fa_icon "caret-up" %>
+  </a>
+
+  <div class="mt-4 collapse no-transition" id="<%= form_input_custom_id(f.object, 'advanced_options', local_assigns[:form_namespace]) %>">
+     <% if current_studio.uses_mentors_module && f.object.type != "MentorMessageTask" %>
+      <div class="trix-wrapper">
+        <label>Mentor Notes</label>
+        <%= f.input :mentor_notes, as: :hidden %>
+        <trix-editor input="<%= form_input_custom_id(f.object, 'mentor_notes', local_assigns[:form_namespace]) %>" class="trix-content"
+        placeholder="Write away..."></trix-editor>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <div class="input custom-control custom-switch">
+        <%= f.input_field :has_soft_deadline,
+            as: :boolean, boolean_style: :inline,
+            class: "custom-control-input" %>
+        <label class="custom-control-label" for="<%= form_input_custom_id(f.object, 'has_soft_deadline', local_assigns[:form_namespace]) %>">
+          This challenge has a soft deadline (Late statuses won’t be shown).
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="input custom-control custom-switch">
+        <%= f.input_field :can_have_submission_content,
+            as: :boolean, boolean_style: :inline, 
+            checked: f.object.new_record? ? true : f.object.can_have_submission_content,
+            class: "custom-control-input" %>
+        <label class="custom-control-label" for="<%= form_input_custom_id(f.object, 'can_have_submission_content', local_assigns[:form_namespace]) %>">
+          This challenge accepts work submissions.
+        </label>
+      </div>
+    </div>
+
+    <%= render "tracking/challenges/forms/quick_link", f: f %>
+  </div>
+</div>

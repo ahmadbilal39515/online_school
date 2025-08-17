@@ -1,0 +1,46 @@
+<div class="box">
+  <div class="box-header">
+    <h2>
+      <%= fa_icon "key", class: "mr" %>  Edit Accesses for <%= @user.name %>
+    </h2>
+
+    <div class="box-header-actions">
+      <%= link_to "Add another user",
+          new_school_studio_admin_user_path(current_school, current_studio),
+          class: "button button-border" %>
+      <%= link_to "Back to Users",
+          school_studio_admin_users_path,
+          class: "button button-border" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if @user.student? || @user.guide? %>
+      <label class="label-big">Studios <%= @user.first_name %> can access</label>
+
+      <div class="studio_enrollments resource-list mb-4">
+        <% if @user.studio_enrollments_for(current_school).present? %>
+          <% @user.studio_enrollments_for(current_school).each do |enrollment| %>
+            <%= render enrollment %>
+          <% end %>
+        <% else %>
+          <p class="blank_slate grey">
+            <%= @user.first_name %> can't access any studios yet...
+          </p>
+        <% end %>
+      </div>
+
+      <%= render "new_form", user: @user %>
+    <% end %>
+
+    <% if @user.school_admin? || @user.super_admin? %>
+      <%= @user.first_name %> is a <%= @user.current_role.humanize %> and
+      <span class="bold">can access all studios.</span>
+    <% end %>
+
+    <% if @user.mentor? %>
+      <%= @user.first_name %> is a <%= @user.current_role.humanize %> and
+      <span class="bold">only has access to his mentee's screens.</span>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="box-body">
+  <h4>Survey Questions</h4>
+
+  <ul>
+    <% survey.questions.each do |question| %>
+      <li><%= question.content %></li>
+    <% end %>
+  </ul>
+</div>

@@ -1,0 +1,11 @@
+.hidden-mobile {
+  @media(max-width: 991px) {
+    display: none;
+  }
+}
+
+.shown-mobile {
+  @media(min-width: 992px) {
+    display: none;
+  }
+}

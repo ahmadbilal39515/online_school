@@ -1,0 +1,19 @@
+.daterangepicker {
+  font-family: inherit;
+
+  .ranges {
+    li {
+      font-weight: 300;
+      color: $black;
+    }
+
+    li.active {
+      background-color: $light-blue;
+    }
+  }
+
+  .btn-primary {
+    background-color: $light-blue;
+    border-color: $light-blue;
+  }
+}

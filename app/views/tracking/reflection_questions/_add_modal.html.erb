@@ -1,0 +1,16 @@
+<div class="modal wide fade" id="add_reflection_question_modal" tabindex="-1" role="dialog" aria-labelledby="add_one_off_task_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Add reflection question</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <%= render "tracking/reflection_questions/form",
+            challengeable: @tracker.new_reflection_question, modal: true %>
+      </div>
+    </div>
+  </div>
+</div>

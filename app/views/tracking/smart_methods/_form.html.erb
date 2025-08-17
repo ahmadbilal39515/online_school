@@ -1,0 +1,259 @@
+<div data-controller="smart-methods">
+  <%= simple_form_for [current_school, current_studio, :tracking, @smart_method] do |f| %>
+    <div class="form-section">
+      <div class="row">
+        <div class="col-lg-4">
+          <h4>Basic Information</h4>
+          <p class="grey small">
+          </p>
+        </div>
+        <div class="col-lg-8">
+          <%= f.input :name, label: "Method Name", placeholder: "e.g. Khan Academy" %>
+
+          <%= f.association :category,
+              collection: current_studio.categories.active,
+              prompt: "Select category",
+              hint: "Create additional categories in the  #{ link_to 'Settings & Accounts section', [current_school, current_studio, :admin, :categories] }.".html_safe,
+              input_html: { disabled: @smart_method.persisted? } %>
+
+          <%= f.input :structure,
+              label: "How are accomplishments tracked for this method?",
+              as: :radio_buttons,
+              include_hidden: false,
+              collection: available_smart_method_structures(@smart_method), 
+              checked: @smart_method.structure.presence || "total",
+              wrapper_html: {
+                data: {
+                  action: "change->smart-methods#showCorrectStructure",
+                  target: "smart-methods.structure",
+                }
+              },
+              input_html: {
+                disabled: @smart_method.persisted?
+              } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section" data-target="smart-methods.unitCard">
+      <div class="row">
+        <div class="col-lg-4">
+          <h4>Units</h4>
+        </div>
+        <div class="col-lg-8">
+          <%= f.input :unit_of_measure,
+              required: true,
+              wrapper_html: { class: "mr" },
+              placeholder: "e.g. page, skill",
+              label: "Unit of measure (Singular)",
+              input_html: {
+                value: @smart_method.unit_of_measure.presence,
+                data: {
+                  action: "keyup->smart-methods#unitChange",
+                  target: "smart-methods.unitInput"
+                }
+              } %>
+
+          <%= f.input :unit_of_measure_plural,
+              required: true,
+              wrapper_html: { class: "" },
+              placeholder: "e.g. pages, skills",
+              label: "Unit of measure (Plural)",
+              input_html: {
+                value: @smart_method.unit_of_measure_plural.presence,
+                data: {
+                  action: "keyup->smart-methods#unitPluralChange",
+                  target: "smart-methods.unitPluralInput"
+                }
+              } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section" data-target="smart-methods.verbCard">
+      <div class="row">
+        <div class="col-lg-4">
+          <h4>Verb</h4>
+        </div>
+        <div class="col-lg-8">
+          <div>
+            <label class="mb-1">Verb (Future)</label>
+
+            <div class="d-flex align-items-center mb-2">
+              <div class="mr-2">I will</div>
+              <%= f.input :verb_present_tense,
+              required: true,
+              label: false,
+              placeholder: "e.g. master",
+              input_html: {
+                data: {
+                  target: "smart-methods.verbPresentTense",
+                  action: "keyup->smart-methods#verbChange"
+                }
+              },
+              wrapper_html: { class: "mb-0" } %>
+            </div>
+          </div>
+
+          <%= f.input :verb_past_tense,
+              required: true,
+              label: "Verb (Past)", placeholder: "e.g. mastered",
+              input_html: {
+                data: {
+                  target: "smart-methods.verbPastTense",
+                  action: "keyup->smart-methods#verbChange"
+                }
+              } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="row">
+        <div class="col-lg-4">
+          <h4>Goal and Accomplishment</h4>
+        </div>
+        <div class="col-lg-8">
+          <div class="mad-lib-sentence mt0 hidden" data-target="smart-methods.totalSentence">
+            <label class="d-block">Goal</label>
+            I will
+            <span data-target="smart-methods.verbPresentTenseValue"><%= @smart_method.verb_present_tense.presence || "Verb (Present)" %></span>
+            <input class="input-madlib disabled number" value="1" readonly>
+            <span data-target="smart-methods.unitName"><%= @smart_method.unit_of_measure.presence || "Unit" %></span>.
+          </div>
+
+          <div class="mad-lib-sentence mt0 hidden" data-target="smart-methods.cumulativeSentence">
+            <label class="d-block">Goal</label>
+            <div class="sentence-block mb-2">
+              I am starting at
+              <span class="js-unit-swap" data-target="smart-methods.unitName"><%= @smart_method.unit_of_measure.presence || "Unit" %></span>
+              <input class="input-madlib js-swap-target disabled number ml-1 mr-1" value="10" readonly>
+
+              <%= f.input :swap_verb_unit_order,
+                  label: "#{ fa_icon 'arrows-h', class: 'mr-1' } Swap order".html_safe,
+                  as: :boolean,
+                  wrapper_html: { class: "swap-button ml-2" },
+                  input_html: {
+                    data: {
+                      target: "smart-methods.swapInput",
+                      action: "change->smart-methods#verbUnitSwap"
+                    }
+                  } %>
+            </div>
+            <div class="sentence-block mb-2">
+              I will get to
+              <span class="js-unit-swap" data-target="smart-methods.unitName"><%= @smart_method.unit_of_measure.presence || "Unit" %></span>
+              <input class="input-madlib js-swap-target disabled number ml-1 mr-1" value="25" readonly>
+            </div>
+            <div class="sentence-block mb-2">
+              which means I will
+                <span data-target="smart-methods.verbPresentTenseValue"><%= @smart_method.verb_present_tense.presence || "Verb (Present)" %></span>
+                <input class="input-madlib disabled number" value="15" readonly>
+                <span data-target="smart-methods.unitNamePlural"><%= @smart_method.unit_of_measure_plural.presence || "Units" %></span>.
+            </div>
+          </div>
+
+          <div class="mad-lib-sentence mt0 hidden" data-target="smart-methods.pointsSentence">
+            I will earn
+            <input class="input-madlib disabled number" value="1" readonly>
+            point.
+          </div>
+
+          <div class="mad-lib-sentence">
+            <label class="d-block">Accomplishment</label>
+
+            <div class="total sentence-block accomplishment-sentence hidden">
+              I
+              <span data-target="smart-methods.verbPastTenseValue"><%= @smart_method.verb_past_tense.presence || "Verb (Past)" %></span>
+              <input class="input-madlib disabled number" value="2" readonly>
+              <span data-target="smart-methods.unitNamePlural"><%= @smart_method.unit_of_measure_plural.presence || "Units" %></span>.
+            </div>
+            <div class="cumulative sentence-block accomplishment-sentence hidden">
+              I got to
+              <span class="js-unit-swap" data-target="smart-methods.unitName"><%= @smart_method.unit_of_measure.presence || "Unit" %></span>
+              <input class="input-madlib js-swap-target disabled number ml-1 mr-1" value="30" readonly>
+              (which means I
+              <span data-target="smart-methods.verbPastTenseValue"><%= @smart_method.verb_past_tense.presence || "Verb (Past)" %></span>
+              <input class="input-madlib disabled number" value="20" readonly>
+              <span data-target="smart-methods.unitNamePlural"><%= @smart_method.unit_of_measure_plural.presence || "Units" %></span>).
+            </div>
+            <div class="points sentence-block accomplishment-sentence hidden">
+              I earned
+              <input class="input-madlib disabled number" value="2" readonly>
+              points.
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <%= f.input :description,
+                label: "Additional notes to show to #{ current_school.attendee_plural }",
+                placeholder: "e.g. Only books listed in the Deep Books list can be used for this method." %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="row">
+        <div class="col-lg-4">
+          <h4>Additional Question</h4>
+        </div>
+        <div class="col-lg-8">
+          <div data-controller="collapsable-inputs">
+            <%= f.input :additional_question_requirement,
+                label: "Does this smart method use an additional question?",
+                as: :select,
+                collection: ["required", "optional", "none"],
+                label_method: :humanize,
+                include_blank: false,
+                input_html: { data: { target: "collapsable-inputs.parent",
+                  action: "collapsable-inputs#collapse", "collapse-value": "none"
+                } } %>
+            <div data-target="collapsable-inputs.collapsible">
+              <%= f.input :additional_question, label: "Question Content",
+                  placeholder: "What Book are you reading?" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <% if current_studio.uses_challenge_points %>
+      <div class="form-section" data-target="smart-methods.pointsCard">
+        <div class="row">
+          <div class="col-lg-4">
+            <h4>Points Conversion</h4>
+            <p class="grey small">
+              If you don't want to use points for this smart method, set the value to 0 and points will not be shown.
+            </p>
+            <p class="grey small">
+              Note: Earned points are rounded down. For example, 33 pages read at 0.3 points each would be rounded down from 9.9 to 9 points.
+            </p>
+          </div>
+          <div class="col-lg-8">
+            Each
+            <span data-target="smart-methods.unitName"><%= @smart_method.unit_of_measure.presence || "Unit" %></span>
+            is worth
+            <%= f.input :points_conversion, label: false,
+                required: true,
+                wrapper_html: { class: "input-madlib number" },
+                input_html: {
+                  disabled: @smart_method.persisted?,
+                  data: {
+                    target: "smart-methods.pointsConversion"
+                  }
+                } %>
+            point(s).
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="form-actions">
+      <%= link_to "Cancel",
+          [current_school, current_studio, :tracking, :smart_methods],
+          class: "button button-border" %>
+      <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} method", class: "button" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,104 @@
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+    <div class="nav__bar">
+      <div class="nav__item nav__item-left">
+        <a class="navbar-brand hidden-mobile" href="<%= school_path(current_school) %>">
+          <%= image_tag school_logo_path(current_school) %>
+        </a>
+
+        <button class="navbar-toggler sidebar-toggler" type="button">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+
+      <ul class="nav__item nav__item-right">
+        <% if accessible_schools.size >= 1 %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarSchoolsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <span class="name"><%= current_school.name %></span>
+              <span class="generic">School</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarSchoolsDropdown">
+              <% accessible_schools.each do |school| %>
+                <%= link_to school.name,
+                school_path(school, switch_role: true),
+                class: "dropdown-item #{'active' if school == current_school}" %>
+              <% end %>
+            </div>
+          </li>
+        <% else %>
+          <div class="name">
+            <%= link_to current_school.name, current_school, class: "nav-link nav-item" %>
+          </div>
+        <% end %>
+
+        <% if accessible_studios.present? %>
+          <li class="nav-item dropdown">
+            <% if current_studio.present? %>
+              <a class="nav-link dropdown-toggle" href="#" id="navbarSchoolsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <span class="name"><%= current_studio.name %></span>
+                <span class="generic">Studio</span>
+              </a>
+            <% else %>
+              <a class="nav-link dropdown-toggle" href="#" id="navbarSchoolsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Select a Studio...
+              </a>
+            <% end %>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarSchoolsDropdown">
+              <% accessible_studios.each do |studio| %>
+                <div class="dropdown-item nav-studio-selector <%= 'active' if studio == current_studio %>">
+                  <%= link_to studio_nav_dynamic_path(studio), class: "absolute-link" do %>
+                  <% end %>
+
+                  <div class="content">
+                    <%= studio.name %>
+                  </div>
+
+                  <div class="actions">
+                    <% if accessible_studios_size > 1 %>
+                      <%= link_to school_studio_set_as_primary_path(current_school, studio), class: "selector-dot #{ 'active' if studio == @primary_studio }", method: :post do %>
+                      <% end %>
+                    <% end %>
+
+                    <% if can? :edit, studio %>
+                      <%= link_to '<i data-feather="settings" stroke-width="2"></i>'.html_safe,
+                          edit_school_studio_admin_studio_path(current_school, studio, studio),
+                          class: "settings" %>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </li>
+        <% end %>
+
+        <% if current_studio && accessible_studios.present? %>
+          <%= render 'layouts/navbar/notifications' %>
+        <% end %>
+
+        <li class="nav-item dropdown no-caret">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarUserDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <%= image_tag avatar_url(current_user), class: "avatar" %>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarUserDropdown">
+            <% if current_studio %>
+              <%= link_to "My profile", school_studio_my_profile_path(current_school, current_studio),
+                  class: "dropdown-item" %>
+            <% end %>
+            <%= link_to "Log out", logout_path, class: "dropdown-item" %>
+          </div>
+        </li>
+      </ul>
+    </div> <!-- end nav__bar -->
+  </div> <!-- end container -->
+</nav>
+
+<div class="sidebar-overlay"></div>
+
+<% if current_school.archived? %>
+  <div class="container">
+    <div class="info-bubble yellow">
+      This school has been <span class="semi-bold yellow">archived</span>. Please contact an administrator to unarchive it.
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,18 @@
+<span class="pill js-pill-points <%= submission.status %> <%= 'sm' if local_assigns[:sm] %>" data-toggle="tooltip" data-placement="top" title="<%= submission.status.humanize %>">
+  <span class="js-points-earned">
+    <%= submission.verified_points.presence || 0 %>
+  </span>
+  <% if local_assigns[:challengeable] %>
+    /
+    <span class="js-points-target">
+      <%= challengeable.points_target.presence || 0 %>
+    </span>
+  <% end %>
+  pts
+
+  <% if submission.status == "in_review" %>
+    <span class="ml">
+      (<%= submission.points_earned %> points claimed)
+    </span>
+  <% end %>
+</span>

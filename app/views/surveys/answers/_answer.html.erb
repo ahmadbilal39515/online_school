@@ -1,0 +1,17 @@
+<div id="<%= dom_id answer %>" class="survey-answer post">
+  <div class="survey-rating <%= answer.rating_mood %>">
+    <%= answer.rating.presence || '<i data-feather="check" stroke-width="3"></i>'.html_safe %>
+  </div>
+  <div class="content">
+    <%= answer.comment %>
+
+    <div class="more">
+      <% if local_assigns[:discardable] && current_user.admin_role? %>
+        <%= link_to "Discard",
+            new_school_studio_survey_answer_discard_path(current_school, current_studio, answer),
+            class: "grey small underline d-inline-block",
+            remote: true %>
+      <% end %>
+    </div>
+  </div>
+</div>

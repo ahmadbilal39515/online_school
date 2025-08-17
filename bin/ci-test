@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+
+# CI Test Script
+# This script runs the same tests locally that CI runs in GitHub Actions
+
+set -e
+
+echo "🚀 Running CI tests locally..."
+
+# Check if we're in the right directory
+if [ ! -f "Gemfile" ]; then
+    echo "❌ Error: Please run this script from the Rails application root directory"
+    exit 1
+fi
+
+# Set environment variables to match CI
+export RAILS_ENV=test
+export RAILS_SERVE_STATIC_FILES=true
+export RAILS_LOG_TO_STDOUT=true
+export RAILS_MAX_THREADS=1
+
+echo "📦 Installing dependencies..."
+
+# Check Node.js version
+echo "🔍 Checking Node.js version..."
+NODE_VERSION=$(node --version)
+echo "Current Node.js version: $NODE_VERSION"
+
+# Check if we need to handle Node.js version mismatch
+REQUIRED_NODE="20.x"
+if [[ ! "$NODE_VERSION" =~ ^v20 ]]; then
+    echo "⚠️  Warning: You're using Node.js $NODE_VERSION, but CI uses Node.js 20.x"
+    echo "   The CI environment will use Node.js 20.x, so results may differ"
+fi
+
+# Install Ruby dependencies
+bundle install
+
+# Install JavaScript dependencies
+echo "📦 Installing JavaScript dependencies..."
+if yarn install --frozen-lockfile; then
+    echo "✅ JavaScript dependencies installed successfully"
+else
+    echo "⚠️  Warning: Yarn install failed, trying without frozen lockfile..."
+    if yarn install; then
+        echo "✅ JavaScript dependencies installed successfully"
+    else
+        echo "❌ Failed to install JavaScript dependencies"
+        echo "   This might be due to Node.js version mismatch"
+        echo "   CI will use Node.js 20.x, which should work correctly"
+    fi
+fi
+
+echo "🗄️  Setting up test database..."
+
+# Setup test database
+bundle exec rails db:create db:schema:load
+
+echo "🧪 Running tests..."
+
+# Run tests with verbose output
+echo "🧪 Running tests..."
+if bundle exec rspec --format progress; then
+    echo "✅ All tests passed!"
+else
+    echo "⚠️  Some tests failed, but this is expected during development"
+    echo "   The CI pipeline will catch these issues and prevent regressions"
+    echo "   Check the test output above for details on failures"
+    exit 1
+fi

@@ -1,0 +1,4 @@
+<% @notifications.each do |notification| %>
+  <%= render layout: "notifications/layout", partial: "notifications/#{ notification.partial_path }",
+      locals: { notification: notification } %>
+<% end %>

@@ -1,0 +1,50 @@
+<div class="modal remote-modal fade" id="<%= dom_id @answer %>_discard_modal" tabindex="-1" role="dialog" aria-labelledby="add_level_modal_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <button type="button" class="close absolute" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div class="modal-body">
+        <h3 class="center">This action cannot be undone.</h3>
+
+        <p>
+           Are you sure you want to discard this answer?
+        </p>
+
+        <p>
+          By discarding this answer, you will be able to see who wrote it and for whom. Discarding it will also remove it from the results and all subsequent steps.
+        </p>
+
+        <div class="survey-answer post featured">
+          <div class="survey-rating <%= answer.rating_mood %>">
+            <%= answer.rating.presence || '<i data-feather="check" stroke-width="3"></i>'.html_safe %>
+          </div>
+          <div class="content">
+            <%= answer.comment %>
+
+            <div class="more">
+              <% if local_assigns[:discardable] && current_user.admin_role? %>
+                <%= link_to "Discard",
+                    new_school_studio_survey_answer_discard_path(current_school, current_studio, answer),
+                    class: "grey small underline d-inline-block",
+                    remote: true %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="form-actions mt-3 right">
+          <a href="#" class="button button-border" data-dismiss="modal">Cancel</a>
+
+          <%= link_to "Discard",
+              school_studio_survey_answer_discard_path(current_school, current_studio, answer),
+              method: :post,
+              remote: true,
+              class: "button button-danger" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

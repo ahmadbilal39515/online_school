@@ -1,0 +1,25 @@
+<div class="avatar-group" data-toggle="popover" data-trigger="manual" data-content="<%= list(users.map(&:name)).html_safe %>">
+  <% if users.size > ( local_assigns[:max].presence || 4 ) %>
+
+    <% users.limit(3).each do |user| %>
+      <div class="avatar-wrapper sm">
+        <%= image_tag avatar_url(user), class: "avatar sm" %>
+      </div>
+    <% end %>
+
+    <div class="avatar-wrapper sm">
+      <div class="avatar sm placeholder styled">
+        <span> +<%= users.size - 3 %> </span>
+      </div>
+    </div>
+
+  <% else %>
+
+    <% users.each do |user| %>
+      <div class="avatar-wrapper sm">
+        <%= image_tag avatar_url(user), class: "avatar sm" %>
+      </div>
+    <% end %>
+
+  <% end %>
+</div>

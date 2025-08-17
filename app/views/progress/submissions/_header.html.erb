@@ -1,0 +1,21 @@
+<% if current_user_scope? %>
+
+  <% if @challenge_facade.type == "MentorMessageTask" && !@challenge_facade.submission.persisted? %>
+    <h4 class="mb-1">Message to your Mentor</h4>
+    <div class="input-explanation">
+      The full contents of this field will be sent to your Mentor's inbox
+      when you click "Complete & Send" below, so be sure to check it carefully.
+    </div>
+  <% else %>
+    <h4>My Submission</h4>
+  <% end %>
+
+<% else %>
+
+  <% if @challenge_facade.type == "MentorMessageTask" %>
+    <h4 class="mb-1">Message to Mentor</h4>
+  <% else %>
+    <h4><%= current_studio.attendee_singular %> Submission</h4>
+  <% end %>
+
+<% end %>

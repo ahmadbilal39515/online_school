@@ -1,0 +1,29 @@
+<div class="mad-lib-sentence">
+  I will earn
+  <%= f.input :start_at_value, as: :hidden, required: false,
+      label: false,
+      input_html: {
+        value: number_with_precision(smart_goal.start_at_value, strip_insignificant_zeros: true),
+        data: {
+          action: "keyup->smart-goal#valueChange",
+          target: "smart-goal.startAtValue"
+        },
+        onKeyPress: "if(this.value.length>=4) return false;"
+      } %>
+
+  <span data-controller="pluralizer" data-action="change->pluralizer#nounChange" data-pluralizer-singular="point" data-pluralizer-plural="points">
+    <%= f.input :end_at_value, as: :integer, required: false,
+        label: false,
+        wrapper_html: { class: "input-madlib number" },
+        input_html: {
+          value: number_with_precision(smart_goal.end_at_value, strip_insignificant_zeros: true),
+          min: 0,
+          data: {
+            action: "keyup->smart-goal#valueChange",
+            target: "smart-goal.endAtValue pluralizer.number"
+          },
+          onKeyPress: "if(this.value.length>=4) return false;"
+        } %>
+    <span data-target="pluralizer.word">unit</span>.
+  </span>
+</div>

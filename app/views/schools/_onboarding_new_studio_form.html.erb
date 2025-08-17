@@ -1,0 +1,16 @@
+<%= simple_form_for Studio.new,
+    url: school_studio_admin_studios_path(current_school, 0) do |f| %>
+
+  <%= f.input :school_id, as: :hidden, input_html: { value: current_school.id } %>
+
+  <div class="row">
+    <div class="col-md-6">
+      <%= f.input :name, label: "Studio name" %>
+    </div>
+    <div class="col-md-6">
+      <%= render "admin/studios/form_studio_options", f: f %>
+    </div>
+  </div>
+
+  <%= f.submit "Add Studio", class: "button" %>
+<% end %>

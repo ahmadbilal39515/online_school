@@ -1,0 +1,155 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <div class="card-content">
+          <h1><%= @plan_template.name %></h1>
+
+          <% if @plan_template.levels.empty? && @plan_template.category_requirements.empty? %>
+            <div class="info-bubble">
+              <span class="yellow semi-bold">
+                👋 Get started by adding a Level and a Category.
+              </span>
+            </div>
+          <% end %>
+
+          <p>
+            For generic requirements that can be satisfied by multiple badges, use placeholders.
+            For specific required badges, click the placeholder to select a badge.
+          </p>
+
+            <div class="info-bits">
+              <% if @plan_template.archived? %>
+                <div class="bit">
+                  <div class="pill"> Archived </div>
+                </div>
+              <% end %>
+
+              <% if @plan_template.is_default %>
+                <div class="bit">
+                  <%= render "default_pill" %>
+                </div>
+              <% end %>
+
+              <div class="bit">
+                <% if @plan_template.subscribers.present? %>
+                  <span class="grey mr">
+                    <%= current_school.attendee_plural %> subscribed:
+                  </span>
+                  <%= render "layouts/avatars/dynamic_group",
+                      users: @plan_template.subscribers %>
+                <% else %>
+                  No <%= current_school.attendee_plural %> subscribed
+                <% end %>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back",
+      school_studio_badge_mgmt_plan_templates_path(current_school, current_studio),
+      class: "button button-border" %>
+
+      <div class="dropdown show">
+        <a class="button button-border dropdown-toggle nowrap" href="#" role="button" id="user_edit_more_menu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          More
+        </a>
+
+        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="user_edit_more_menu">
+          <%= link_to "Edit plan info",
+              edit_school_studio_badge_mgmt_plan_template_path(current_school, current_studio, @plan_template),
+              class: "dropdown-item" %>
+          <% if @plan_template.is_default %>
+            <%= link_to "Remove as Default Plan for Studio",
+                school_studio_badge_mgmt_plan_template_path(current_school, current_studio, @plan_template, plan_template: { is_default: false } ),
+                method: :put,
+                class: "dropdown-item" %>
+          <% else %>
+            <%= link_to "Set as Default Badge Plan",
+                school_studio_badge_mgmt_plan_template_path(current_school, current_studio, @plan_template, plan_template: { is_default: true } ),
+                method: :put,
+                class: "dropdown-item" %>
+          <% end %>
+          <%= link_to "Copy Plan",
+              new_school_studio_badge_mgmt_plan_template_copy_path(current_school, current_studio, @plan_template),
+              class: "dropdown-item" %>
+          <%= link_to "#{ @plan_template.active? ? 'Archive Plan' : 'Unarchive Plan' }",
+              school_studio_badge_mgmt_plan_template_path(current_school, current_studio, @plan_template),
+              method: :delete,
+              class: "dropdown-item" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-body no-padding border-bottom">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <% @plan_template.levels.by_position.each do |level| %>
+            <th class="center" data-position="<%= level.position %>">
+              <span class="link clickable" data-toggle="modal" data-href-remote="<%= edit_school_studio_badge_mgmt_plan_template_level_path(current_school, current_studio, @plan_template, level) %>">
+                <%= level.name %>
+              </span>
+            </th>
+          <% end %>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @plan_template.requirements.alphabetically.each do |requirement| %>
+          <tr>
+            <th scope="row">
+              <span class="link clickable" data-toggle="modal" data-href-remote="<%= edit_school_studio_badge_mgmt_plan_template_requirement_path(current_school, current_studio, @plan_template, requirement) %>">
+                <%= requirement.category_name %>
+              </span>
+
+            </th>
+            <% @plan_template.levels.by_position.each do |level| %>
+              <td id="category_<%= requirement.category_id %>_level_<%= level.id %>">
+                <div class="assignments-wrapper wrap <%= 'justify-content-center' if @plan_template.badge_size == 'lg' %>">
+                  <%= render partial: "badge_mgmt/plan_templates/assignments/assignment",
+                      collection: @plan_template.assignments_for(requirement.category, level),
+                      as: :assignment %>
+
+                  <a href="#" class="add_badge_assignment <%= 'lg' if @plan_template.badge_size == 'lg' %> badge-plan-box" data-toggle="modal" data-target="#<%= add_plan_template_assignment_id(requirement.category, level) %>">
+                    <i data-feather="plus" stroke-width="3"></i>
+                  </a>
+
+                  <%= render "badge_mgmt/plan_templates/assignments/new_modal",
+                      plan_template: @plan_template,
+                      category: requirement.category, level: level %>
+                </div>
+              </td>
+            <% end %>
+            <th> <%= @plan_template.assignments_for_category(requirement.category).size %> </th>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>
+            Total
+          </th>
+          <% @plan_template.levels.by_position.each do |level| %>
+            <th class="<%= 'center' if @plan_template.badge_size == 'lg' %>">
+              <%= @plan_template.assignments_for_level(level).size %>
+            </th>
+          <% end %>
+          <th>
+            <%= @plan_template.assignments.size %>
+          </th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="box-footer">
+    <a href="#" class="button button-border" data-toggle="modal" data-target="#add_level_modal">Add Level</a>
+    <a href="#" class="button button-border" data-toggle="modal" data-target="#add_requirement_modal">Add Category</a>
+    <%= render "badge_mgmt/plan_templates/levels/new_modal" %>
+    <%= render "badge_mgmt/plan_templates/requirements/new_modal" %>
+  </div>
+</div>

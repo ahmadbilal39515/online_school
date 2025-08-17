@@ -1,0 +1,252 @@
+trix-toolbar {
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  border-bottom: 0;
+  transition: 200ms all;
+  box-shadow: 0 0 0 1px rgba(50,50,93,.16), 0 0 0 1px rgba(50,151,211,0), 0 0 0 0 rgba(50,151,211,0), 0 1px 1px rgba(0,0,0,.08);
+  background-color: white;
+  z-index: 10;
+  position: sticky;
+  top: $navbar-height;
+
+  .trix-button-row {
+    justify-content: left;
+    overflow: auto;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  
+    &::-webkit-scrollbar { width: 0 !important }
+  }
+
+  .trix-button-group {
+    margin: 0;
+    border: 0;
+  }
+
+  .trix-button {
+    border-radius: 3px;
+    border: 0;
+    &.trix-active { background: rgba($primary, 0.15); }
+  }
+
+  .trix-button--icon {
+    border: 0 !important;
+    margin: 5px 0;
+  }
+
+  .trix-button--icon-attach::before {
+    background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiIHdpZHRoPSIyNHB4IiBoZWlnaHQ9IjI0cHgiIHZpZXdCb3g9IjI3MC41IDkzIDI0IDI0IiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDI3MC41IDkzIDI0IDI0IiB4bWw6c3BhY2U9InByZXNlcnZlIj48Zz48cGF0aCBkPSJNMjkxLjk3NCwxMDEuMzAzYy0wLjEyOC0xLjUwNC0wLjgtMi45NzYtMS45NTItNC4xMjhjLTIuNC0yLjQtNi4wOC0yLjYyNC04LjE5Mi0wLjUxMmwtOC45OTMsOC45OTJjLTAuNDQ4LDAuNDQ4LTAuNDQ4LDEuMTUyLDAsMS41NjhjMC40NDgsMC40NDgsMS4xNTIsMC40NDgsMS41NjgsMGw4Ljk5Mi04Ljk5MmMxLjI0OC0xLjI0OCwzLjQ4OC0xLjAyNCw1LjAyNSwwLjUxMmMwLjc2OCwwLjc2OCwxLjIxNiwxLjcyOSwxLjMxMiwyLjcyYzAuMDYzLDAuOTI5LTAuMTkyLDEuNzYtMC43NjgsMi4zMzZsLTMuNDU2LDMuNDU3bDAsMGwtNC45OTMsNC45NmMtMC44LDAuOC0yLjE3NiwwLjcwNC0zLjA3Mi0wLjE5MWMtMC44OTYtMC44OTYtMC45OTItMi4yNzItMC4xOTItMy4wNzNsMi45NzctMi45NzZjMCwwLDAsMCwwLjAzMi0wLjAzMmw0LjgzMy00LjgzMmMwLjE5MS0wLjE5MiwwLjU3Ni0wLjE5MiwwLjc5OSwwLjA2M2MwLjIyNSwwLjIyNSwwLjI1NywwLjYwOCwwLjA2NCwwLjhsLTYuNCw2LjQ2NWMtMC40NDgsMC40NDgtMC40NDgsMS4xNTIsMCwxLjU2OGMwLjIyNCwwLjIyNCwwLjUxMiwwLjMxOSwwLjgsMC4zMTljMC4yODgsMCwwLjU3Ni0wLjA5NiwwLjgtMC4zMTlsNi40MzMtNi40MzNjMS4wODctMS4wODgsMS4wNTUtMi44OC0wLjA2NC0zLjk2OGMtMS4xMi0xLjEyLTIuOTEyLTEuMTUyLTMuOTY5LTAuMDY0bC0yLjg0OCwyLjg0OWMwLDAsMCwwLTAuMDMyLDAuMDMxbC00Ljk5Miw0Ljk2MWMtMS42NjQsMS42NjQtMS41NjgsNC40NDgsMC4xOTIsNi4yNGMwLjkyOCwwLjkyOCwyLjExMiwxLjM3NiwzLjI5NiwxLjM3NmMxLjA4OCwwLDIuMTQ1LTAuMzg0LDIuOTQ0LTEuMTg1bDEuNjMzLTEuNjMybDAsMGw2Ljc4My02Ljc4NEMyOTEuNTksMTA0LjM0NCwyOTIuMTAyLDEwMi45MDMsMjkxLjk3NCwxMDEuMzAzeiIvPjwvZz48L3N2Zz4=);
+  }
+
+  .trix-button--icon-code, .trix-button--icon-strike {
+    display: none;
+  }
+
+  .trix-button-group--history-tools {
+    margin-left: auto;
+  }
+
+  .trix-dialog .trix-button-group {
+    .trix-button:first-of-type { margin-right: 6px; }
+  }
+
+  .trix-dialog .trix-button {
+    background-color: $light-blue;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid $light-blue !important;
+    color: white;
+    box-shadow: none;
+    transition: 200ms all;
+
+    &:hover, &:focus, &:active {
+      background-color: darken($light-blue, 10%);
+      border-color: darken($light-blue, 10%) !important;
+    }
+
+    &[value="Unlink"] {
+      background-color: white;
+      border-color: $border-grey !important;
+      color: $blue;
+
+      &:hover, &:focus {
+        color: $blue;
+        background: $hover-grey;
+        border-color: $hover-grey !important;
+      }
+    }
+  }
+
+  .trix-dialog__embed-container {
+    padding-top: 1rem;
+    align-items: center;
+    font-size: 0.9rem;
+    display: none;
+
+    &.active {
+      display: flex;
+    }
+
+    .trix-button {
+      width: auto;
+      margin-left: 0.75rem;
+      font-size: 12px;
+    }
+  }
+
+  @media(max-width: 991px) {
+    top: $navbar-height-mobile;
+  }
+}
+
+trix-editor {
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 0 0 1px rgba(50,50,93,.16), 0 0 0 1px rgba(50,151,211,0), 0 0 0 2px rgba(50,151,211,0), 0 1px 1px rgba(0,0,0,.08);
+  transition: 200ms all;
+  margin-bottom: 1rem;
+  padding: 12px 16px;
+  border: 0;
+  background-color: white;
+  z-index: 1;
+
+  &:empty:not(:focus)::before {
+    color: rgba($black, 0.7);
+  }
+
+  .attachment[data-trix-content-type="application/vnd.trix.horizontal-rule.html"] {
+    &:hover, &:active, &:focus, &[data-trix-mutable="true"] {
+      box-shadow: 0 0 0 2px $light-blue;
+    }
+  }
+
+  [data-trix-mutable].attachment img, [data-trix-mutable].attachment iframe {
+    box-shadow: 0 0 0 2px highlight;
+  }
+
+  iframe {
+    pointer-events: none;
+    background-color: black;
+  }
+
+  .twitter-tweet {
+    display: inline-block;
+    text-align: left;
+    max-width: 480px;
+    padding: 30px;
+    border: 1px solid #e1e8ed;
+    border-radius: 6px;
+    margin: 0;
+  }
+}
+
+.trix-content {
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.7;
+
+  strong {
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 0 0 0.5em;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  ul, ol {
+    margin: 0.65em 0 0.9em;
+    padding-left: 2em;
+
+    li {
+      margin: 0.3em 0;
+    }
+  }
+
+  hr {
+    border-top-color: inherit;
+    border-top-width: 2px;
+    max-width: 80px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  img {
+    max-height: 420px;
+    max-width: 100%;
+    height: auto;
+    width: auto;
+  }
+
+  figure.attachment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1em 0;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .attachment--preview .attachment__caption {
+    color: #999;
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+
+  .attachment[data-trix-content-type="application/vnd.trix.horizontal-rule.html"] {
+    padding: 0.5em 0;
+    margin: 1em 0 0.5em;
+  }
+
+  [data-trix-attachment][data-trix-content-type^="embed/"] {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+
+    iframe {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0.4rem;
+    }
+
+    &::before {
+      display: block;
+      content: "";
+      padding-top: 56.25%;
+    }
+  }
+}
+
+iframe,
+video {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 1em 0;
+  border: 0;
+  border-radius: 0.4rem;
+}
+
+trix-toolbar [data-trix-active] {
+  display: block;
+}
+
+.modal trix-toolbar {
+  top: 0;
+}

@@ -1,0 +1,162 @@
+<%= render "badge_mgmt/badges/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <% if @badge.image.attached? %>
+          <div class="badge-image-preview-wrapper with-margin-right">
+            <%= render "progress/badges/img", badge: @badge %>
+          </div>
+        <% end %>
+
+        <div class="card-content">
+          <h1><%= @badge.name %></h1>
+
+          <div class="info-bits">
+            <div class="bit">
+              <span class="pill <%= @badge.status %>">
+                <%= @badge.status.humanize %>
+              </span>
+            </div>
+            <% if @badge.number_of_peer_approvals_required > 0 %>
+              <div class="bit">
+                <span class="pill peer-approvals">
+                  <%= pluralize @badge.number_of_peer_approvals_required, "Peer approval" %> required
+                </span>
+              </div>
+            <% end %>
+            <% if @badge.is_rateable %>
+              <div class="bit">
+                <%= render "ratings/pill", rateable: @badge %>
+              </div>
+            <% end %>
+            <div class="bit">
+              <i data-feather="book"></i>
+              <%= @badge.category_name %>
+            </div>
+            <% if current_studio.uses_badge_planning && @badge.subscribers.present? %>
+              <div class="bit">
+                <span class="grey mr">
+                  On badge plan:
+                </span>
+                <%= render "layouts/avatars/dynamic_group",
+                    users: @badge.subscribers %>
+              </div>
+            <% end %>
+            <% if @badge.guide_notes.present? %>
+              <div class="bit">
+                <div class="pill guide-notes">
+                  Guide Notes
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <% if @badge.archived? %>
+            <div class="info-bubble">
+              <p>
+                This badge has been <span class="semi-bold yellow">archived</span>.
+                This means it cannot be added to any Badge Plans, but its challenges will continue to show up on Weekly Trackers.
+              </p>
+              <p>
+                To make it addable for Badge Plans, you can <%= link_to "unarchive it",
+                    school_studio_badge_mgmt_badge_status_path(current_school, current_studio, @badge, badge: { status: "published" }),
+                    method: :post,
+                    class: "underline" %>.
+                To remove its challenges from Weekly Trackers, you can
+                <%= link_to "put it in the trash",
+                    school_studio_badge_mgmt_badge_status_path(current_school, current_studio, @badge),
+                    class: "underline" %>.
+              </p>
+            </div>
+          <% end %>
+
+          <% if @badge.trash? %>
+            <div class="info-bubble red">
+              <p>
+                This badge has been put in the <span class="semi-bold red">trash</span>.
+              </p>
+              <p>
+                This badge is hidden from Eagles and its challenges have been removed from Weekly Trackers.
+                You can <%= link_to "restore it to archived",
+                    school_studio_badge_mgmt_badge_status_path(current_school, current_studio, @badge, badge: { status: "published" }),
+                    method: :post,
+                    class: "underline" %>.
+              </p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="box-header-actions">
+      <%= link_to "Back to all badges",
+      school_studio_badge_mgmt_badges_path(current_school, current_studio),
+      class: "button button-border" %>
+
+      <div class="dropdown show">
+        <a class="button button-border dropdown-toggle nowrap" href="#" role="button" id="user_edit_more_menu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          More
+        </a>
+
+        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="user_edit_more_menu">
+          <%= link_to "Edit badge info",
+              edit_school_studio_badge_mgmt_badge_path(current_school, current_studio, @badge),
+              class: "dropdown-item" %>
+          <% if Flipper.enabled?(:badge_module, current_school) %>
+            <%= link_to "Schedule Badge",
+                auto_schedule_school_studio_badge_mgmt_badge_path(current_school, current_studio, @badge),
+                class: "dropdown-item" %>
+          <% end %>
+          <%= link_to "Shift Challenge Due Dates",
+              new_school_studio_badge_mgmt_badge_dateshift_path(current_school, current_studio, @badge),
+              class: "dropdown-item" %>
+          <%= link_to "Copy badge",
+              new_school_studio_badge_mgmt_badge_copy_path(current_school, current_studio, @badge),
+              class: "dropdown-item" %>
+          <% if @badge.published? || @badge.draft? %>
+            <%= link_to "Archive",
+                school_studio_badge_mgmt_badge_status_path(current_school, current_studio, @badge, badge: { status: "archived" }),
+                method: :post,
+                class: "dropdown-item" %>
+          <% end %>
+          <% if @badge.archived? %>
+            <%= link_to "Unarchive",
+                school_studio_badge_mgmt_badge_status_path(current_school, current_studio, @badge, badge: { status: "published" }),
+                method: :post,
+                class: "dropdown-item" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% if @badge.description.present? %>
+    <div class="box-body">
+      <div class="trix-content">
+        <%= @badge.description.html_safe %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="box-body no-padding with-separator-top">
+    <%= render "badge_mgmt/milestones/index", badge: @badge %>
+  </div>
+
+  <div class="box-body with-separator-top">
+    <% if @badge.requirements.present? %>
+      <h2 class="subtitle with-separator"> <span>Badge Requirements</span> </h2>
+      <div class="trix-content">
+        <%= @badge.requirements.html_safe %>
+      </div>
+    <% end %>
+
+    <% if @badge.approval_process.present? %>
+      <h2 class="subtitle with-separator"> <span>Approvals</span> </h2>
+      <div class="trix-content">
+        <%= @badge.approval_process.html_safe %>
+      </div>
+    <% end %>
+  </div>
+</div>

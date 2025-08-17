@@ -1,0 +1,19 @@
+<div class="box">
+  <div class="box-header">
+    <h2>User Settings</h2>
+
+    <div class="box-header-actions">
+      <%= link_to "#{fa_icon 'key', class: 'mr' } Change what studios they can access".html_safe,
+          school_studio_admin_user_accesses_path(current_school, current_studio, @user),
+          class: "button button-border" %>
+
+      <%= link_to "Send reset password link", [current_school, current_studio, :admin, @user, :password_resets],
+          method: :post,
+          class: "button button-border" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <%= render "form" %>
+  </div>
+</div>

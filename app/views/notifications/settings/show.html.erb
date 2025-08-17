@@ -1,0 +1,49 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>Notification Settings</h2>
+    </div>
+
+    <div class="box-header-actions">
+    </div>
+  </div>
+
+  <div class="box-body">
+    <%= simple_form_for current_user,
+        url: school_studio_notifications_settings_path(current_school, current_studio),
+        method: :put do |f| %>
+
+      <div class="form-section">
+        <div class="row">
+          <div class="col-lg-4">
+            <h4>How would you like to be notified?</h4>
+          </div>
+          <div class="col-lg-8">
+            <%= f.input :has_notifications_in_app, as: :boolean, label: "Send me in-app notifications" %>
+            <%= f.input :has_notifications_via_email, as: :boolean, label: "Send me email notifications" %>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="row">
+          <div class="col-lg-4">
+            <h4>What would you like to be notified about?</h4>
+            <p class="grey small mb-0">You'll get notifications only for threads you're a participant on.</p>
+          </div>
+          <div class="col-lg-8">
+            <%= f.input :has_notifications_for_comments, as: :boolean, label: "Comments" %>
+            <%= f.input :has_notifications_for_bulletin_board_posts, as: :boolean, label: "Bulletin Board Posts" %>
+            <%= f.input :has_notifications_for_peer_reviews, as: :boolean, label: "Peer Reviews" %>
+            <%= f.input :has_notifications_for_has_eagle_bucks, as: :boolean, label: "#{ cash_currency_name } Transactions" %>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <%= link_to "Cancel", root_path, class: "button button-border" %>
+
+        <%= f.button :submit, "Save settings", class: "button" %>
+      </div>
+    <% end %>
+  </div>
+</div>

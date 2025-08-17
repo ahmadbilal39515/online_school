@@ -1,0 +1,8 @@
+<%= f.input :tags,
+    label: false,
+    as: :select,
+    collection: Tag.all.collect { |tag| [tag.name, tag.id] },
+    selected: f.object.tag_ids,
+    input_html: { class: "taggable", multiple: true, data: { target: 'taggable.input' } },
+    wrapper_html: { class: "pill-input", style: "width: 100% !important; max-width: 600px !important;" } %>
+    

@@ -1,0 +1,22 @@
+{
+  "environments": {
+    "test": {
+      "addons": ["heroku-postgresql:in-dyno"],
+      "buildpacks": [
+        { "url": "heroku/ruby" },
+        { "url": "heroku/nodejs" }
+      ],
+      "scripts": {
+        "test": "bundle exec rspec"
+      }
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1
+    },
+    "web": {
+      "quantity": 1
+    }
+  }
+}

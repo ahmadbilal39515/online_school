@@ -1,0 +1,55 @@
+<div id="<%= dom_id comment %>" class="post comment">
+  <div class="person">
+    <%= image_tag avatar_url(comment.user), class: "avatar sm" %>
+    <p class="name"><%= comment.user_first_name.presence || comment.user_nickname %></p>
+  </div>
+
+  <div class="content">
+    <div class="trix-content">
+      <%= comment.content.html_safe %>
+    </div>
+
+    <div class="info-bits small">
+      <div class="bit">
+        <div class="text">
+          Commented
+          <span class="local-time-wrapper"><%= local_time_ago comment.created_at %></span>
+        </div>
+      </div>
+
+      <% if comment.edited? %>
+        <div class="bit">
+          <%= render "versions/dropdown", item: comment %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if (can? :edit, comment) || (can? :destroy, comment) %>
+    <div class="actions">
+      <div class="more-menu">
+        <div class="dropdown show">
+          <a class="dropdown-toggle button button-border xs" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <%= fa_icon "ellipsis-h" %>
+          </a>
+
+          <div class="dropdown-menu dropdown-menu-right">
+            <% if can? :edit, comment %>
+              <%= link_to "Edit",
+                  [:edit, current_school, current_studio, comment],
+                  remote: true,
+                  class: "dropdown-item" %>
+            <% end %>
+            <% if can? :destroy, comment %>
+              <%= link_to "Delete",
+                  [current_school, current_studio, comment],
+                  method: :delete,
+                  remote: true,
+                  class: "dropdown-item" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

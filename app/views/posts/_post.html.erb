@@ -1,0 +1,67 @@
+<div id="<%= dom_id post %>" class="post bulletin-board-post">
+  <%= link_to [current_school, current_studio, post], class: "absolute-link" do %> <% end %>
+  <div class="person">
+    <%= image_tag avatar_url(post.creator), class: "avatar" %>
+    <p class="name"><%= post.creator_first_name %></p>
+  </div>
+
+  <div class="content">
+    <h2>
+      <%= post.title %>
+      <% if post.is_pinned %> 📌 <% end %>
+    </h2>
+
+    <div class="trix-content preview-text">
+      <%= strip_tags post.content.truncate(280) %>...
+    </div>
+
+    <div class="info-bits small">
+      <% if post.active_comments.present? %>
+        <div class="bit">
+          <span class="pill purple">
+            <%= pluralize(post.active_comments.size, "comment") %>
+          </span>
+        </div>
+      <% end %>
+
+      <div class="bit">
+        <div class="text">
+          <%= local_time post.created_at %>
+        </div>
+      </div>
+    </div> <!-- end info bits -->
+  </div>
+
+  <% if can? :edit, post %>
+    <div class="actions">
+      <div class="more-menu">
+        <div class="dropdown show">
+          <a class="dropdown-toggle button button-border sm" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <%= fa_icon "ellipsis-h" %>
+          </a>
+
+          <div class="dropdown-menu dropdown-menu-right">
+            <% if can? :pin, post %>
+              <% if post.is_pinned %>
+                <%= link_to "Unpin post",
+                  school_studio_post_pin_path(current_school, current_studio, post),
+                  method: :delete,
+                  class: "dropdown-item" %>
+              <% else %>
+                <%= link_to "Pin post",
+                    school_studio_post_pin_path(current_school, current_studio, post),
+                    method: :post,
+                    class: "dropdown-item" %>
+              <% end %>
+            <% end %>
+            <%= link_to "Delete",
+                [current_school, current_studio, post],
+                method: :delete,
+                remote: true,
+                class: "dropdown-item" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

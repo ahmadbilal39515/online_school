@@ -1,0 +1,117 @@
+.progress-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-top: 12px;
+
+  .progress {
+    position: relative;
+    height: 9px;
+    width: 100%;
+    border-radius: .25rem;
+  }
+
+  .progress-bar {
+    background-color: $green;
+    align-items: flex-end;
+    border-radius: .25rem;
+  }
+
+  .progress-number {
+    font-size: 12px;
+    font-weight: 600;
+    color: $green;
+    position: absolute;
+    bottom: 9px;
+    transform: translateX(-62%);
+
+    &.zero {
+      color: $grey;
+      transform: none;
+      color: darken($bg-grey, 10%);
+    }
+  }
+}
+
+.progress-circle {
+  position: relative;
+  display: inline-flex;
+  margin-left: 1rem;
+
+  svg.circle {
+    height: 52px;
+    overflow: visible;
+  }
+
+  circle.bg {
+    stroke: darken($bg-grey, 10%);
+  }
+
+  circle.progress {
+    stroke: $green;
+    transition: stroke-dashoffset .5s ease-out;
+    stroke-linecap: round;
+  }
+
+  .progress-circle--content {
+    color: lighten($grey, 15%);
+    font-size: 0.85em;
+    font-weight: 600;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    svg {
+      height: 1.75em;
+    }
+  }
+
+  &.completed .progress-circle--content {
+    color: $green;
+  }
+
+  &.not-yet-started .progress-circle--content {
+    color: darken($bg-grey, 10%);
+  }
+}
+
+[data-toggle=collapse][aria-expanded=true] .progress-circle.not-yet-started.clickable .feather {
+  transform: rotate(180deg);
+}
+
+.check-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  height: 24px;
+  width: 24px;
+  min-height: 24px;
+  min-width: 24px;
+  line-height: 24px;
+  border-radius: 50%;
+  border: 2px solid darken($bg-grey, 10%);
+  color: darken($bg-grey, 10%);
+  transition: 200ms all;
+
+  .feather {
+    stroke-width: 4;
+  }
+
+  .icon-sm {
+    font-size: 11px;
+  }
+
+  .feather-play {
+    margin-left: 12.5%;
+  }
+
+  &.pending { color: $light-blue; border-color: $light-blue; }
+  &.completed, &.complete { color: white; background-color: $green; border-color: $green; }
+  &.late { color: white; background-color: $yellow; border-color: $yellow; }
+  &.in_review { color: white; background-color: $teal; border-color: $teal; }
+  &.overdue { color: $red; border-color: $red; }
+  &.opted-out { color: $grey; border-color: $grey; }
+}

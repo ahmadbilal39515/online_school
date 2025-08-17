@@ -1,0 +1,99 @@
+<%= render "tracking/layouts/nav", user: @challenge_facade.user %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <%= render "directories/person_with_dropdown", user: @challenge_facade.user, navigator: true %>
+        <div class="card-content">
+          <h1> <%= @challenge_facade.challengeable_name %> </h1>
+
+          <%= render "progress/challenges/defaults/challenge_navigation_buttons",
+              prev_challenge: @challenge_facade.prev_challenge,
+              prev_link: @challenge_facade.prev_challenge && school_studio_progress_user_challenge_path(current_school, current_studio, @challenge_facade.user, @challenge_facade.prev_challenge),
+              next_challenge: @challenge_facade.next_challenge,
+              next_link: @challenge_facade.next_challenge && school_studio_progress_user_challenge_path(current_school, current_studio, @challenge_facade.user, @challenge_facade.next_challenge) %>
+
+          <%= render "progress/challenges/defaults/due_date",
+              challenge: @challenge_facade.challenge,
+              user: @challenge_facade.user,
+              submission: @challenge_facade.submission %>
+
+          <%= render "progress/challenges/defaults/info_bits" %>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+
+    <div class="box-header-actions">
+      <% if current_user.student? %>
+        <%= link_to "Print", "#", onclick: "window.print();", class: "button button-border nowrap" %>
+      <% end %>
+      <% if current_user.admin_role? && !@challenge_facade.challenge_student_created? %>
+        <%= link_to "Go to Guide View",
+            school_studio_tracking_challenge_path(current_school, current_studio, @challenge_facade.challenge),
+            class: "button button-border" %>
+      <% end %>
+
+      <% if @challenge_facade.challenge_student_created? && (can? :destroy, @challenge_facade.challenge) %>
+        <div class="dropdown show">
+          <a class="dropdown-toggle button button-border" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            More
+          </a>
+
+          <div class="dropdown-menu dropdown-menu-right">
+            <%= link_to "Delete this challenge",
+                school_studio_tracking_challenge_status_path(current_school, current_studio, @challenge_facade.challenge, challenge: { status: "archived" }, redirect: "creator_weekly_tracker"),
+                method: :post,
+                class: "dropdown-item" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @challenge_facade.challengeable_description.present? ||
+        (current_studio.uses_challenge_points && @challenge_facade.challengeable_points_instructions.present?) %>
+    <div class="box-body">
+      <% if @challenge_facade.challengeable_description.present? %>
+        <div class="description trix-content">
+          <%= @challenge_facade.challengeable_description.html_safe %>
+        </div>
+      <% end %>
+
+      <% if current_studio.uses_challenge_points && 
+            @challenge_facade.challengeable_points_instructions.present? %>
+        <h2 class="subtitle with-separator"> <span>Points Instructions</span> </h2>
+        <div class="trix-content">
+          <%= @challenge_facade.challengeable_points_instructions.html_safe %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="box-body with-separator-top">
+    <%= render "progress/submissions/header" %>
+
+    <% if @challenge_facade.submission.persisted? %>
+      <%= render @challenge_facade.submission %>
+    <% else %>
+      <% if can? :create, @challenge_facade.new_submission %>
+        <%= render "progress/submissions/create" %>
+      <% else %>
+        <%= render "progress/submissions/no_submission",
+            user: @challenge_facade.user %>
+      <% end %>
+    <% end %>
+
+    <% if @challenge_facade.challenge_number_of_peer_approvals_required > 0 %>
+      <%= render "progress/peer_reviews/section",
+            reviewable: @challenge_facade.submission,
+            peer_review: @challenge_facade.find_or_build_peer_review(current_user) %>
+    <% end %>
+  </div>
+</div>
+
+<div class="mt-4">
+  <%= render "comments/box",
+      commentable: @challenge_facade.challenge,
+      host: @challenge_facade.user %>
+</div>

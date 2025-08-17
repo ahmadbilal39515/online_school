@@ -1,0 +1,15 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>Add Reason</h2>
+      <p>
+        Every time a <%= cash_currency_name %>
+        transaction (ask or give) is made, a reason for it must be selected.
+      </p>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <%= render "form", url: school_studio_cash_reasons_path(current_school, current_studio) %>
+  </div>
+</div>

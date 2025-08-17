@@ -1,0 +1,7 @@
+<span class="triggerer"><%= notification.triggerer_first_name %></span>
+<span class="action"><%= notification_status_humanize(notification.properties["review_status"]) %></span>
+<% if notification.properties["is_update"] %>
+  (updated)
+<% end %>
+your challenge
+<span class="notifiable"><%= notification.notifiable_parent_challenge_name %></span>

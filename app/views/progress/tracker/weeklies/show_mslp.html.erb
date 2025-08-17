@@ -1,0 +1,82 @@
+<%= render "tracking/layouts/nav", user: @tracker.user %>
+
+  <div class="box weekly-tracker">
+    <div class="box-header">
+      <div class="content">
+        <div class="card-summary">
+          <%= render "directories/person_with_dropdown", user: @tracker.user, navigator: true %>
+
+          <div class="card-content">
+            <h1><%= current_week_in_session %></h1>
+
+            <div class="info-bits">
+              <% cache [:week_navigator_pill, @tracker.user_cache_key] do %>
+                <div class="bit">
+                  <%= render "progress/layouts/week_navigator_pill" %>
+                </div>
+              <% end %>
+
+              <div class="bit">
+                <%= render "progress/layouts/tracker_switcher_dropdown", user: @tracker.user, date: @tracker.date %>
+              </div>
+
+              <% cache [:header_point_totals, @tracker.user_cache_key] do %>
+                <% if current_studio.uses_challenge_points %>
+                  <%= render "progress/tracker/layouts/header_point_totals" %>
+                <% end %>
+              <% end %>
+            </div> <!-- end info bits -->
+          </div>
+        </div> <!-- end card-summary -->
+      </div>
+      <div class="box-header-actions align-items-center">
+        <% if !@tracker.locked? && @tracker.user == current_user %>
+          <% if current_studio.uses_smart_goals? %>
+            <%= link_to "Add SMART Goal", "#",
+                class: "button button-border",
+                data: { toggle: "modal", target: "#add_smart_goal_modal" } %>
+
+            <%= render "add_smart_goal_modal", smart_goal: @tracker.new_smart_goal %>
+          <% end %>
+
+          <% if current_studio.can_students_create_challenges %>
+            <%= link_to "Add challenge", "#",
+                class: "button button-border",
+                data: { toggle: "modal", target: "#add_one_off_task_modal" } %>
+            <%= render "add_one_off_task_modal" %>
+          <% end %>
+        <% end %>
+
+        <% if can? :lock_unlock_history, @tracker.user %>
+          <%= render "progress/tracker/layouts/history_locks_dropdown" %>
+        <% end %>
+      </div>
+    </div>
+
+    <%= render partial: "progress/tracker/layouts/next_up_challenges" %>
+
+    <% cache [:tracker_table, @tracker.user_cache_key] do %>
+      <div class="box-table tracker-table">
+        <table class="table">
+          <thead>
+            <tr>
+              <% @tracker.weekdays.each do |weekday| %>
+                <%= render "progress/tracker/layouts/weekday_header",
+                    user: @tracker.user, weekday: weekday %>
+              <% end %>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <% if @tracker.active? %>
+              <%= render "progress/tracker/weeklies/mslp_tracker_body" %>
+            <% else %>
+              <tr class="tracker_blank_slate blank_slate"> <th colspan="99">No challenges scheduled for this week...</th> </tr>
+            <% end %>
+
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>

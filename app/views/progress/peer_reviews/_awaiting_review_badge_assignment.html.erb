@@ -1,0 +1,23 @@
+<div class="awaiting-review" data-toggle="tooltip" data-placement="top" title='<%= "You marked as #{ reviewable.my_peer_review.status.humanize }" if reviewable.my_peer_review %>'>
+  <%= link_to [current_school, current_studio, :progress, reviewable.user, reviewable.badge],
+      class: "absolute-link bring-to-front" do %>
+  <% end %>
+
+  <div class="person mb-2">
+    <div class="avatar-wrapper">
+      <%= image_tag avatar_url(reviewable.user), class: "avatar md" %>
+
+      <% if reviewable.my_peer_review %>
+        <div class="icon-bubble sm <%= reviewable.my_peer_review.status %>">
+          <%= badge_assignment_icon(reviewable.my_peer_review.status) %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="name">
+      <%= reviewable.user_first_name %>
+    </div>
+  </div>
+
+  <%= render "progress/peer_reviews/pill", reviewable: reviewable, sm: true %>
+</div>

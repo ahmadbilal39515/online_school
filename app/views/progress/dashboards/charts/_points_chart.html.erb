@@ -1,0 +1,79 @@
+<div id="points-chart" class="chart-wrapper"><div id="points_chart" data-target="reports.chart"></div></div>
+
+<script type="text/javascript">
+  Highcharts.chart('points_chart', {
+  chart: {
+      type: 'column'
+  },
+  title: {
+      text: null
+  },
+  xAxis: {
+      categories: <%= raw(@dashboard.weeks_of_the_school_year.map { |w| "S#{w.session.chronological_index}W#{ w.index }" }) %>,
+      labels: {
+        step: 1,
+        rotation: 270
+      }
+  },
+  yAxis: {
+      title: {
+          text: 'Points Earned'
+      },
+      stackLabels: {
+          enabled: true,
+          style: {
+              fontWeight: 'bold',
+              color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+          },
+          formatter: function() {
+              let sum = 0;
+              let series = this.axis.series;
+                            
+              for (let i in series) {
+                  if (series[i].visible && series[i].options.stacking == 'normal') 
+                      sum += series[i].yData[this.x];
+              }
+              if(this.total > 0 ) {
+                  return Highcharts.numberFormat(sum,0); 
+              } else {
+                  return '';    
+              }
+          }
+      }
+  },
+  legend: {
+      maxHeight: 250,
+      labelFormatter: function() {
+        return this.name.slice(0, 15)
+    }
+  },
+  tooltip: {
+      headerFormat: '<b>{point.x}</b><br/>',
+      pointFormat: '{series.name}: {point.y}<br/>Total: {point.stackTotal}'
+  },
+  plotOptions: {
+      column: {
+          stacking: 'normal',
+          dataLabels: {
+              enabled: false,
+              color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'white'
+          }
+      },
+      series: {
+        pointPadding: 0.025,
+        groupPadding: 0.05,
+      }
+  },
+  credits: {
+      enabled: false
+  },
+  exporting: {
+    buttons: {
+      contextButton: {
+        menuItems: Highcharts.getOptions().exporting.buttons.contextButton.menuItems.filter(item => item !== 'openInCloud')
+      }
+    }
+  },
+  series: <%= raw(@dashboard.weekly_points_per_category.to_json) %>
+});
+</script>

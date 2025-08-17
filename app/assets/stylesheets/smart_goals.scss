@@ -1,0 +1,116 @@
+.smart-goals {
+  counter-reset: item 0;
+}
+
+.smart-goal {
+  margin-bottom: 2rem;
+  counter-increment: item 1;
+
+
+  .goal_number_wrapper {
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+
+    &::after {
+      content: counter(item);
+    }
+  }
+
+  .smart-goal-inner-wrapper {
+    display: flex;
+    align-items: center;
+
+    .ui-cards {
+      display: flex;
+      width: 100%;
+    }
+
+    .ui-card {
+      height: auto;
+      font-size: 14px;
+      width: 100%;
+
+      label { font-weight: 300; }
+
+      .hint { color: $green; }
+
+      .ui-card-header {
+        background-color: $light-blue;
+        h2 { color: white; }
+      }
+
+      &:first-child { border-radius: 4px 0 0 4px; border-right: 0; }
+      &:last-child { border-radius: 0 4px 4px 0; }
+    }
+  }
+}
+
+.smart-goal-circle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 240px;
+  height: 240px;
+  min-width: 240px;
+  min-height: 240px;
+  margin-right: 2rem;
+  border-radius: 50%;
+  align-items: center;
+  text-align: center;
+  background: $light-blue;
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+  font-size: 1.25rem;
+  transition: 200ms all;
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  label { color: white; }
+
+  i {
+    color: rgba(white, 0.7);
+    margin-top: 12px;
+    transition: 200ms all;
+
+    &:hover, &:focus, &:active {
+      color: white;
+    }
+  }
+
+  .info-small {
+    margin-top: 5px;
+    font-size: 0.8rem;
+  }
+
+  &.green { background: $green; }
+  &.yellow { background: $yellow; }
+  &.red { background: $red; }
+}
+
+.mad-lib-sentence {
+  display: block;
+  margin-top: 1rem;
+
+  &.mt0 { margin-top: 0; }
+}
+
+.points-circle {
+  background-color: $light-blue;
+  min-height: 60px;
+  min-width: 60px;
+  height: 60px;
+  width: 60px;
+  margin-left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  border-radius: 50%;
+  font-size: 1.4rem;
+}

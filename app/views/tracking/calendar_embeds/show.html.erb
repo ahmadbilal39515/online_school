@@ -1,0 +1,50 @@
+<%= render "tracking/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-2">Embed Google Calendar</h2>
+      <p class="grey mb-0">
+        Your Google Calendar will be shown on all weeks where there isn't a Calendar Image added.
+      </p>
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back",
+          [current_school, current_studio, :tracking, :calendars],
+          class: "button button-border" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if current_studio.calendar_embed_code.present? %>
+      <label class="mb-3">Calendar Preview</label>
+
+      <div class="embed-responsive embed-responsive-16by9 mb-4 border-grey border-radius">
+        <%= raw(current_studio.calendar_embed_code) %>
+      </div>
+    <% end %>
+
+    <%= simple_form_for :calendar,
+        url: [current_school, current_studio, :tracking, :calendar_embed],
+        method: :put do |f| %>
+
+      <label>Embed Code</label>
+      <div class="input-explanation">
+        Follow <a href="https://support.google.com/calendar/answer/41207" target="blank">these instructions</a> to get the Embed Code for your Google Calendar.
+      </div>
+
+      <%= f.input :embed_code,
+          as: :text,
+          label: false,
+          input_html: { rows: 4, value: current_studio.calendar_embed_code },
+          required: true %>
+
+      <div class="form-actions">
+        <%= f.button :submit, "Save", class: "button" %>
+      </div>
+    <% end %>
+
+  </div>
+</div>
+
+<%= render "tracking/layouts/help" %>

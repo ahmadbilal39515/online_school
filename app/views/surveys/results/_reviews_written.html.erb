@@ -1,0 +1,38 @@
+<h4>Reviews Written</h4>
+
+<% if (can? :create, @challenge_facade.new_submission) && @challenge_facade.submission.new_record? &&
+   @challenge_facade.challengeable.survey_status == "survey_open" %>
+  <p class="grey mb-0">
+    Once you're done writting reviews, submit them and
+    complete the challenge by clicking "Submit" below.
+  </p>
+<% end %>
+
+<% if @challenge_facade.challengeable.reviewee_submissions_by_reviewer(@challenge_facade.user).present? %>
+  <% if @challenge_facade.submission.new_record? %>
+    <div class="pill draft mb-3">
+      Reviews not yet submitted
+    </div>
+  <% end %>
+
+  <%= render partial: "progress/challenges/surveys/reviewee_submissions/summary",
+      collection: @challenge_facade.challengeable.reviewee_submissions_by_reviewer(@challenge_facade.user),
+      as: :reviewee_submission %>
+<% end %>
+
+<% if (can? :create, @challenge_facade.new_submission) && @challenge_facade.submission.new_record? &&
+   @challenge_facade.challengeable.survey_status == "survey_open" %>
+  <a href="#" class="button button-border mt-3" data-toggle="modal" data-target="#new_reviewee_submission_modal">
+    <%= fa_icon "plus", class: "mr" %>  Add Review
+  </a>
+
+  <%= render "progress/challenges/surveys/reviewee_submissions/modal" %>
+
+  <hr>
+
+  <p class="grey">
+    For reference, here’s how many reviews each reviewee has received:
+  </p>
+
+  <%= render "surveys/layouts/reviewees", survey_task: @challenge_facade.challengeable %>
+<% end %>

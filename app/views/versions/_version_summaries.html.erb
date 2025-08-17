@@ -1,0 +1,5 @@
+<% item.versions.each_with_index do |version| %>
+  <a class="dropdown-item" data-href-remote="<%= school_studio_version_path(current_school, current_studio, version) %>">
+    <%= render "versions/summary", version: version %>
+  </a>
+<% end %>

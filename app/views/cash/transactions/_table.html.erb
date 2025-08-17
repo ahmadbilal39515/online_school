@@ -1,0 +1,63 @@
+<div class="box-table">
+  <table class="table tablesortable vertical-align-m">
+    <thead>
+      <tr>
+        <th scope="col">From</th>
+        <th>Occasion</th>
+        <th>To</th>
+        <th>For</th>
+        <th class="custom-date-filter">Date</th>
+        <th>Status</th>
+        <th>Amount</th>
+        <% if local_assigns[:with_per_transaction_balance] && @cash_user %>
+          <th>Balance</th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% transactions.each do |transaction| %>
+        <tr class="clickable <%= 'archived' if transaction.undone_at %>"
+            data-href-remote="<%= school_studio_cash_transaction_path(current_school, current_studio, transaction) %>">
+          <th scope="row">
+            <span class="avatar-and-name">
+              <%= image_tag avatar_url(transaction.from), class: "avatar xs" %>
+              <%= transaction.from_first_name %>
+            </span>
+          </th>
+          <td> <%= cash_transaction_ocassion_to_action(transaction.occasion).humanize %> </td>
+          <td>
+            <span class="avatar-and-name">
+              <%= image_tag avatar_url(transaction.to), class: "avatar xs" %>
+              <%= transaction.to_first_name %>
+            </span>
+          </td>
+          <td>
+            <%= transaction.for_description %>
+            <% if transaction.comment.present? %>
+              <div class="eagle-dot"></div>
+            <% end %>
+          </td>
+          <td>
+            <span class="date hidden"><%= transaction.created_at.to_i %></span>
+            <span class="date nowrap"><%= transaction.created_at.strftime("%b %e, %Y at %l:%M%P") %></span>
+          </td>
+          <td>
+            <%= transaction.status_with_appeal.humanize %>
+          </td>
+          <td> <span class="amount"><%= prettify_amount(transaction.amount)  %></span> </td>
+          <% if local_assigns[:with_per_transaction_balance] && @cash_user %>
+            <td>
+              <% if transaction.active? && transaction.to == @cash_user.user %>
+                <%= render "cash/layouts/cash_amount",
+                    amount: @cash_user.balance_at_transaction(transaction) %>
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+      <% if transactions.blank? %>
+        <tr> <th colspan="99">No transactions have been made yet...</th> </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

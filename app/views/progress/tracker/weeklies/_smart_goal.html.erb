@@ -1,0 +1,13 @@
+<article class="smart-goal-challenge-card <%= smart_goal.status %>">
+  <div class="challenge-card-body">
+    <% if current_studio.uses_challenge_points %>
+      <%= smart_goal.points_earned %>pts
+    <% else %>
+      <%= render "progress/smart_goals/accomplished_and_unit", smart_goal: smart_goal %>
+    <% end %>
+  </div>
+
+  <div class="challenge-card-footer">
+    <%= smart_goal.smart_method_name %>
+  </div>
+</article>

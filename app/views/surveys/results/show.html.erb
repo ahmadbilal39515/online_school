@@ -1,0 +1,78 @@
+<%= render "surveys/layouts/nav", current_survey: @challenge_facade.challengeable %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <% if current_user.admin_role? %>
+          <%= render "directories/person_with_dropdown", user: @challenge_facade.user, navigator: true,
+              people: @challenge_facade.participants,
+              options: { survey: @challenge_facade.challengeable } %>
+        <% else %>
+          <%= render "directories/person_with_dropdown", user: @challenge_facade.user %>
+        <% end %>
+
+
+        <div class="card-content">
+          <h1> <%= @challenge_facade.challengeable_name %> </h1>
+
+          <% if @challenge_facade.due_date_for_user.present? %>
+            <p>
+              <i data-feather="clock"></i>
+              <%= link_to "Due on " + @challenge_facade.due_date_for_user.strftime("%A %b %e, %Y by %l:%M%P"),
+                  school_studio_progress_user_tracker_weekly_path(current_school, current_studio, @challenge_facade.user, date: @challenge_facade.due_date_for_user.to_date),
+                  class: "link" %>
+            </p>
+          <% end %>
+
+          <div class="info-bits">
+            <div class="bit">
+              <span class="pill <%= @challenge_facade.challengeable.survey_status %>"> <%= @challenge_facade.challengeable.survey_status.humanize %> </span>
+            </div>
+          </div>
+        </div>
+      </div> <!-- end card-summary -->
+
+      <div class="box-header-actions">
+      </div>
+    </div>
+  </div>
+
+  <% if @challenge_facade.challengeable.results_published? %>
+    <% if @challenge_facade.challengeable_description.present? %>
+      <div class="box-body with-separator-bottom">
+        <h2 class="subtitle with-separator mt-0"> <span>Survey Description</span> </h2>
+        <div class="description trix-content ">
+          <%= @challenge_facade.challengeable_description.html_safe %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="box-body">
+      <h4>My Results</h4>
+
+      <%= render "surveys/results/results",
+          survey: @challenge_facade.challengeable, user: @challenge_facade.user %>
+    </div>
+
+    <div class="box-body with-separator-top">
+      <%= render "surveys/results/reviews_received",
+          survey: @challenge_facade.challengeable, user: @challenge_facade.user %>
+    </div>
+  <% end %>
+
+  <% if !@challenge_facade.challengeable.results_published? %>
+    <div class="box-body">
+      <div class="grey blank_slate">
+        <p class="mb-0">
+          This survey is still in progress.
+        </p>
+
+        <% if current_user_scope? && @challenge_facade.challengeable.open? %>
+          <p class="grey mt-2">To complete the survey, please go to the challenge page in your Weekly Tracker.</p>
+          <%= link_to "Go to Challenge", school_studio_progress_user_challenge_path(current_school, current_studio, @challenge_facade.user, @challenge_facade.challenge), class: "button" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,4 @@
+$('#<%= dom_id @badge_task.challenge %>').replaceWith("<%= j render @badge_task %>");
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();
+$(document).trigger("js-items:reload");

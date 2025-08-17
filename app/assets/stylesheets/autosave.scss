@@ -1,0 +1,21 @@
+.trix-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+
+  &::after {
+    transition: all 0.2s;
+    content: 'Saved to your computer.';
+    position: absolute;
+    right: 0;
+    bottom: -1.2rem;
+    color: $grey;
+    opacity: 0;
+    font-size: 0.8rem;
+  }
+}
+
+.autosaveable-show-notice {
+  .trix-wrapper::after {
+    opacity: 0.6;
+  }
+}

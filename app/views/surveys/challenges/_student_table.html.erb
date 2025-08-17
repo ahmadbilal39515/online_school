@@ -1,0 +1,51 @@
+<div class="box-table">
+  <table class="table tablesortable">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th>Date Closed</th>
+        <th>My Avg Rating Received</th>
+        <th>My Sum Quality Score</th>
+        <th># Reviews Written</th>
+        <th># Reviews Received</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @surveys.published.each do |survey| %>
+        <tr class="clickable" data-href="<%= school_studio_surveys_challenge_result_path(current_school, current_studio, survey, current_user) %>">
+          <th scope="row">
+            <%= survey.name %>
+          </th>
+          <td>
+            <%= survey.due_date.strftime("%l:%M%P on %b %e, %Y") if survey.due_date %>
+          </td>
+          <td>
+            <% if survey.results_published? %>
+              <%= (survey.avg_rating_received_for(current_user).presence || 0).round(2) %>
+            <% end %>
+          </td>
+          <td>
+            <% if survey.results_published? && survey.has_quality_scoring %>
+              <%= (survey.sum_quality_score_for(current_user).presence || 0).round(2) %>
+            <% end %>
+          </td>
+          <td>
+            <%= survey.reviews_written_by(current_user).size %>
+          </td>
+          <td>
+            <%= survey.reviews_received_for(current_user).size %>
+          </td>
+          <td>
+            <div class="pill <%= survey.survey_status %>">
+              <%= survey.survey_status.humanize %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+      <% if @surveys.blank? %>
+        <tr> <th colspan="99">No 360 surveys yet...</th> </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,212 @@
+.pill {
+  position: relative;
+  border: 1px solid $black;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: bold;
+  background: white;
+  color: $grey;
+  border-radius: 4px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px white;
+  text-align: center;
+  transition: 200ms all ease-in-out;
+
+  &.big, &.lg {
+    font-size: 1.1rem;
+    padding: 6px 8px;
+    min-width: 48px;
+  }
+
+  &.xl {
+    font-size: 1.33rem;
+    padding: 0.5rem 1rem;
+    min-width: 48px;
+  }
+
+  &.sm, &.small {
+    font-size: 10px;
+    line-height: 12px;
+    padding: 2px 6px;
+  }
+
+  &.ml { margin-left: 0.5rem; }
+  &.mr { margin-right: 0.5rem; }
+
+  .feather  {
+    width: auto;
+    margin-right: 0.25em;
+    line-height: 100%;
+  }
+}
+
+.points-pill {
+  border: 1px solid $black;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px white;
+  font-size: 0.8rem;
+  color: $grey;
+  padding: 2px 8px;
+  margin-right: 0.5rem;
+  font-weight: 600;
+  text-align: center;
+
+  &.blue {
+    background-color: $light-blue;
+    color: white;
+    min-width: 36px;
+  }
+
+  &.big {
+    font-size: 1rem;
+    padding: 4px 8px;
+    min-width: 48px;
+  }
+}
+
+.info-bits {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  color: $grey;
+  margin-top: 0.5rem;
+
+  .bit {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    line-height: 1.375rem;
+    margin: 0.5rem 1rem 0 0;
+
+    .feather, .icon {
+      height: 1em;
+      width: auto;
+      margin-right: 0.25em;
+    }
+
+    a.link {
+      color: $grey;
+      text-decoration: underline;
+    }
+
+    a.link {
+      &:hover, &:focus, &:active {
+        color: darken($light-blue, 10%);
+      }
+    }
+
+    .dropdown {
+      text-decoration: none;
+
+      a {
+        cursor: pointer;
+        text-decoration: none;
+      }
+    }
+  }
+
+  &.sm, &.small {
+    .bit {
+      font-size: 0.8rem;
+      font-weight: 300;
+      margin-right: 0.667rem;
+    }
+
+    .pill {
+      font-size: 8px;
+      line-height: 12px;
+      border-color: rgba($grey, 0.5);
+    }
+  }
+
+  &.vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    .bit {
+      margin-bottom: 1rem;
+      &:last-child { margin-bottom: 0; }
+    }
+  }
+}
+
+.pill, .points-pill, .pill-input select {
+  &.optional, &.pill-input-style--optional, &.not-on-badge-plan { background-color: $bg-grey; color: $grey; border-color: $black; }
+  &.red-text { color: $red; }
+  &.grey, &.question { background-color: $bg-grey; color: $grey; }
+  &.grey-2, &.undone { background-color: $grey; color: white; }
+  &.grey-inverse, &.optional-inverse { background-color: white; color: $grey; }
+  &.archived, &.pill-input-style--archived, &.dark-grey, &.opted-out { background-color: $grey; color: white; }
+  &.icon-grey, &.transfer { background-color: $icon-grey; color: $grey; }
+  &.caution, &.yellow, &.late, &.pill-input-style--collect-feedback { background-color: $yellow; color: white; }
+  &.yellow-inverse, &.pill-input-style--no-feedback { background-color: $bg-grey; color: $yellow; }
+  &.draft, &.pill-input-style--draft, &.orange { background-color: $orange; color: white; }
+  &.draft-inverse, &.orange-inverse { background-color: white; color: $orange; }
+  &.unverified-points { background-color: $purple; color: white; }
+  &.denied, &.red, &.overdue, &.not_yet_scheduled, &.danger, &.red, &.trash { background-color: $red; color: white; }
+  &.in_progress, &.blue, &.survey_open, &.required, &.pill-input-style--required { background-color: $light-blue; color: white; }
+  &.blue-text { color: $light-blue; background-color: white; }
+  &.approved, &.published, &.pill-input-style--published, &.active, &.complete, &.completed, &.green, &.results_distributed { background-color: $green; color: white; }
+  &.green-inverse, &.survey_closed, &.in_quality_scoring { background-color: white; color: $green; }
+  &.purple, &.student-scheduled, &.mentor-notes { background-color: $purple; color: white; }
+  &.teal, &.peer-approvals, &.in_review, &.pill-input-style-approvals-requires { background-color: $teal; color: white; }
+  &.peer-approvals.pending { background-color: white; color: $teal; }
+  &.pill-input-style-approvals-requires.pill-input-style--0-peer-approvals-required { background-color: $bg-grey; color: $teal; }
+  &.neutral, &.pill-input-style-neutral { background-color: white; color: $black; }
+  &.guide-notes { background-color: $blue; color: white; }
+  &.badge-task { background-color: $light-blue; color: white; } 
+  &.launch { background-color: #444444,; color: white; } 
+  &.quick-link {
+    color: $light-blue;
+    border-color: $light-blue;
+    text-decoration: none;
+
+    &:hover, &:focus, &:active {
+      background-color: $light-blue;
+      color: white;
+    }
+  }
+
+  .check { display: none; }
+  &.completed .check, &.approved .check { display: inline-block; }
+}
+
+.pill.launch, .pill.badge-task {
+  width: 80px; 
+  min-width: 80px; 
+  max-width: 80px; 
+  text-align: center; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px; 
+  flex-shrink: 0; 
+  line-height: 1;
+  vertical-align: middle !important;
+}
+.pill.launch > *,
+.pill.badge-task > * {
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+}
+.pill.date {
+  width: 150px; 
+  min-width: 150px; 
+  max-width: 150px; 
+}
+
+.eagle-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  margin: 0 4px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background-color: $purple;
+}

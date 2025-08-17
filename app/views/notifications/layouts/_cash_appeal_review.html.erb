@@ -1,0 +1,9 @@
+<span class="triggerer"><%= notification.triggerer_first_name %></span>
+<span class="action"><%= notification.properties["review_status"].presence || "reviewed" %></span>
+
+<% if notification.notifiable_user == current_user %>
+  your
+<% else %>
+  <%= possessive notification.notifiable_user_first_name %>
+<% end %>
+<%= cash_currency_name(singular: true) %> appeal

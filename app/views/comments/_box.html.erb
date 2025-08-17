@@ -1,0 +1,33 @@
+<% if current_studio.uses_comments && commentable.persisted? &&
+   ( commentable.comments_for_host(local_assigns[:host]).present? || (can? :create, commentable.comments.build(host: local_assigns[:host])) )  %>
+  <div id="comment_box_for_<%= dom_id commentable %>" class="box">
+    <div class="comment-box">
+      <div class="comment-box-body">
+        <%= render "comments/box_header",
+            commentable: commentable,
+            host: local_assigns[:host] %>
+
+        <div class="comments">
+          <%= render partial: "comments/comment",
+              collection: commentable.comments_for_host(local_assigns[:host]),
+              as: :comment %>
+        </div>
+
+        <% if can? :create, commentable.comments.build(host: local_assigns[:host]) %>
+          <%= render "comments/new",
+              comment: commentable.comments.build(host: local_assigns[:host]) %>
+        <% end %>
+      </div>
+    </div>
+
+    <div id="notification_subscription_for_<%= dom_id commentable %>" class="box-body pt-0 pb-3">
+      <% if commentable.comments.build(host: local_assigns[:host]).notification_recipients.include?(current_user) %>
+        <%= render "notifications/subscriptions/unsubscribe",
+            subscribable: commentable, host: local_assigns[:host] %>
+      <% else %>
+        <%= render "notifications/subscriptions/subscribe",
+            subscribable: commentable, host: local_assigns[:host] %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

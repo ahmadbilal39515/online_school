@@ -1,0 +1,243 @@
+<%= simple_form_for [current_school, current_studio, :tracking, challengeable],
+    namespace: local_assigns[:form_namespace],
+    data: { controller: "challenge-form" } do |f| %>
+
+  <%= f.input :name,
+      placeholder: "Type a title...",
+      input_html: { autofocus: true, class: "title-input" },
+      label: false, required: true %>
+
+  <div class="due-date-wrapper" data-controller="due-date-picker" data-due-date-picker-tracker-days="<%= current_studio.weekly_tracker_days_of_the_week %>">
+    <div class="date-and-time-wrapper" data-target="due-date-picker.dateAndTimeWrapper">
+      <p class="grey underline mb-1"><i data-feather="clock"></i>Due on:</p>
+
+      <p class="grey small">
+        This represents the date/time when the challenge is due in the Weekly Tracker — NOT necessarily when the survey will close.
+        The survey will be open as soon as it is published, and will close only when a Guide manually closes it.
+      </p>
+
+      <div class="date-and-time-inputs-wrapper">
+        <div class="date-field-wrapper">
+          <%= f.input :due_date, label: false, placeholder: "Click to select a date",
+            as: :string,
+            required: true,
+            wrapper_html: { class: "mb-0" },
+            input_html: {
+              class: "datepicker", autocomplete: :off,
+              value: f.object.formatted_due_date,
+              data: { target: "due-date-picker.dateInput",
+                      action: "change->due-date-picker#changeDueDate",
+                    }
+            } %>
+        </div>
+
+        <div class="time-field-wrapper">
+          <%= f.input :due_date_time, as: :deadline,
+              label: false,
+              wrapper_html: { class: "mb-0" } %>
+        </div>
+      </div>
+    </div> <!-- end date-and-time-wrapper -->
+  </div> <!-- end due-date-picker -->
+
+  <div class="info-bits">
+    <%= f.input :required, as: :select, label: false,
+        include_blank: false,
+        wrapper_html: { class: "pill-input" },
+        input_html: { class: "custom-select" },
+        collection: [["Required", true], ["Optional", false]]  %>
+
+    <%= f.input :status, include_blank: false, label: false,
+        wrapper_html: { class: "pill-input" },
+        input_html: { class: "custom-select" },
+        collection: Challenge::STATUSES_FOR_CREATE, label_method: :humanize %>
+
+    <%= render "tracking/challenges/forms/is_rateable_input", f: f %>
+
+    <%= f.association :category, as: :select,
+        prompt: "Pick a Category",
+        label: false,
+        collection: current_studio.active_categories,
+        label_method: :name,
+        wrapper_html: { class: "pill-input pill-input-skip-style", data: { toggle: "tooltip", delay: { show: 300 } } },
+        input_html: { class: "custom-select pill-input-style-neutral" },
+        required: true %>
+  </div>
+
+  <%= render "tracking/challenges/forms/description", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <% if current_studio.uses_challenge_points %>
+    <%= render "tracking/challenges/forms/points_fields", f: f,
+        form_namespace: local_assigns[:form_namespace] %>
+  <% end %>
+
+  <%= render "tracking/challenges/forms/guide_notes", f: f,
+      form_namespace: local_assigns[:form_namespace] %>
+
+  <h2 class="subtitle with-separator"> <span>Participants</span> </h2>
+  <div data-controller="collapsable-choosers">
+    <label>Who can review?</label>
+
+    <%= f.input :assignees,
+        as: :select,
+        label: false,
+        collection: [["All #{ current_school.attendee_plural } in this Studio", "everyone"], ["Specific #{ current_school.attendee_plural }", "specific"]],
+        include_blank: false,
+        input_html: { data: { target: "collapsable-choosers.select",
+          action: "collapsable-choosers#selectChange"
+        } } %>
+
+    <div data-target="collapsable-choosers.chosenWrapper">
+      <%= f.input :assignee_ids, label: false, as: :select,
+            collection: current_studio.students.alphabetically,
+            label_method: :name,
+            input_html: { multiple: true, class: "js-chosen",
+              data: { placeholder: "Type in a name...",
+                target: "collapsable-choosers.chosen",
+              }
+            },
+            wrapper_html: { class: "one-line-input" } %>
+    </div>
+  </div>
+
+  <div data-controller="collapsable-choosers">
+    <label>Who can be reviewed?</label>
+
+    <%= f.input :reviewee_group_type,
+        as: :select,
+        label: false,
+        collection: [["All #{ current_school.attendee_plural } in this Studio", "students"], ["All Guides and School Admins in this Studio", "guides"], ["All #{ current_school.attendee_plural }, Guides, and School Admins in this Studio", "everyone"], ["Specific People", "specific"]],
+        include_blank: false,
+        input_html: { data: { target: "collapsable-choosers.select",
+          action: "collapsable-choosers#selectChange"
+        } } %>
+
+    <div data-target="collapsable-choosers.chosenWrapper">
+      <%= f.input :assigned_reviewee_ids, label: false, as: :select,
+            collection: current_studio.everyone.alphabetically,
+            label_method: :name,
+            input_html: { multiple: true, class: "js-chosen",
+              data: { placeholder: "Type in a name...",
+                target: "collapsable-choosers.chosen",
+              }
+            },
+            wrapper_html: { class: "one-line-input" } %>
+    </div>
+  </div>
+
+  <div class="input custom-control custom-switch">
+    <%= f.input_field :can_self_review,
+        as: :boolean, boolean_style: :inline,
+        class: "custom-control-input" %>
+    <label class="custom-control-label" for="<%= form_input_custom_id(f.object, 'can_self_review', local_assigns[:form_namespace]) %>">Allow Self-Reviews</label>
+  </div>
+
+  <h2 class="subtitle with-separator"> <span>Survey Questions</span> </h2>
+  <div class="form-survey-questions">
+    <%= f.simple_fields_for :questions do |question| %>
+      <%= render "tracking/survey_tasks/question_fields", f: question %>
+    <% end %>
+
+    <div class="links">
+      <%= link_to_add_association "#{fa_icon 'plus', class: 'mr'} Add question".html_safe,
+          f, :questions,
+          partial: "tracking/survey_tasks/question_fields",
+          class: "button xs mt-3" %>
+    </div>
+  </div>
+
+  <h2 class="subtitle with-separator"> <span>Rating Scale</span> </h2>
+  <p class="grey small">
+    Choose the minimum and maximum rating that will be permitted (applies to all questions).
+  </p>
+
+  <div class="row">
+    <div class="col-lg-6">
+      <%= f.input :min_rating %>
+    </div>
+    <div class="col-lg-6">
+      <%= f.input :max_rating %>
+    </div>
+  </div>
+
+  <div class="advanced-options-wrapper mt-4">
+    <a class="light-blue" data-toggle="collapse" href="#surveyTaskAdvancedOptions" role="button" aria-expanded="false" aria-controls="surveyTaskAdvancedOptions">
+      Advanced options <%= fa_icon "caret-down" %> <%= fa_icon "caret-up" %>
+    </a>
+
+    <div class="mt-3 collapse no-transition" id="surveyTaskAdvancedOptions">
+
+      <div data-controller="collapse-switches" class="mb-4">
+        <h2 class="subtitle with-separator">
+          <span class="d-inline-flex">
+            <span>Quality Scoring</span>
+            <div class="custom-control custom-switch">
+              <%= f.input_field :has_quality_scoring,
+                  as: :boolean, boolean_style: :inline,
+                  class: "custom-control-input",
+                  data: { target: "collapse-switches.switchInput",
+                          action: "click->collapse-switches#collapse",
+                          "collapse-value": false
+                  }  %>
+              <label class="custom-control-label" for="<%= form_input_custom_id(f.object, 'has_quality_scoring', local_assigns[:form_namespace]) %>"></label>
+            </div>
+          </span>
+        </h2>
+
+        <div data-target="collapse-switches.collapsable">
+          <p class="grey small">
+            Allows selected <%= current_studio.attendee_plural %>
+            to score the anonymized reviews their peers submitted, before final results are calculated.
+            Review quality is scored on a -3 to 3 scale.
+            Reviews with negative average scores will not be shown to reviewees.
+          </p>
+
+          <%= f.simple_fields_for :quality_scoring_task, challengeable.find_or_build_quality_scoring_task do |quality_scoring_task| %>
+
+            <div class="mt-2 mb-3">
+              <%= render "tracking/challenges/forms/due_date_picker",
+                  f: quality_scoring_task, date_owner_options: false,
+                  date_required: true %>
+            </div>
+
+            <%= quality_scoring_task.label :assignee_ids, "Who can quality score?" %>
+            <%= quality_scoring_task.input :assignee_ids, label: false, as: :select, collection: current_studio.students.alphabetically,
+                  label_method: :name,
+                  input_html: { multiple: true, class: "js-chosen",
+                    data: { placeholder: "Type in a name..." }
+                  },
+                  wrapper_html: { class: "one-line-input" } %>
+          <% end %>
+        </div>
+      </div>
+
+       <% if current_studio.uses_mentors_module %>
+        <div class="trix-wrapper">
+          <label>Mentor Notes</label>
+          <%= f.input :mentor_notes, as: :hidden %>
+          <trix-editor input="<%= form_input_custom_id(f.object, 'mentor_notes', local_assigns[:form_namespace]) %>" class="trix-content"
+            placeholder="Write away..."></trix-editor>
+        </div>
+      <% end %>
+
+      <div class="input custom-control custom-switch">
+        <%= f.input_field :has_soft_deadline,
+            as: :boolean, boolean_style: :inline,
+            class: "custom-control-input" %>
+        <label class="custom-control-label" for="<%= form_input_custom_id(f.object, 'has_soft_deadline', local_assigns[:form_namespace]) %>">This challenge has a soft deadline (Late statuses won’t be shown).</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <% if local_assigns[:modal].present? %>
+      <button type="button" class="button button-border" data-dismiss="modal">Cancel</button>
+    <% else %>
+      <%= link_to "Cancel",
+          :back,
+          class: "button button-border" %>
+    <% end %>
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} challenge", class: "button" %>
+  </div>
+<% end %>

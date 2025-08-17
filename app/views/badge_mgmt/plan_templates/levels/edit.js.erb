@@ -1,0 +1,3 @@
+$(".remote-modal").remove();
+$("body").append("<%= j render 'badge_mgmt/plan_templates/levels/edit_modal', level: @level %>");
+$("#edit_modal_for_<%= dom_id @level %>").modal("show");

@@ -1,0 +1,12 @@
+$(".notifications-body .notifications").append("<%= j render 'notifications/index' %>");
+$(".notifications-count-bubble").addClass("hidden");
+$(".notifications-body").find(".blank_slate").remove();
+$(".js-notifications-page").find(".loader").remove();
+
+<% if @notifications.next_page %>
+  $('.pagination').replaceWith("<%= j will_paginate(@notifications) %>");
+<% else %>
+  $('.pagination').remove();
+<% end %>
+
+<% sleep 0.2 %>

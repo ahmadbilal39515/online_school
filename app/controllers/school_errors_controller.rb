@@ -1,0 +1,2 @@
+class SchoolErrorsController < ApplicationController
+end

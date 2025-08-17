@@ -1,0 +1,3 @@
+$("#<%= dom_id @assignment %>").replaceWith("<%= j render 'badge_mgmt/plan_templates/assignments/assignment', assignment: @assignment %>");
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();

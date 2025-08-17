@@ -1,0 +1,7 @@
+<%= simple_form_for @invite.build_user,
+    url: public_mentors_invite_accept_path(@invite) do |f| %>
+  <%= f.input :email, required: true, input_html: { value: @invite.mentor_email } %>
+  <%= f.input :password, required: true %>
+
+  <%= f.button :submit, "Create my Mentor Account", class: "button" %>
+<% end %>

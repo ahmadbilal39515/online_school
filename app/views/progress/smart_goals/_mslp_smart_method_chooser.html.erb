@@ -1,0 +1,29 @@
+<div id="mslp_smart_goal_chooser" class="" data-controller="smart-goal" data-target="smart-goal.categoryChooser">
+  <%= simple_form_for smart_goal_row,
+      url: [current_school, current_studio, :progress, smart_goal_row.user, :mslp_smart_goals_rows],
+      method: :post, remote: true do |f| %>
+
+    <label>Category</label>
+
+    <p>
+      <i class="icon-in-line" data-feather="book" stroke-width="1"></i> <%= smart_goal_row.category_name %>
+    </p>
+
+    <%= f.input :smart_method_id, as: :select, collection: smart_goal_row.available_smart_methods,
+        prompt: "Select one",
+        input_html: { data: {
+          action: "smart-goal#smartMethodChange",
+          target: "smart-goal.smartMethodInput" }
+        } %>
+
+    <%= f.input :date, as: :hidden,
+        input_html: { value: smart_goal_row.date }  %>
+  <% end %>
+
+  <div class="form-actions right">
+    <%= link_to "Back",
+        new_school_studio_progress_user_mslp_smart_goals_row_path(current_school, current_studio, smart_goal_row.user, { undo: true, smart_goal_row: { id: 0 } } ),
+        class: "button button-border sm",
+        remote: true %>
+  </div>
+</div> <!-- end data-controller -->

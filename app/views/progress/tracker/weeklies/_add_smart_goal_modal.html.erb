@@ -1,0 +1,16 @@
+<div class="modal fade" id="add_smart_goal_modal" tabindex="-1" role="dialog" aria-labelledby="add_one_off_task_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title mb-0">Add SMART Goal</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <%= render "progress/smart_goals/mslp_category_chooser",
+            user: @tracker.user, date: @tracker.date.beginning_of_week %>
+      </div>
+    </div>
+  </div>
+</div>

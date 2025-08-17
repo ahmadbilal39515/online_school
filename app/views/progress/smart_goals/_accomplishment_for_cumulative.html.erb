@@ -1,0 +1,39 @@
+I got to
+
+<% if smart_goal.smart_method_swap_verb_unit_order %>
+  <%= f.input :value_achieved, required: false, as: :integer,
+      label: false,
+      wrapper_html: { class: "input-madlib number" },
+      input_html: {
+        value: number_with_precision(smart_goal.value_achieved, strip_insignificant_zeros: true),
+        min: 0,
+        data: {
+          action: "keyup->smart-goal#valueChange",
+          target: "smart-goal.achievedValue"
+        },
+        onKeyPress: "if(this.value.length>=4) return false;"
+      } %>
+  <%= smart_goal.smart_method_unit_of_measure.presence || "Unit" %>
+<% else %>
+  <%= smart_goal.smart_method_unit_of_measure.presence || "Unit" %>
+  <%= f.input :value_achieved, required: false, as: :integer,
+      label: false,
+      wrapper_html: { class: "input-madlib number" },
+      input_html: {
+        value: number_with_precision(smart_goal.value_achieved, strip_insignificant_zeros: true),
+        min: 0,
+        data: {
+          action: "keyup->smart-goal#valueChange",
+          target: "smart-goal.achievedValue"
+        },
+        onKeyPress: "if(this.value.length>=4) return false;"
+      } %>
+<% end %>
+
+(which means I
+<%= smart_goal.smart_method_verb_past_tense.presence || "got to" %>
+
+<span data-controller="pluralizer" data-action="change->pluralizer#nounChange" data-pluralizer-singular="<%= smart_goal.unit_of_measure %>" data-pluralizer-plural="<%= smart_goal.unit_of_measure_plural %>">
+  <span data-target="smart-goal.achievedDifferential pluralizer.number">0</span>
+  <span data-target="pluralizer.word">unit</span>).
+</span>

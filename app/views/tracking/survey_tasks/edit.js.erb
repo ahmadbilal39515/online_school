@@ -1,0 +1,5 @@
+$(".remote-modal").remove();
+$("body").append("<%= j render 'tracking/survey_tasks/edit_modal', survey: @survey %>");
+$("#edit_survey_task_<%= @survey.id %>_modal").modal("show");
+$(document).trigger("chosen:reload");
+$(document).trigger("inputPills:reload");

@@ -1,0 +1,14 @@
+<div class="image-and-content-card mb-2">
+  <%= image_tag avatar_url(@badge_facade.user), class: "avatar card-img" %>
+  <div class="card-content">
+    <h1><%= @badge_facade.badge_name %></h1>
+    <p class="mt-0"> <%= @badge_facade.user_name %> </p>
+    <p class="mt-0">Badge category: <%= @badge_facade.badge_category_name %></p>
+    <p class="mt-0">
+      Status:
+      <span class="pill <%= @badge_facade.full_status %>">
+        <%= @badge_facade.full_status.humanize %>
+      </span>
+    </p>
+  </div>
+</div>

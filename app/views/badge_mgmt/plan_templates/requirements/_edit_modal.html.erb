@@ -1,0 +1,51 @@
+<div class="modal remote-modal fade" id="edit_modal_for_<%= dom_id(requirement) %>" tabindex="-1" role="dialog" aria-labelledby="add_requirement_modal_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title"><%= requirement.category_name %></h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h6>Remove Category</h6>
+
+        <p class="grey">
+          Removing this category from the template will remove all associated badge requirements from subscribed badge plans but will not remove any actual badges from those badge plans.
+        </p>
+
+        <p class="grey">
+          That is, any already-added badges in this category will remain as "Extra Badges" unless each <%= current_school.attendee_singular %> specifically removes them from their plan.
+        </p>
+
+        <% if requirement.subscribers.present? %>
+          <div class="info-bubble">
+            <p class="bold yellow">
+              These <%= current_school.attendee_plural %> will be affected:
+            </p>
+
+            <ul>
+              <% requirement.subscribers.each do |student| %>
+                <li><%= student.name %></li>
+              <% end %>
+            </ul>
+
+            <div class="avatar-group">
+              <% requirement.subscribers.each do |student| %>
+                <div class="avatar-wrapper sm">
+                  <%= image_tag avatar_url(student), class: "avatar sm",
+                      data: { toggle: "tooltip", placement: "top", title: student.first_name } %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <%= link_to "Remove Category",
+            school_studio_badge_mgmt_plan_template_requirement_path(current_school, current_studio, requirement.plan_template, requirement),
+            method: :delete,
+            class: "button button-danger sm mt-3" %>
+      </div>
+    </div>
+  </div>
+</div>

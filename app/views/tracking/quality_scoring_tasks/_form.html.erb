@@ -1,0 +1,7 @@
+<p class="grey">
+  This challenge can only be edited from within the Survey challenge.
+</p>
+
+<%= link_to "Go to Survey Challenge",
+    school_studio_tracking_challenge_path(current_school, current_studio, @challenge.challengeable.survey_task),
+    class: "button" %>

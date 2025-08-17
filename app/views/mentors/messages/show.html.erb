@@ -1,0 +1,56 @@
+<% if current_user.mentor? %>
+  <%= render "progress/layouts/nav", user: @message.sender %>
+<% end %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <div class="person">
+          <%= image_tag(avatar_url(@message.sender), class: "avatar card-img") %>
+          <p class="name"><%= @message.sender_first_name %></p>
+        </div>
+        <div class="card-content">
+          <h1> <%= @message.title %> </h1>
+
+          <div class="info-bits">
+            <div class="bit">
+              <div class="bit">
+                <div class="text">
+                  Sent
+                  <span class="local-time-wrapper"><%= local_time_ago @message.created_at %></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+    <div class="box-header-actions">
+      <%= link_to "Back to Messages Inbox", school_studio_mentors_user_mentor_path(current_school, current_studio, @message.sender, @message.recipient),
+          class: "button button-border" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <div class="trix-content">
+      <%= @message.content.html_safe %>
+    </div>
+
+    <% if (can? :read_mentor_notes, @message) && @message.mentor_notes.present? %>
+      <h2 class="subtitle with-separator">
+        <span data-toggle="tooltip" data-placement="top" title="Mentor Notes cannot be seen by <%= current_school.attendee_plural %>">
+          Mentor Notes
+          <div class="pill question ml">?</div>
+        </span>
+      </h2>
+      <div class="trix-content">
+        <%= @message.mentor_notes.html_safe %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="mt-4">
+  <%= render "comments/box", commentable: @message %>
+</div>

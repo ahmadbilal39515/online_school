@@ -1,0 +1,32 @@
+<div id="mentor_welcome_modal" class="modal remote-modal fade"
+     tabindex="-1" role="dialog" aria-labelledby="mentor_welcome_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header justify-content-center center">
+        <h3 class="mb-0">
+          👋 <br> Welcome to <%= possessive current_user.mentees.first.first_name %> <span class="nowrap">Journey Tracker</span>
+        </h3>
+        <button type="button" class="close absolute" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body center">
+        <div>
+          <p class="semi-bold">
+            Thank you for signing up as <%= possessive current_user.mentees.first.first_name %> Mentor!
+          </p>
+
+          <p>
+            Here, you'll be able to explore
+            <%= possessive current_user.mentees.first.first_name %> work and
+            leave comments on any work submissions.
+          </p>
+
+          <p class="mb-0">
+            Feel free to come here any time and dig around as deeply as you'd like.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="date-navigator week-navigator">
+  <div class="box-nav arrow-navigator">
+    <%= link_to params.permit!.merge(date: dashboard.date.beginning_of_week - 1.week),
+        class: "prev box", id: "date-navigator-prev-week" do %>
+      <%= fa_icon("chevron-left") %>
+    <% end %>
+    <div id="weekpicker-with-go" class="picker box">
+      <%= dashboard.weekdays.first.strftime("%b %e") %> to
+      <%= dashboard.weekdays.last.strftime("%b %e, %Y") %>
+    </div>
+    <%= link_to params.permit!.merge(date: dashboard.date.beginning_of_week + 1.week),
+        class: "next box", id: "date-navigator-next-week" do %>
+      <%= fa_icon("chevron-right") %>
+    <% end %>
+  </div>
+
+  <% unless local_assigns[:no_weekdays].present? %>
+    <div class="weekday-picker box-nav">
+      <% dashboard.weekdays.each do |day| %>
+        <%= link_to day.strftime("%A"),
+            school_studio_progress_user_tracker_daily_path(current_school, current_studio, dashboard.user, date: day),
+            class: "day box #{'active' if url_include?('tracker') && day == dashboard.date}" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,3 @@
+$(".studio_enrollments").find(".blank_slate").remove();
+$(".studio_enrollments").append("<%= j render @studio_enrollment %>");
+$("form.new_studio_enrollment").replaceWith("<%= j render 'admin/studio_enrollments/new_form', user: @studio_enrollment.user %>");

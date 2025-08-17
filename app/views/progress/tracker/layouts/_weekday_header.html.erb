@@ -1,0 +1,10 @@
+<th scope="col" class="weekday-header day-col <%= 'clickable' if local_assigns[:user] %> <%= 'active' if today?(weekday.day, @tracker.date) %>" style="width: calc(100%/<%= @tracker.weekdays.size %>)"
+    data-toggle="<%= 'tooltip' unless local_assigns[:skip_points] || !current_studio.uses_challenge_points %>" data-container="body" data-placement="bottom" data-trigger="hover" data-flip="false" data-delay="300" title="<%= tracker_points_for_weekday(weekday) %>">
+  <% if local_assigns[:user] %>
+    <a href="<%= school_studio_progress_user_tracker_daily_path(current_school, current_studio, user, date: weekday) %>" class="absolute-link"></a>
+  <% end %>
+  <div class="content">
+    <div class="day-of-week"><%= weekday.strftime("%A") %></div>
+    <div class="date"><%= weekday.strftime("%e") %></div>
+  </div>
+</th>

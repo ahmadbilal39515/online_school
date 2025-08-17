@@ -1,0 +1,51 @@
+<article id="<%= dom_id milestone %>" class="milestone <%= progress_to_sentence(@badge_facade.progress.for_milestone(milestone)) %>" data-target="badges.milestone">
+  <div class="milestone-header align-items-start">
+    <div class="main align-items-start">
+      <% if milestone.image.attached? %>
+        <%= image_tag milestone.image.variant(resize: "150x150^", gravity: "center", auto_orient: true),
+            class: "milestone-img mr-3" %>
+      <% end %>
+      <div class="content">
+        <h2><%= milestone.name %></h2>
+        <% if milestone.description.present? %>
+          <div class="description"> <%= milestone.description %> </div>
+        <% end %>
+        <% if milestone.active_badge_tasks.present? %>
+          <a class="challenges-trigger" data-toggle="collapse" href="#<%= dom_id milestone %>_challenges" role="button" aria-expanded="<%= is_milestone_expanded?(@badge_facade, milestone) ? 'true' : 'false' %>" aria-controls="<%= dom_id milestone %>_challenges">
+            <i data-feather="chevron-down" stroke-width="3" class="mr-1"></i>
+            <div>
+              <span class="challenges-trigger--number">
+                <%= milestone.active_badge_tasks.size %> 
+              </span>
+              <%= "challenge".pluralize(milestone.active_badge_tasks.size) %>
+            </div>
+          </a>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="secondary">
+      <% if @badge_facade && milestone.active_badge_tasks.present? %>
+        <a class="no-effects" data-toggle="collapse" href="#<%= dom_id milestone %>_challenges" role="button" aria-expanded="<%= is_milestone_expanded?(@badge_facade, milestone) ? 'true' : 'false' %>" aria-controls="<%= dom_id milestone %>_challenges">
+          <%= render "progress/layouts/progress_circle",
+              progress: @badge_facade.progress.for_milestone(milestone),
+              tooltip_title: "#{ @badge_facade.progress.milestone_numerator(milestone) } out of #{ @badge_facade.progress.milestone_denominator(milestone) } #{ @badge_facade.progress.type == 'challenges' ? 'required challenges completed' : 'target points earned for required challenges' }",
+              clickable: true %>
+        </a>
+      <% end %>
+    </div>
+  </div> <!-- end milestone-header -->
+  <div class="collapse <%= 'show' if is_milestone_expanded?(@badge_facade, milestone)  %>" id="<%= dom_id milestone %>_challenges">
+    <div class="badge_tasks">
+    <% milestone.visible_learner_challenges_for(current_school).each do |challengeable| %>
+      <% if challengeable.is_a?(BadgeTask) %>
+        <%= render "progress/badge_tasks/badge_task", badge_task: challengeable %>
+      <% elsif challengeable.is_a?(Launch) %>
+        <%= render "progress/launches/launch", launch: challengeable %>
+      <% elsif challengeable.is_a?(Close) %>
+        <%= render "progress/closes/close", close: challengeable %>
+      <% end %>
+    <% end %>
+    </div>
+  </div>
+</article>

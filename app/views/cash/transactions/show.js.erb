@@ -1,0 +1,3 @@
+$(".remote-modal").remove();
+$("body").append("<%= j render 'cash/transactions/transaction_modal', transaction: @transaction %>");
+$("#<%= dom_id @transaction %>_modal").modal("show");

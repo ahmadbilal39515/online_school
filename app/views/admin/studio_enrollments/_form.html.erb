@@ -1,0 +1,25 @@
+<%= simple_form_for [current_school, current_studio, :admin, studio_enrollment.user, studio_enrollment],
+    remote: true do |f| %>
+  <div class="title mb-1">
+    <%= studio_enrollment.studio_name %>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <%= f.input :start_date, as: :string,
+          placeholder: "Select date", label: "Start date",
+          input_html: { class: "datepicker", autocomplete: :off,
+            value: formatted_date(studio_enrollment.start_date) } %>
+    </div>
+    <div class="col-md-6">
+      <%= f.input :end_date, as: :string,
+          placeholder: "Select date", label: "End date",
+          input_html: { class: "datepicker", autocomplete: :off,
+            value: formatted_date(studio_enrollment.end_date) } %>
+    </div>
+  </div>
+
+  <div class="form-actions left no-padding">
+    <%= f.submit "Save", class: "button" %>
+  </div>
+<% end %>

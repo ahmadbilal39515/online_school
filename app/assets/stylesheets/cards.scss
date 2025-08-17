@@ -1,0 +1,31 @@
+.card-summary {
+  display: flex;
+  align-items: center;
+
+  .card-content {
+    width: 100%;
+    
+    h1, h2 {
+      font-size: 2rem;
+      font-weight: bold;
+
+      @media(max-width: 991px) {
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  &.space-bottom {
+    margin-bottom: 2rem;
+  }
+
+  @media(max-width: 991px) {
+    .content {
+      padding: 0;
+    }
+
+    .person-wrapper {
+      margin: 0 1rem 0 0;
+    }
+  }
+}

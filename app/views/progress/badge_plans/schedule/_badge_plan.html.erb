@@ -1,0 +1,113 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <% badge_plan.school_years.each_with_index do |year, index| %>
+        <th>
+          <% if year.persisted? %>
+            <%= link_to [current_school, current_studio, :progress, badge_plan.user, :badge_plan, year] do %>
+              Year <%= index + 1 %>
+            <% end %>
+          <% else %>
+            Year <%= index + 1 %>
+          <% end %>
+          <div class="badge-plan-sessions-wrapper">
+            <% year.sessions.each_with_index do |session, index| %>
+              <div class="session-badge-assignments">
+                <div class="badge-plan-box box-grey"
+                  data-placement="top" data-html="true"
+                  role="button" data-toggle="popover" data-trigger="hover"
+                  title="Session <%= index + 1 %>"
+                  data-content="<%= session.dates_to_s %>">
+                  S<%= index + 1 %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </th>
+      <% end %>
+      <% if badge_plan.unscheduled_assignments.present? %>
+        <th class="buffer-cell">Unscheduled</th>
+      <% end %>
+      <th class="compact-cell"> <span class="vertical-writing">Earned</span> </th>
+      <th class="compact-cell"> <span class="vertical-writing">Goal</span> </th>
+      <th class="compact-cell"> <span class="vertical-writing">Needed Minimum</span> </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% badge_plan.categories_visible_for(current_user).alphabetically.each do |category| %>
+      <tr>
+        <th class="compact-cell" scope="row" data-category-id="<%= category.id %>"> <%= category.name %> </th>
+        <% badge_plan.school_years.each_with_index do |year, index| %>
+          <th>
+            <div class="badge-plan-sessions-wrapper">
+              <% year.sessions.each_with_index do |session, index| %>
+                <div class="session-badge-assignments">
+                  <% if badge_plan.assignments_for(category, session).present? %>
+                    <%= render partial: 'progress/badge_assignments/badge_assignment',
+                        collection: badge_plan.assignments_for(category, session), as: :badge_assignment %>
+                  <% else %>
+                    <div class="badge-plan-box divider"></div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </th>
+        <% end %>
+
+        <% if badge_plan.unscheduled_assignments.present? %>
+          <th class="buffer-cell">
+            <div class="assignments-wrapper wrap">
+              <%= render partial: 'progress/badge_assignments/badge_assignment',
+                  collection: badge_plan.unscheduled_for_category(category),
+                  as: :badge_assignment %>
+            </div>
+          </th>
+        <% end %>
+
+        <th class="compact-cell">
+          <%= badge_plan.assignments_for_category(category).earned.size %>
+        </th>
+        <th class="compact-cell">
+          <%= badge_plan.assignments_for_category(category).size %>
+        </th>
+        <th class="compact-cell">
+          <%= badge_plan.requirements_for_category(category).size %>
+        </th>
+      </tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>
+        <!-- Category Name -->
+      </th>
+      <% badge_plan.school_years.each_with_index do |year, index| %>
+        <th>
+          Earned
+          <%= badge_plan.assignments_for_year(year).earned.size %>
+          /
+          Planned
+          <%= badge_plan.assignments_for_year(year).size %>
+        </th>
+      <% end %>
+
+      <% if badge_plan.unscheduled_assignments.present? %>
+        <th class="buffer-cell">
+          <%= badge_plan.unscheduled_assignments.size %>
+        </th>
+      <% end %>
+
+      <th>
+        <%= badge_plan.assignments.active.earned.size %>
+      </th>
+      <th>
+        <%= badge_plan.assignments.active.size %>
+      </th>
+      <th>
+        <%= badge_plan.requirement_total %>
+      </th>
+    </tr>
+  </tfoot>
+</table>

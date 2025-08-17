@@ -1,0 +1,21 @@
+<div id="<%= dom_id appeal %>_modal" class="modal remote-modal fade appeal-modal"
+     tabindex="-1" role="dialog" aria-labelledby="<%= dom_id appeal %>_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body center">
+        <div>
+          <h5 class="grey">Transaction</h5>
+          <%= render "cash/transactions/transaction", transaction: appeal.cash_transaction, with_comment: true %>
+        </div>
+      </div>
+
+      <div class="modal-footer justify-content-center center">
+        <%= render "cash/appeals/appeal", appeal: appeal %>
+      </div>
+
+      <% if can? :review, appeal %>
+        <%= render "cash/appeals/review", appeal: appeal %>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,3 @@
+$("#new_smart_goal").replaceWith("<%= j render 'progress/smart_goals/smart_goal', smart_goal: @smart_goal %>");
+$("#smart_goal_category_chooser").removeClass("hidden");
+$(document).trigger("js-items:reload");

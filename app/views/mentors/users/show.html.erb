@@ -1,0 +1,36 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <div class="person">
+          <%= image_tag avatar_url(@user), class: "avatar card-img" %>
+          <p class="name"><%= @user.first_name %></p>
+        </div>
+        <div class="card-content">
+          <h1>Mentorships</h1>
+
+          <p>
+            Click on a mentor to see more details.
+          </p>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+
+    <div class="box-header-actions">
+      <% unless current_user_scope? %>
+        <%= link_to "Back", [current_school, current_studio, :mentors, :users],
+            class: "button button-border" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if @user.mentorships_as_mentee.by_studio(current_studio).present? %>
+      <div class="ui-resource-cards">
+        <%= render @user.mentorships_as_mentee.by_studio(current_studio) %>
+      </div>
+    <% else %>
+      <p class="grey blank_slate mb-0">No mentors yet...</p>
+    <% end %>
+  </div>
+</div>

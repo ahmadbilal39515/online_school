@@ -1,0 +1,11 @@
+<div class="ui-resource-card clickable" data-toggle="modal" data-target="#<%= dom_id mentorship %>_modal">
+  <%= image_tag avatar_url(mentorship.mentor), class: "avatar" %>
+
+  <div class="resource-info">
+    <div class="name">
+      <%= mentorship.mentor_name %>
+    </div>
+  </div>
+</div>
+
+<%= render "mentors/mentorships/modal", mentorship: mentorship %>

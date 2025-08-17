@@ -1,0 +1,11 @@
+<%= simple_form_for :comment, url: school_studio_comment_path(current_school, current_studio, 0), 
+    method: :get, remote: true do |f| %>
+  <%= f.input :commentable_type,
+    as: :hidden, input_html: { value: comment.commentable_type } %>
+  <%= f.input :commentable_id,
+              as: :hidden, input_html: { value: comment.commentable_id } %>
+  <%= f.input :host_id,
+              as: :hidden, input_html: { value: comment.host_id } %>
+
+  <%= f.button :submit, "Get Comments", class: "hidden" %>
+<% end %>

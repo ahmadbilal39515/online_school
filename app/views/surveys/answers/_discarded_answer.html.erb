@@ -1,0 +1,14 @@
+<div id="<%= dom_id answer %>" class="survey-answer post">
+  <div class="survey-rating <%= answer.rating_mood %>">
+    <%= answer.rating.presence || '<i data-feather="check" stroke-width="3"></i>'.html_safe %>
+  </div>
+  <div class="content">
+    <%= answer.comment %>
+
+    <p class="info-bubble mt-1 mb-0">
+      This answer was written by <%= answer.reviewer_name %> for <%= answer.reviewee_name %>.
+      <br>
+      Now that it has been <span class="semi-bold yellow">discarded</span>, it will be filtered out from the results and all subsequent steps.
+    </p>
+  </div>
+</div>

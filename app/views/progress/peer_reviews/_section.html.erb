@@ -1,0 +1,51 @@
+<div id="peer_reviews_section" class="box-body no-padding-x with-separator-top mt-4 js-peer-reviews-section">
+  <h4>
+    Peer Reviews
+    <% if reviewable.number_of_peer_approvals_required > 0 || reviewable.peer_approvals.present? %>
+      <span class="ml-2">
+        <%= render "progress/peer_reviews/pill", reviewable: reviewable, sm: true %>
+      </span>
+    <% end %>
+  </h4>
+
+  <% if reviewable.peer_reviews.newest.present? %>
+    <div class="peer_reviews">
+      <%= render partial: "progress/peer_reviews/peer_review",
+            collection: reviewable.peer_reviews.newest, as: :peer_review %>
+    </div>
+  <% else %>
+    <p class="grey mb-0"> 
+      No peer reviews yet... 
+
+      <% if reviewable.user == current_user && reviewable.not_ready_for_peer_review? %>
+        Once you submit this <%= reviewable.peer_reviewable_parent.class.name.downcase %>, peers will be able to review it.
+      <% end %>
+    </p>
+  <% end %>
+
+  <% if current_user.student? %>
+    <% if can? :create, reviewable.find_or_build_peer_review(current_user) %>
+      <p class="semi-bold mt-4"> Your Review </p>
+      <%= render "progress/peer_reviews/form", 
+          peer_review: reviewable.find_or_build_peer_review(current_user) %>
+    <% elsif reviewable.user != current_user %>
+      <p class="semi-bold mt-4"> Your Review </p>
+      <p class="grey mb-0"> You'll be able to add a review once <%= reviewable.user_first_name %> submits this <%= reviewable.peer_reviewable_parent.class.name.downcase %>. </p>
+    <% end %>
+  <% end %>
+
+  <% if reviewable.completed_by_me? || current_user.admin_role? %>
+    <p class="semi-bold mt-4"> Peers awaiting review for this <%= reviewable.peer_reviewable_parent.class.name.downcase %></p>
+    
+    <% if reviewable.peers_awaiting_review.present? %>
+      <div class="awaiting-review-cards">
+        <%= render partial: "progress/peer_reviews/awaiting_review_#{ reviewable.class.name.underscore }",
+                collection: reviewable.peers_awaiting_review, as: :reviewable %>
+      </div>
+    <% else %>
+      <p class="grey mb-0"> 
+        No peer awaiting for review...
+      </p>
+    <% end %>
+  <% end %>
+</div>

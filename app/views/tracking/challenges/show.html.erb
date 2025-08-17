@@ -1,0 +1,190 @@
+<%= render "tracking/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <div class="card-summary">
+        <div class="card-content">
+          <h1> <%= @challenge_facade.challengeable_name %> </h1>
+
+          <%= render "progress/challenges/defaults/challenge_navigation_buttons",
+              prev_challenge: @challenge_facade.prev_challenge,
+              prev_link: @challenge_facade.prev_challenge && school_studio_tracking_challenge_path(current_school, current_studio, @challenge_facade.prev_challenge),
+              next_challenge: @challenge_facade.next_challenge,
+              next_link: @challenge_facade.next_challenge && school_studio_tracking_challenge_path(current_school, current_studio, @challenge_facade.next_challenge) %>
+
+          <% if @challenge_facade.due_date.present? %>
+            <p>
+              <i data-feather="clock"></i>
+
+              <%= link_to school_studio_tracking_tracker_weekly_path(current_school, current_studio, date: @challenge_facade.due_date.to_date),
+                  class: "link" do %>
+                <span class="show-on-desktop">Due on <%= @challenge_facade.due_date.strftime("%A %b %e, %Y by %l:%M%P") %></span>
+                <span class="show-on-mobile"><%= @challenge_facade.due_date.strftime("%l:%M%P, %a %b %e") %></span>
+              <% end %>
+            </p>
+          <% end %>
+
+          <div class="info-bits">
+            <%= challenge_type_badge(@challenge_facade.challenge) %>
+
+            <% if @challenge_facade.challenge_quick_link.present? %>
+              <div class="bit">
+                <%= render "progress/challenges/defaults/quick_link_pill", challenge: @challenge_facade.challenge %>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.challenge_student_scheduled? %>
+              <div class="bit">
+                <span class="pill student-scheduled"> Self-scheduled </span>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.challenge_not_yet_scheduled? %>
+              <div class="bit">
+                <span class="pill not_yet_scheduled"> Not yet scheduled </span>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.challenge_optional? %>
+              <div class="bit">
+                <div class="pill optional"> Optional </div>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.challenge_draft? %>
+              <div class="bit">
+                <div class="pill draft">Draft</div>
+              </div>
+            <% end %>
+
+            <div class="bit">
+              <div class="pill <%= 'green' if @challenge_facade.submissions.present? %>">
+                <%= @challenge_facade.submissions.size %> Submitted
+              </div>
+            </div>
+
+            <% if current_studio.uses_challenge_points && @challenge_facade.challenge_can_have_points_claimed &&
+               (@challenge_facade.challengeable_points_target.presence || 0) > 0 %>
+              <div class="bit">
+                <div class="pill">
+                  <%= @challenge_facade.challengeable_points_target %>pts
+                </div>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.challenge_number_of_peer_approvals_required > 0 %>
+              <div class="bit">
+                <span class="pill peer-approvals"> <%= pluralize @challenge_facade.challenge_number_of_peer_approvals_required, "Peer approval" %> required </span>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.challenge_is_rateable %>
+              <div class="bit">
+                <%= render "ratings/pill", rateable: @challenge_facade.challenge %>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.challenge_guide_notes.present? %>
+              <div class="bit">
+                <span class="pill guide-notes">Guide Notes</span>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.badge %>
+              <div class="bit">
+                <i data-feather="award"></i>
+                <%= link_to @challenge_facade.badge_name,
+                    [current_school, current_studio, :badge_mgmt, @challenge_facade.badge],
+                    class: "link" %>
+              </div>
+            <% end %>
+
+            <% if @challenge_facade.challenge_category %>
+              <div class="bit">
+                <i data-feather="book"></i>
+                <%= @challenge_facade.challenge_category_name %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div> <!-- end card-summary -->
+    </div>
+
+    <div class="box-header-actions">
+      <% if @challenge_facade.challenge.editable? && !["Launch", "Close"].include?(@challenge_facade.type) %>
+        <%= link_to "Edit challenge",
+            edit_school_studio_tracking_challenge_path(current_school, current_studio, @challenge_facade.challenge),
+            class: "button button-border nowrap" %>
+      <% end %>
+
+      <% if @challenge_facade.type == "QualityScoringTask" %>
+        <%= link_to "Edit challenge",
+            edit_school_studio_tracking_challenge_path(current_school, current_studio, @challenge_facade.challenge.survey_task),
+            class: "button button-border nowrap" %>
+      <% end %>
+
+      <% if @challenge_facade.type == "SurveyTask" %>
+        <%= link_to "Go to Survey Dashboard",
+            school_studio_surveys_challenge_path(current_school, current_studio, @challenge_facade.challengeable),
+            class: "button button-border nowrap" %>
+      <% end %>
+      <% if ["Launch", "Close"].include?(@challenge_facade.type) %>
+        <%= link_to "Edit #{@challenge_facade.type}", 
+              edit_school_studio_tracking_challenge_path(current_school, current_studio, @challenge_facade.challenge),
+              class: "button button-border nowrap" %>
+      <% end %>
+      <%= link_to "Print", "#", onclick: "window.print();", class: "button button-border nowrap" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if @challenge_facade.challengeable_description.present? %>
+      <div class="description trix-content"> <%= @challenge_facade.challengeable_description.html_safe %> </div>
+    <% end %>
+
+    <% if current_studio.uses_challenge_points && 
+          @challenge_facade.challengeable_points_instructions.present? %>
+      <h2 class="subtitle with-separator"> <span>Points Instructions</span> </h2>
+      <div class="trix-content">
+        <%= @challenge_facade.challengeable_points_instructions.html_safe %>
+      </div>
+    <% end %>
+
+    <% if @challenge_facade.challenge_guide_notes.present? %>
+      <h2 class="subtitle with-separator"> <span>Guide Notes</span> </h2>
+      <div class="trix-content">
+        <%= @challenge_facade.challenge_guide_notes.html_safe %>
+      </div>
+    <% end %>
+
+    <% if @challenge_facade.challenge_mentor_notes.present? %>
+    <h2 class="subtitle with-separator">
+      <span data-toggle="tooltip" data-placement="top" title="Mentor Notes cannot be seen by <%= current_school.attendee_plural %>">
+        Mentor Notes
+        <div class="pill question ml">?</div>
+      </span>
+    </h2>
+      <div class="trix-content">
+        <%= @challenge_facade.challenge_mentor_notes.html_safe %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @challenge_facade.submissions.present? %>
+    <div class="box-body with-separator-top">
+      <h4><%= current_studio.attendee_singular %> Submissions</h4>
+
+      <div class="posts first-child-separator">
+        <%= render @challenge_facade.submissions %>
+      </div>
+    </div>
+
+    <% if @challenge_facade.students_without_submissions.present? %>
+      <div class="box-footer with-separator-top">
+        <%= render "students_without_submissions",
+            students_without_submissions: @challenge_facade.students_without_submissions %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,28 @@
+<%= simple_form_for :quality_scores, url: school_studio_surveys_challenge_quality_scores_path(current_school, current_studio, quality_scoring_task) do |f| %>
+  <% quality_scoring_task.quality_scores_by(user).each_with_index do |quality_score, index| %>
+    <%= simple_fields_for "quality_score[#{ index }]", quality_score do |q| %>
+      <div data-controller="quality-scores" class="post survey-answer survey-answer-quality-scoring">
+        <div class="quality-score-input">
+          <%= q.input :score, label: false, required: true,
+              input_html: {
+                min: -3,
+                max: 3,
+                data: {
+                  target: "quality-scores.scoreInput",
+                  action: "quality-scores#changeInputColor"
+                  }
+                } %>
+          <label>Your Score</label>
+        </div>
+        <div class="survey-rating <%= quality_score.rating_mood %>">
+          <%= quality_score.rating.presence || '<i data-feather="check" stroke-width="3"></i>'.html_safe %>
+        </div>
+        <div class="survey-comment">
+          <%= quality_score.comment %>
+        </div>
+        <%= q.input :survey_question_submission_id, as: :hidden, input_html: { value: quality_score.survey_question_submission_id } %>
+      </div>
+    <% end %>
+  <% end %>
+  <%= f.button :submit, "Submit Quality Scores", class: "button" %>
+<% end %>

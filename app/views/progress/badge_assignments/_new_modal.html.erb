@@ -1,0 +1,25 @@
+<div class="modal fade" id="add_badge_assignment_modal" tabindex="-1" role="dialog" aria-labelledby="add_badge_assignment_modal_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="content">
+          <h4 class="modal-title mb-2">Add badge</h4>
+          <p class"grey">
+            This action will add a net new badge above and beyond your badge plan requirements.
+          </p>
+          <p class"grey">
+            If you want to assign a badge to an existing placeholder,
+            cancel this and click on the placeholder you would like to fill.
+          </p>
+        </div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <%= render "progress/badge_assignments/new_form", assignment: badge_plan.assignments.build,
+            extra: true %>
+      </div>
+    </div>
+  </div>
+</div>

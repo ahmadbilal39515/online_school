@@ -1,0 +1,38 @@
+<%= simple_form_for [current_school, current_studio, :progress, assignment.user, assignment] do |f| %>
+  <% if assignment.new_record? %>
+    <div data-controller="dynamic-select">
+      <%= f.association :placeholder_category, label: "Category",
+          collection: assignment.available_badges.map(&:category).uniq,
+          include_blank: false,
+          input_html: { data: { target: "dynamic-select.parent", action: "change->dynamic-select#update" } } %>
+
+      <%= f.input :badge_id, as: :grouped_select,
+          label: "Select a badge",
+          include_blank: true, prompt: "Placeholder",
+          collection: assignment.available_badges.group_by(&:category_id),
+          group_method: :last,
+          group_label_method: :first,
+          label_method: :name,
+          input_html: { data: { target: "dynamic-select.child" } } %>
+    </div>
+  <% end %>
+
+  <% if local_assigns[:extra] %>
+    <%= f.input :plan_template_level_id, as: :hidden,
+        input_html: { value: nil } %>
+  <% end %>
+
+  <% if current_studio.uses_time_based_badge_plans && assignment.badge_plan_setup_for_time_based? %>
+    <%= f.input :session_id, as: :grouped_select,
+        label: "Session", prompt: "Unscheduled",
+        collection: assignment.badge_plan_school_years,
+        group_method: :sessions,
+        group_label_method: :dates_to_s,
+        label_method: :name_and_dates %>
+  <% end %>
+
+  <div class="form-actions">
+    <button type="button" class="button button-border" data-dismiss="modal">Cancel</button>
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} badge", class: "button" %>
+  </div>
+<% end %>

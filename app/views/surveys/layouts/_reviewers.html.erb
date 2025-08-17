@@ -1,0 +1,41 @@
+<div id="reviewers_chart" class="chart-wrapper" style="height: <%= chart_height_based_on_size(survey_task.all_potential_reviewers.size) %>;"></div>
+
+<script type="text/javascript">
+  Highcharts.chart('reviewers_chart', {
+    colors: ['#f5784f', '#27ae60'],
+    chart: {
+        type: 'bar'
+    },
+    title: {
+        text: null
+    },
+    xAxis: {
+        categories: <%= raw survey_task.all_potential_reviewers.map(&:name) %>
+    },
+    yAxis: {
+        min: 0,
+        title: {
+            text: 'Reviews written'
+        }
+    },
+    legend: {
+      reversed: true,
+      verticalAlign: 'top',
+    },
+    plotOptions: {
+        series: {
+            stacking: 'normal'
+        }
+    },
+    credits: {
+        enabled: false
+    },
+    series: [{
+        name: 'Written but not submitted',
+        data: <%= raw survey_task.all_potential_reviewers.map { |user| survey_task.reviews_pending_written_by(user).size } %>
+    }, {
+        name: 'Submitted',
+        data: <%= raw survey_task.all_potential_reviewers.map { |user| survey_task.reviews_accepted_written_by(user).size } %>
+    }]
+  });
+</script>

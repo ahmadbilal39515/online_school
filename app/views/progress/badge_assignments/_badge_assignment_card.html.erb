@@ -1,0 +1,16 @@
+<div id="<%= dom_id badge_assignment %>"
+  class="badge-assignment-card <%= badge_assignment.full_status %> <%= 'extra' if badge_assignment.is_extra? %> <%= 'clickable' if badge_assignment.badge_id %>">
+  <h2><%= badge_assignment.badge_name.presence || "Placeholder" %></h2>
+
+  <div class="icon-bubble <%= badge_assignment.full_status %>">
+    <%= render "progress/badge_assignments/progress_percentage",
+        badge_assignment: badge_assignment %>
+
+    <%= badge_assignment_icon(badge_assignment.full_status) %>
+  </div>
+
+  <% if badge_assignment.badge_id %>
+    <%= link_to school_studio_progress_user_badge_path(current_school, current_studio, badge_assignment.user, badge_assignment.badge),
+        class: "absolute-link" do %> <% end %>
+  <% end %>
+</div>

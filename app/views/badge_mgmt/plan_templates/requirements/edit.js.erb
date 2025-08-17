@@ -1,0 +1,3 @@
+$(".remote-modal").remove();
+$("body").append("<%= j render 'badge_mgmt/plan_templates/requirements/edit_modal', requirement: @requirement %>");
+$("#edit_modal_for_<%= dom_id @requirement %>").modal("show");

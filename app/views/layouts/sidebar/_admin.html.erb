@@ -1,0 +1,63 @@
+<% if current_studio %>
+  <%= link_to [current_school, current_studio || NoStudio.new, :directories, :studio],
+      class: "sidebar-box #{ 'active' if url_include?('directories') || ( url_include?('progress') && url_include?('dashboards') ) || ( url_include?('progress') && url_include?('users') ) }" do %>
+    <i data-feather="share-2"></i>
+    <h2>Fellow Travelers</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio %>
+  <%= link_to [current_school, active_studio || NoStudio.new, :tracking, :tracker, :weekly],
+      class: "sidebar-box #{ 'active' if namespaced?('tracking') || ( namespaced?('progress') && ( url_include?('tracker') || url_include?('reports') ) ) }" do %>
+    <i data-feather="calendar"></i>
+    <h2>Weekly Tracking</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_badges %>
+  <%= link_to [current_school, current_studio, :badge_mgmt, :badges],
+      class: "sidebar-box #{ 'active' if namespaced?('badge_mgmt') || url_include?('badge_plans') }" do %>
+    <i data-feather="award"></i>
+    <h2>Badges</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_eagle_bucks %>
+  <%= link_to [current_school, current_studio, :cash, :studio],
+      class: "sidebar-box #{ 'active' if namespaced?('cash') } #{ 'disabled' unless active_studio.present? }" do %>
+    <i data-feather="dollar-sign"></i>
+    <h2><%= cash_currency_name %></h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_post_board %>
+  <%= link_to [current_school, current_studio, current_studio.post_board],
+      class: "sidebar-box #{ 'active' if url_include?('posts') || url_include?('post_boards') } #{ 'disabled' unless active_studio.present? }" do %>
+    <i data-feather="message-square"></i>
+    <h2>Bulletin Board</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_360_surveys %>
+  <%= link_to [current_school, current_studio, :surveys, :challenges],
+      class: "sidebar-box #{ 'active' if url_include?('surveys') }" do %>
+    <i data-feather="aperture"></i>
+    <h2>360 Surveys</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio && current_studio.uses_mentors_module %>
+  <%= link_to [current_school, current_studio, :mentors, :users],
+      class: "sidebar-box #{ 'active' if url_include?('mentors') } #{ 'disabled' unless active_studio.present? }" do %>
+    <i data-feather="users"></i>
+    <h2>Mentors</h2>
+  <% end %>
+<% end %>
+
+<% if current_studio %>
+  <%= link_to school_studio_admin_users_path(current_school, current_studio),
+      class: "sidebar-box #{ 'active' if namespaced?('admin') }" do %>
+    <i data-feather="settings"></i>
+    <h2>Settings & Accounts</h2>
+  <% end %>
+<% end %>

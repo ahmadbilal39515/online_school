@@ -1,0 +1,34 @@
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>My Mentors</h2>
+      <p>
+        Mentors can view your Weekly Tracker and leave comments on your work.
+        Click on a mentor to see more details.
+      </p>
+    </div>
+    <div class="box-header-actions">
+    <%= link_to "Add Mentor",
+        [:new, current_school, current_studio, :mentors, :mentorship],
+        class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <% if @user.mentorships_as_mentee.present? %>
+      <div class="ui-resource-cards">
+        <%= render @user.mentorships_as_mentee %>
+      </div>
+    <% else %>
+      <p class="grey blank_slate mb-0">No mentors yet...</p>
+    <% end %>
+  </div>
+</div>
+
+<% if params[:show_mentorship_modal] %>
+  <script type="text/javascript">
+    $(document).on("turbolinks:load", function() {
+      $("#mentorship_<%= params[:show_mentorship_modal] %>_modal").modal("show");
+    });
+  </script>
+<% end %>

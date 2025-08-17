@@ -1,0 +1,23 @@
+<div class="notification <%= 'unclicked' if notification.clicked_at.nil? %>" data-notification-id="<%= notification.id %>">
+  <%= image_tag avatar_url(notification.triggerer), class: "avatar md" %>
+
+  <div class="notification-body">
+    <%= yield %>
+
+    <span class="timestamp">
+      <% if Time.now.year == notification.created_at.year %>
+        <%= notification.created_at.strftime("%b %e") %>
+      <% else %>
+        <%= notification.created_at.strftime("%b %e, %Y") %>
+      <% end %>
+
+      <span class="separator-dot"></span>
+
+      <%= notification.created_at.strftime("%l:%M%P") %>
+    </span>
+  </div>
+
+  <% if notification.notifiable_path %>
+    <%= link_to notification.notifiable_path, class: "absolute-link" do %><% end %>
+  <% end %>
+</div>

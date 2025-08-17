@@ -1,0 +1,3 @@
+$(".remote-modal").remove();
+$("body").append("<%= j render 'surveys/answers/discard_modal', answer: @answer %>");
+$("#<%= dom_id @answer %>_discard_modal").modal("show");

@@ -1,0 +1,15 @@
+<% if @badge_facade.submission.persisted? %>
+  <div class="box-body no-padding-x with-separator-top mt-4">
+    <h4> <%= current_studio.attendee_singular %> Submission </h4>
+    <%= render @badge_facade.submission %>
+  </div>
+<% else %>
+  <% if can? :create, @badge_facade.submission %>
+    <div class="box-body no-padding-x with-separator-top mt-4">
+      <h4> My Submission </h4>
+      <div id="new_badge_submission">
+        <%= render "progress/badge_submissions/form", badge_submission: @badge_facade.submission %>
+      </div>
+    </div>
+  <% end %>
+<% end %>

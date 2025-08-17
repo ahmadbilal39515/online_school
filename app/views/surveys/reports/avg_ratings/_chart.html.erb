@@ -1,0 +1,59 @@
+<div class="chart-wrapper big"><div id="chart" data-target="reports.chart"></div></div>
+
+<script type="text/javascript">
+
+Highcharts.chart('chart', {
+  colors: ['#4D43C1'],
+  chart: {
+      type: 'column'
+  },
+  title: {
+      text: "<%= @report.survey_name %>"
+  },
+  xAxis: {
+      categories: <%= raw(@report.all_potential_reviewees.map(&:name)) %>,
+      labels: {
+        step: 1,
+        rotation: 270
+      }
+  },
+  yAxis: {
+      title: {
+          text: null
+      },
+      labels: {
+          formatter: function () {
+              return this.value;
+          }
+      }
+  },
+
+  plotOptions: {
+      series: {
+          stacking: 'normal'
+      }
+  },
+
+  tooltip: {
+      formatter: function () {
+          return '<b>' + this.series.name + ', ' + this.point.category + '</b><br/>' +
+              'Avg Rating: ' + Highcharts.numberFormat(this.point.y, 1) + '</b><br/>' +
+              '# of Answers Received: ' + this.point.answer_size;
+      }
+  },
+  series: [{
+      name: 'Average Rating',
+      data: <%= raw(@report.avg_rating_per_potential_reviewee.to_json) %>
+  }],
+  credits: {
+      enabled: false
+  },
+  exporting: {
+    buttons: {
+      contextButton: {
+        menuItems: Highcharts.getOptions().exporting.buttons.contextButton.menuItems.filter(item => item !== 'openInCloud')
+      }
+    }
+  }
+});
+</script>

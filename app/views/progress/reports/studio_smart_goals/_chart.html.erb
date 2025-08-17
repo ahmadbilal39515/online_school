@@ -1,0 +1,59 @@
+<div class="chart-wrapper big"><div id="chart" data-target="reports.chart"></div></div>
+
+<script type="text/javascript">
+
+Highcharts.chart('chart', {
+  colors: ['#27ae60'],
+  chart: {
+      type: 'bullet'
+  },
+  title: {
+      text: "<%= @report.smart_method_name %>, <%= @report.start_date.strftime('%A, %b %e, %Y') %> to <%= @report.end_date.strftime('%A, %b %e, %Y') %>"
+  },
+  xAxis: {
+      categories: <%= raw(@report.students.map(&:name)) %>,
+      labels: {
+        step: 1,
+        rotation: 270
+      }
+  },
+  yAxis: {
+      title: {
+          text: null
+      },
+      labels: {
+          formatter: function () {
+              return this.value;
+          }
+      }
+  },
+
+  plotOptions: {
+      series: {
+          stacking: 'normal',
+          targetOptions: {
+                color: '#e74c3c'
+            }
+      }
+  },
+
+  tooltip: {
+      headerFormat: '<b>{point.x}</b><br/>',
+      pointFormat: '<b>Goal Units:</b> {point.goal_units} {series.name}<br/>  <b>Goal Points:</b> {point.goal_points} Points<br/>  <b>Earned Units:</b> {point.y} {series.name}<br/>  <b>Earned Points:</b> {point.earned_points} Points<br/>'
+  },
+  series: [{
+      name: '<%= (@report.smart_method_unit_of_measure_plural.presence || @report.smart_method_unit_of_measure).humanize %>',
+      data: <%= raw(@report.smart_goal_per_eagle.to_json) %>
+  }],
+  credits: {
+      enabled: false
+  },
+  exporting: {
+    buttons: {
+      contextButton: {
+        menuItems: Highcharts.getOptions().exporting.buttons.contextButton.menuItems.filter(item => item !== 'openInCloud')
+      }
+    }
+  }
+});
+</script>

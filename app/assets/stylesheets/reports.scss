@@ -1,0 +1,29 @@
+.chart-wrapper {
+  min-height: 300px;
+}
+
+.chart-wrapper.big {
+  overflow: auto;
+  height: 100%;
+  width: 100%;
+
+  #chart {
+    height: 800px;
+    width: 100%;
+
+    @media(max-width: 991px) {
+      height: 500px;
+    }
+  }
+}
+
+.chart-wrapper.small {
+  position: relative;
+  height: 300px;
+}
+
+.chart-wrapper.blank_slate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

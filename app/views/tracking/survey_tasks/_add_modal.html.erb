@@ -1,0 +1,16 @@
+<div class="modal wide fade" id="add_survey_task_modal" tabindex="-1" role="dialog" aria-labelledby="add_survey_task_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h5>Add 360 Survey</h5>
+        <%= render "tracking/survey_tasks/form",
+            challengeable: SurveyTask.new,
+            form_namespace: "new_survey_task",
+            modal: true %>
+      </div>
+    </div>
+  </div>
+</div>

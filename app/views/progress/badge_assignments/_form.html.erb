@@ -1,0 +1,22 @@
+<%= simple_form_for [current_school, current_studio, :progress, assignment.user, assignment] do |f| %>
+  <% if assignment.persisted? && assignment.is_placeholder? %>
+    <%= f.association :badge, include_blank: false,
+        collection: assignment.available_badges_for_category(category, assignment.badge),
+        label_method: :name,
+        label: "Select a badge", prompt: "Placeholder" %>
+  <% end %>
+
+  <% if current_studio.uses_time_based_badge_plans %>
+    <%= f.input :session_id, as: :grouped_select,
+        label: "Session", prompt: "Unscheduled",
+        collection: assignment.badge_plan_school_years,
+        group_method: :sessions,
+        group_label_method: :dates_to_s,
+        label_method: :name_and_dates %>
+  <% end %>
+
+  <div class="form-actions">
+    <button type="button" class="button button-border" data-dismiss="modal">Cancel</button>
+    <%= f.button :submit, "#{f.object.new_record? ? 'Add' : 'Update'} badge", class: "button" %>
+  </div>
+<% end %>

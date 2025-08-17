@@ -1,0 +1,48 @@
+<div class="rating-summary">
+  <% if rateable.ratings.present? %>
+    <p class="mb-2 semi-bold center">
+      Average of <%= pluralize rateable.ratings.size, "rating" %>:
+    </p>
+    <div class="rating-summary-point">
+      <div class="score">
+        <span class="number mr"><%= number_with_precision(rateable.avg_rating, precision: 2, strip_insignificant_zeros: true) %></span>
+        <span class="stars">
+          <% rateable.avg_rating.round.times do %> <%= fa_icon "star", class: "yellow" %> <% end %>
+          <% (5 - rateable.avg_rating.round).times do %> <%= fa_icon "star", class: "icon-grey" %> <% end %>
+        </span>
+      </div>
+    </div>
+
+      <% rateable.ratings.each do |rating| %>
+        <hr class="mt-3 mb-3">
+
+        <div class="comment d-flex align-items-center">
+          <div class="person xs">
+            <%= image_tag avatar_url(rating.user), class: "avatar xs" %>
+            <p class="name"><%= rating.user_first_name %></p>
+          </div>
+
+          <div class="content w-100 left">
+            <% if rating.comment.present? %>
+              <div class="mb-1">
+                <%= rating.comment %>
+              </div>
+            <% end %>
+
+            <div class="rating-summary-point justify-content-start">
+              <div class="score left">
+                <span class="stars"></span>
+                  <% rating.overall.times do %> <%= fa_icon "star", class: "yellow" %> <% end %>
+                  <% (5 - rating.overall).times do %> <%= fa_icon "star", class: "icon-grey" %> <% end %>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+    <% end %>
+  <% else %>
+    <div class="p-1 center">
+      No ratings yet...
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,36 @@
+<%= render "directories/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h1><%= current_studio.name %></h1>
+      <p>
+        Click on
+        <%= indefinite_articlerize(current_school.attendee_singular) %>
+        to view their tracker.
+      </p>
+    </div>
+  </div>
+
+  <div class="box-body">
+    <div class="ui-resource-cards">
+      <% if @users.present? %>
+        <%= render partial: "directories/studios/user", collection: @users, as: :user %>
+      <% else %>
+        <p class="blank_slate grey mb-0">
+          No <%= current_school.attendee_plural %> have been added to this studio yet...
+        </p>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<% if current_user.admin_role? && should_see_studio_welcome_message? && current_studio.dynamic_intro_video %>
+  <% mark_studio_welcome_message_as_read %>
+  <%= render "studios/welcome_modal" %>
+  <script type="text/javascript">
+    $(document).on("turbolinks:load", function() {
+      $("#studio_welcome_modal").modal("show");
+    });
+  </script>
+<% end %>

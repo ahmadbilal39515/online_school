@@ -1,0 +1,41 @@
+<div id="reviewee_chart" class="chart-wrapper" style="height: <%= chart_height_based_on_size(survey_task.all_potential_reviewees.size) %>;"></div>
+
+<script type="text/javascript">
+  Highcharts.chart('reviewee_chart', {
+    colors: ['#f5784f', '#4D43C1'],
+    chart: {
+        type: 'bar'
+    },
+    title: {
+        text: null
+    },
+    xAxis: {
+        categories: <%= raw survey_task.all_potential_reviewees.map(&:name) %>
+    },
+    yAxis: {
+        min: 0,
+        title: {
+            text: 'Reviews received'
+        }
+    },
+    legend: {
+      reversed: true,
+      verticalAlign: 'top',
+    },
+    plotOptions: {
+        series: {
+            stacking: 'normal'
+        }
+    },
+    credits: {
+        enabled: false
+    },
+    series: [{
+        name: 'Written but not submitted',
+        data: <%= raw survey_task.all_potential_reviewees.map { |user| survey_task.reviews_pending_received_for(user).size } %>
+    }, {
+        name: 'Submitted',
+        data: <%= raw survey_task.all_potential_reviewees.map { |user| survey_task.reviews_accepted_received_for(user).size } %>
+    }]
+  });
+</script>

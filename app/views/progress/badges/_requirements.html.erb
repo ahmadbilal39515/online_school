@@ -1,0 +1,32 @@
+<h2 class="subtitle with-progress-circle mt-3" data-toggle="collapse" data-target="#collapse_<%= dom_id @badge_facade.badge %>_badge_requirements" aria-expanded="<%= are_requirements_expanded?(@badge_facade) ? 'true' : 'false' %>" aria-controls="collapse_<%= dom_id @badge_facade.badge %>_badge_requirements">
+  <span class="d-flex align-items-center">
+    Badge Requirements <i data-feather="chevron-down" stroke-width="3" class="ml-1"></i> 
+  </span>
+  
+  <%= render "progress/layouts/progress_circle",
+      progress: !@badge_facade.badge_assignment_in_progress? ? 100 : 0,
+      clickable: true %>
+</h2>
+
+<div class="collapse <%= 'show' if are_requirements_expanded?(@badge_facade) %>" id="collapse_<%= dom_id @badge_facade.badge %>_badge_requirements">
+  <div class="pl-4">
+    <div class="trix-content">
+      <%= @badge_facade.badge_requirements.html_safe %>
+    </div>
+
+    <% if @badge_facade.badge_can_have_submission_content %>
+      <%= render "progress/badges/submission" %>
+    <% end %>
+
+    <% if can? :submit_for_review, @badge_facade.badge_assignment %>
+      <div class="mt-4">
+        <%= simple_form_for @badge_facade.badge_assignment,
+            url: [current_school, current_studio, :progress, @badge_facade.user, @badge_facade.badge, :review],
+            method: :post do |f| %>
+
+          <%= f.submit "Submit Badge for Review", class: "button big" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="info-bits big vertical">
+  <div class="bit">
+    <span class="pill blue mr"><%= (survey.avg_rating_received_for(user).presence || 0).round(2) %></span>
+    My Avg Rating Received
+  </div>
+  <% if survey.has_quality_scoring %>
+    <div class="bit">
+      <span class="pill blue mr"><%= (survey.sum_quality_score_for(user).presence || 0).round(2) %></span>
+      My Sum Quality Score
+    </div>
+  <% end %>
+  <div class="bit">
+    <span class="pill blue mr"><%= survey.reviews_accepted_written_by(user).size %></span>
+    # Reviews Written
+  </div>
+  <div class="bit">
+    <span class="pill blue mr"><%= survey.distributable_reviews_for(user).size %></span>
+    # Reviews Received
+  </div>
+</div>

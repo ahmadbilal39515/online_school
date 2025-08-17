@@ -1,0 +1,18 @@
+<div id="new_rating_modal" class="modal remote-modal fade darker-modal"
+     tabindex="-1" role="dialog" aria-labelledby="new_rating_modal_label">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body center">
+        <h3 class="mb-4">
+          How would you rate this <%= local_assigns[:resource_name].presence || human_readable_rateable_type(rating) %>?
+        </h3>
+        <%= render "ratings/form", rating: rating %>
+        <% unless ["Launch", "Close"].include?(rating.submission.challenge.type) %>
+          <div class="mt-3"> 
+            <a href="#" class="grey small underline" data-dismiss="modal">Skip</a>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

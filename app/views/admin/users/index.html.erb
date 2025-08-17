@@ -1,0 +1,106 @@
+<%= render "admin/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2 class="mb-0">
+        Users
+      </h2>
+    </div>
+
+    <div class="box-header-actions">
+      <div class="dropdown show">
+        <a class="dropdown-toggle button button-border nowrap" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <% if params[:archived] == "true" %>
+            Archived
+          <% else %>
+            Active
+          <% end %>
+        </a>
+
+        <div class="dropdown-menu dropdown-menu-right">
+          <% if params[:archived] == "true" %>
+            <%= link_to "Active", school_studio_admin_users_path(current_school, current_studio, request.query_parameters.merge({ archived: "false"})), class: "dropdown-item" %>
+          <% else %>
+            <%= link_to "Archived", school_studio_admin_users_path(current_school, current_studio, request.query_parameters.merge({ archived: "true"})), class: "dropdown-item" %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="dropdown show">
+        <a class="dropdown-toggle button button-border nowrap" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <% if params[:context] == "school" %>
+            School-Wide
+          <% else %>
+            Current Studio
+          <% end %>
+        </a>
+
+        <div class="dropdown-menu dropdown-menu-right">
+          <% if params[:context] == "school" %>
+            <%= link_to "Current Studio", school_studio_admin_users_path(current_school, current_studio, request.query_parameters.merge({ context: "studio"})), class: "dropdown-item" %>
+          <% else %>
+            <%= link_to "School-Wide", school_studio_admin_users_path(current_school, current_studio, request.query_parameters.merge({ context: "school"})), class: "dropdown-item" %>
+          <% end %>
+        </div>
+      </div>
+
+      <% if can? :see_all_network, User %>
+        <%= link_to "View all network",
+            school_studio_admin_everyone_path(current_school, current_studio),
+            class: "button button-border" %>
+      <% end %>
+
+      <%= link_to "Add user", new_school_studio_admin_user_path(current_school, current_studio), class: "button" %>
+    </div>
+  </div>
+
+  <div class="box-table">
+    <table class="table backend-table" id="users-table">
+      <thead>
+        <tr>
+          <th>First name</th>
+          <th>Last name</th>
+          <th>User type</th>
+          <th>Primary Studio</th>
+          <th class="no-sort" data-filter="false">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="users-table-body">
+        <%= render partial: "user_row", collection: @users, as: :user %>
+      </tbody>
+    </table>
+
+    <!-- Loading spinner -->
+    <div id="loading-spinner" class="loading-spinner" style="display: none;">
+      <div class="spinner-content">
+        <div class="spinner"></div>
+        <p>Loading users...</p>
+      </div>
+    </div>
+
+    <div class="pager">
+      <div class="pager-controls">
+        <button class="first" title="First page">«</button>
+        <button class="prev" title="Previous page">‹</button>
+        <span class="pagedisplay"></span>
+        <button class="next" title="Next page">›</button>
+        <button class="last" title="Last page">»</button>
+      </div>
+      <div class="pager-size">
+        <label for="pagesize-select">Show:</label>
+        <select class="pagesize" id="pagesize-select">
+          <option value="20">20</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+        <span>per page</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% content_for :javascript do %>
+  <%= javascript_include_tag "backend_table_support" %>
+<% end %>

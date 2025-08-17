@@ -1,0 +1,44 @@
+<%= render "admin/layouts/nav" %>
+
+<div class="box">
+  <div class="box-header">
+    <div class="content">
+      <h2>Manage Default Intro Video</h2>
+      <p class="grey">
+        This video will be shown the first time a Guide or School Admin goes to a Studio.
+      </p>
+    </div>
+
+    <div class="box-header-actions">
+      <%= link_to "Cancel", :back,
+                class: "button button-border" %>
+    </div>
+  </div>
+  <div class="box-body">
+    <%= simple_form_for @general_settings, 
+        url: school_studio_admin_default_studio_intro_video_path(current_school, current_studio),
+        method: :put, data: { controller: "file-preview" } do |f| %>
+      <div class="form-section">
+        <div class="embed-responsive embed-responsive-16by9 <%= 'hidden' unless f.object.default_studio_intro_video.attached? %>" data-target="file-preview.bucket">
+          <video controls class="<%= 'hidden' unless f.object.default_studio_intro_video.attached? %>" src="<%= url_for(f.object.default_studio_intro_video) if f.object.default_studio_intro_video.attached? %>" data-target="file-preview.preview">
+          </video>
+        </div>
+
+        <%= f.file_field :default_studio_intro_video, 
+            accept: 'video',
+            class: "hidden",
+            data: {
+              target: "file-preview.fileInput",
+              action: "change->file-preview#previewNewFile"
+            } %>
+      </div>
+
+      <div class="form-actions">
+        <div class="button button-border" data-action="click->file-preview#chooseFile">
+          Add New Video
+        </div>
+        <%= f.button :submit, "Save Changes", class: "button" %>
+      </div>
+    <% end %>
+  </div>
+</div>

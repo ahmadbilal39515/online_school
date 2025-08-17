@@ -1,0 +1,21 @@
+<%= simple_form_for :smart_goal,
+    url: [current_school, current_studio, :progress, @tracker.user, :mslp_smart_goals],
+    html: {
+      id: mslp_smart_goal_form_custom_id(smart_method, day),
+      class: "new-mslp-smart-goal-wrapper #{ 'locked' if time_based_lock?(day) }",
+      data: { controller: "new-mslp-smart-goal" }
+    }, remote: true do |f| %>
+
+    <%= f.input :due_date, as: :hidden,
+        input_html: { value: day }  %>
+
+    <%= f.input :smart_method_id, as: :hidden,
+        input_html: { value: smart_method.id } %>
+
+    <div class="new-mslp-smart-goal-dot"
+         data-target="new-mslp-smart-goal.newGoalButton"
+         data-action="click->new-mslp-smart-goal#addGoal">
+      <label>Add Goal</label>
+      <i data-feather="plus-circle"></i>
+    </div>
+<% end %>

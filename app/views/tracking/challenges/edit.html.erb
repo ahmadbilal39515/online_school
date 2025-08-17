@@ -1,0 +1,6 @@
+<div class="box">
+  <div class="box-body">
+    <h5>Edit Challenge</h5>
+    <%= render "tracking/#{@challenge.challengeable.model_name.route_key}/form", challengeable: @challenge.challengeable %>
+  </div>
+</div>

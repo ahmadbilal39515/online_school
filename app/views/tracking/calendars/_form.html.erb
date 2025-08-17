@@ -1,0 +1,35 @@
+<%= simple_form_for [current_school, current_studio, :tracking, @calendar] do |f| %>
+  <%= f.input :start_date, as: :string, label: "Choose week for the calendar",
+      placeholder: "Select date",
+      input_html: {
+        class: "weekpicker width-auto",
+        value: formatted_date(f.object.start_date)
+      } %>
+
+  <div data-controller="file-preview">
+    <label>Upload calendar image</label>
+    <%= image_tag file_preview_url(@calendar.file), class: "file-preview",
+        data: { target: "file-preview.preview" } %>
+
+    <div class="button button-border mt-3" data-action="click->file-preview#chooseFile">
+      Choose file
+    </div>
+
+    <%= f.input :file, label: false,
+          input_html: {
+            class: "hidden",
+            data: {
+                target: "file-preview.fileInput",
+                action: "change->file-preview#previewNewFile"
+            }
+          } %>
+
+  </div>
+
+  <div class="form-actions">
+    <%= link_to "Cancel",
+        [current_school, current_studio, :tracking, :calendars],
+        class: "button button-border" %>
+    <%= f.button :submit, class: "button" %>
+  </div>
+<% end %>

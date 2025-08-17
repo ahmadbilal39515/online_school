@@ -1,0 +1,10 @@
+<div id="<%= dom_id comment %>" class="post">
+  <div class="person">
+    <%= image_tag avatar_url(comment.user), class: "avatar sm" %>
+    <p class="name"><%= comment.user_first_name.presence || comment.user_nickname %></p>
+  </div>
+
+  <div class="content">
+    <%= render "comments/form", comment: comment %>
+  </div>
+</div>

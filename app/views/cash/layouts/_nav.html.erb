@@ -1,0 +1,40 @@
+<div class="box-nav">
+  <%= link_to [current_school, current_studio, :cash, :studio],
+    class: "box #{'active' if controller_name == 'studios'}" do %>
+    Studio Activity
+  <% end %>
+
+  <% if nav_default_user(local_assigns[:user]) %>
+    <%= link_to [current_school, current_studio, :cash, nav_default_user(local_assigns[:user])],
+        class: "box #{'active' if controller_name == 'users' && controller.action_name == 'show' }" do %>
+      <%= current_school.attendee_singular.humanize %> Activity
+    <% end %>
+  <% end %>
+
+  <%= link_to [current_school, current_studio, :cash, :users],
+      class: "box #{'active' if controller_name == 'users' && controller.action_name == 'index' }" do %>
+    Studio Balances
+  <% end %>
+
+  <%= link_to [current_school, current_studio, :cash, :appeals],
+      class: "box #{'active' if controller_name == 'appeals'}" do %>
+    Appeals
+    <% if current_studio.pending_cash_transactions.present? %>
+      <span class="pill red ml"> <%= current_studio.pending_cash_transactions.size %> </span>
+    <% else %>
+      <span class="pill grey ml"> <%= current_studio.pending_cash_transactions.size %> </span>
+    <% end %>
+  <% end %>
+
+  <% if current_user.admin_role? %>
+    <%= link_to [current_school, current_studio, :cash, :reasons],
+        class: "box #{'active' if controller_name == 'reasons'}" do %>
+      Reasons
+    <% end %>
+  <% end %>
+
+  <%= link_to [current_school, current_studio, :cash, :reports, :ask],
+      class: "box #{'active' if url_include?('reports')}" do %>
+    Reports
+  <% end %>
+</div>

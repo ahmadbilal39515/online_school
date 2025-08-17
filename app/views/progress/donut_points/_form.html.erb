@@ -1,0 +1,18 @@
+<div id="<%= dom_id donut_point %>_form" class="donut_point_form <%= donut_point.zone %>" data-target="reflection.donutPointForm">
+  <div class="donut_circle_id <%= donut_point.zone %>"></div>
+
+  <%= simple_form_for [current_school, current_studio, :progress, donut_point.user, donut_point],
+  remote: true,
+  html: { class: "#{ 'locked' unless (can? :edit, donut_point) }" },
+  data: { controller: "autosave-form" } do |f| %>
+    <%= f.input :content, label: false,
+        input_html: { data: { action: "keyup->autosave-form#inputChange keyup->reflection#updateChecklist" } } %>
+  <% end %>
+
+  <% if can? :edit, donut_point %>
+    <%= link_to [current_school, current_studio, :progress, donut_point.user, donut_point],
+        remote: true, method: :delete, class: "action" do %>
+      <%= fa_icon "times" %>
+    <% end %>
+  <% end %>
+</div>

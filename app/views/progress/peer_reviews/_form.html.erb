@@ -1,0 +1,14 @@
+<%= simple_form_for [current_school, current_studio, :progress, peer_review] do |f| %>
+  <%= f.input :peer_reviewable_type, as: :hidden, input_html: { value: peer_review.peer_reviewable.class.name } %>
+  <%= f.input :peer_reviewable_id, as: :hidden, input_html: { value: peer_review.peer_reviewable_id } %>
+
+  <%= f.input :status, label: false, as: :select, include_blank: false,
+        collection: [
+        ["Not reviewed yet", "not_reviewed_yet"],
+        ["Approved", "approved"],
+        ["Denied", "denied"]
+      ] %>
+
+  <%= f.button :submit, "#{f.object.new_record? ? 'Submit decision' : 'Update decision'}",
+      class: "button width-auto" %>
+<% end %>

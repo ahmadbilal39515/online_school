@@ -1,0 +1,14 @@
+<div class="modal wide fade" id="add_mentor_message_task_modal" tabindex="-1" role="dialog" aria-labelledby="add_mentor_message_task_label" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h5>Add Mentor Message challenge</h5>
+        <%= render "tracking/mentor_message_tasks/form",
+            challengeable: @tracker.new_mentor_message_task, modal: true %>
+      </div>
+    </div>
+  </div>
+</div>

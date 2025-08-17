@@ -1,0 +1,6 @@
+$('#<%= dom_id @close.challenge %>').fadeOut("fast", function() {
+  $('#<%= dom_id @close.challenge %>').remove();
+  $('#<%= dom_id @close.milestone %>').find(".challenges-trigger--number").text($('#<%= dom_id @close.milestone %>').find("article.badge-task").length)
+});
+$(".modal").modal('hide');
+$(".modal-backdrop").remove();

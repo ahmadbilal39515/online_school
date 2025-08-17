@@ -1,0 +1,388 @@
+<div class="form-section">
+  <div class="row">
+    <div class="col-lg-4">
+      <h4>Weekly Tracker</h4>
+      <p class="grey small">
+        The core of the platform.
+        This is where <%= studio.attendee_plural.humanize %> set SMART Goals and tackle challenges.
+      </p>
+    </div>
+    <div class="col-lg-8">
+       <% if Flipper.enabled?(:badge_module, studio.school) %>
+          <%= f.input :weekly_tracker, label: "Which style of the weekly tracker does this studio use?",
+              as: :select,
+              collection: [
+                ["Simple", "elementary"],
+                ["Advanced", "mslp"]
+              ],
+              include_blank: false %>
+
+          <%= f.input :studio_type, label: "Which studio are you creating?", 
+              as: :select,
+              collection: [
+
+                ["Other", "other"], 
+                ["Spark", "spark"],
+                ["Elementary School", "es"],
+                ["Middle School", "ms"],
+                ["Launchpad", "lp"],
+                ["Parent", "parent"]
+              ],
+              include_blank: false %>
+        <% else %>
+          <%= f.input :weekly_tracker, label: "Which style of the weekly tracker does this studio use?",
+              as: :select,
+              collection: [
+                ["Elementary School", "elementary"],
+                ["Middle School/Launchpad", "mslp"]
+              ],
+              include_blank: false %>
+        <% end %>
+      <%= f.input :weekly_tracker_days_of_the_week,
+          as: :check_boxes,
+          collection: Date::DAYNAMES.rotate,
+          checked: f.object.weekly_tracker_days_of_the_week.presence || Date::DAYNAMES.rotate.first(5),
+          label: "What days of the week do you want to show by default in your Weekly Tracker?",
+          include_blank: false %>
+
+      <%= f.input :uses_challenge_points,
+          as: :select,
+          label: "Does this studio use points? If yes, you can still disable points for specific challenges.",
+          include_blank: false %>
+
+      <%= f.input :can_students_create_challenges,
+          as: :select,
+          label: "Can #{ studio.attendee_plural.humanize } create their own challenges?",
+          include_blank: false %>
+
+      <%= f.input :uses_tracker_notes,
+          as: :select,
+          label: "Does this studio use Row Notes?",
+          hint: "Adds the ability for #{ current_studio.attendee_plural } to add a comment to each row in their Weekly Tracker",
+          include_blank: false %>
+
+      <%= f.input :uses_calendar,
+          as: :select,
+          label: "Does this studio use the Studio Calendar?",
+          hint: "A place where Guides can upload an image of your Studio's calendar for the week.",
+          include_blank: false %>
+    </div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="row">
+    <div class="col-lg-4">
+      <h4>Badges</h4>
+      <p class="grey small">
+        A Badge is a collection of work demonstrating mastery of a particular area.
+        A Badge Plan is a personalized map of long-term progress within a Studio.
+      </p>
+    </div>
+    <div class="col-lg-8">
+      <div data-controller="collapsable-inputs">
+        <%= f.input :uses_badges,
+            as: :select,
+            label: "Does this studio use Badges?",
+            include_blank: false,
+            input_html: { data: { target: "collapsable-inputs.parent",
+              action: "collapsable-inputs#collapse", "collapse-value": false
+            } } %>
+        <div data-target="collapsable-inputs.collapsible">
+          <div data-controller="collapsable-inputs">
+            <%= f.input :uses_badge_planning,
+                as: :select,
+                label: "Does this studio use Badge Plans?",
+                include_blank: false,
+                input_html: { data: { target: "collapsable-inputs.parent",
+                  action: "collapsable-inputs#collapse", "collapse-value": false
+                } } %>
+
+            <div data-target="collapsable-inputs.collapsible">
+              <%= f.input :uses_time_based_badge_plans,
+                  as: :select,
+                  label: "Does this studio also have (#{ studio.attendee_singular.humanize }-set) Badge Plan Schedules?",
+                  include_blank: false %>
+
+              <%= f.input :should_show_next_up_in_weekly_tracker,
+                  as: :select,
+                  label: "Show next-up challenges from self-scheduled badges in the Weekly Tracker?",
+                  include_blank: false %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="row">
+    <div class="col-lg-4">
+      <h4><%= cash_currency_name %></h4>
+      <p class="grey small">
+        The currency of hard work and accountability in the Studio,
+        empowering <%= studio.attendee_plural.humanize %> to economically reward each others' heroic choices
+        and discourage poor ones.
+      </p>
+    </div>
+    <div class="col-lg-8">
+      <div data-controller="collapsable-inputs">
+        <%= f.input :uses_eagle_bucks,
+            as: :select,
+            label: "Does this studio use #{ current_school.attendee_singular } Bucks?",
+            include_blank: false,
+            input_html: { data: { target: "collapsable-inputs.parent",
+              action: "collapsable-inputs#collapse", "collapse-value": false
+            } } %>
+        <div data-target="collapsable-inputs.collapsible">
+          <div data-controller="collapsable-inputs" data-collapsable-inputs-clear="true">
+            <div class="input">
+              <label>Do you want to have a custom name for <%= current_school.attendee_singular %> Bucks?</label>
+              <%= select_tag :has_custom_name_for_eagle_bucks,
+                  options_for_select([["No", false], ["Yes", true]], studio.custom_name_for_eagle_bucks.present?),
+
+                  data: { target: "collapsable-inputs.parent",
+                    action: "collapsable-inputs#collapse", "collapse-value": false
+                  } %>
+            </div>
+            <div data-target="collapsable-inputs.collapsible">
+              <%= f.input :custom_name_for_eagle_bucks,
+                  as: :string,
+                  label: "Custom Name (plural)",
+                  placeholder: "e.g. Hero Dollars",
+                  include_blank: false %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="row">
+    <div class="col-lg-4">
+      <h4>Bulletin Board</h4>
+      <p class="grey small">
+        A place where Guides and, optionally, <%= studio.attendee_plural.humanize %> can post announcements and
+        frequently-referenced Studio documents, share helpful resources and hold public discussions.
+      </p>
+    </div>
+    <div class="col-lg-8">
+      <div data-controller="collapsable-inputs">
+        <%= f.input :uses_post_board,
+            as: :select,
+            label: "Does this studio use the Bulletin Board?",
+            include_blank: false,
+            input_html: { data: { target: "collapsable-inputs.parent",
+              action: "collapsable-inputs#collapse", "collapse-value": false
+            } } %>
+        <div data-target="collapsable-inputs.collapsible">
+          <%= f.input :can_students_post_on_post_boards,
+              as: :select,
+              label: "Can #{ current_school.attendee_plural.humanize } start new threads on the Bulletin Board?",
+              include_blank: false %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="row">
+    <div class="col-lg-4">
+      <h4>Comments</h4>
+      <p class="grey small">
+        Gives the ability to add comments to Challenges, Badges, Bulletin Board Posts, etc.
+      </p>
+    </div>
+    <div class="col-lg-8">
+      <div data-controller="collapsable-inputs">
+        <%= f.input :uses_comments,
+            as: :select,
+            label: "Does this studio use comments?",
+            include_blank: false,
+            input_html: { data: { target: "collapsable-inputs.parent",
+              action: "collapsable-inputs#collapse", "collapse-value": false
+            } } %>
+        <div data-target="collapsable-inputs.collapsible">
+          <%= f.input :where_can_students_comment,
+              as: :select,
+              label: "Where can #{ current_studio.attendee_plural } comment?",
+              collection: [
+                ["All #{ current_studio.attendee_singular } work and bulletin board posts", "everywhere"],
+                ["Only on their own work", "own_work"],
+                ["Nowhere", "nowhere"]
+              ],
+              include_blank: false %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="row">
+    <div class="col-lg-4">
+      <h4>360 Surveys</h4>
+      <p class="grey small">
+        Surveys for everyone in a studio to give organized, constructive feedback to each other.
+      </p>
+    </div>
+    <div class="col-lg-8">
+      <%= f.input :uses_360_surveys,
+          as: :select,
+          label: "Does this studio use 360 Surveys?",
+          include_blank: false %>
+    </div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="row">
+    <div class="col-lg-4">
+      <h4>Challenge and Badge Ratings</h4>
+      <p class="grey small">
+        When creating a Challenge or Badge, you have the option to enable ratings and receive feedback.
+      </p>
+    </div>
+    <div class="col-lg-8">
+      <%= f.input :use_ratings_by_default,
+          as: :select,
+          label: "What's the default setting when creating new challenges or badges?",
+          collection: [["Ratings are enabled by default", "enabled"], ["Ratings are disabled by default", "disabled"]],
+          include_blank: false %>
+    </div>
+  </div>
+</div>
+
+<% if current_school_is_edge? %>
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Mentors</h4>
+        <p class="grey small">
+          A place where <%= studio.attendee_plural.humanize %>
+          can invite and communicate with mentors.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <div data-controller="collapsable-inputs">
+          <label>Does this studio use the Mentors Module?</label>
+          <div class="input-explanation">
+            If enabled, <%= studio.attendee_plural.humanize %> will be able to
+            directly invite outside mentors to Journey Tracker.
+          </div>
+          <%= f.input :uses_mentors_module,
+              as: :select,
+              label: false,
+              include_blank: false,
+              input_html: { data: { target: "collapsable-inputs.parent",
+                action: "collapsable-inputs#collapse", "collapse-value": false
+              } } %>
+
+          <div data-target="collapsable-inputs.collapsible">
+            <label>
+              Are there any categories that mentors shouldn't be able to see?
+            </label>
+            <div class="input-explanation">
+              Mentor Message Challenges are already hidden from mentors.
+            </div>
+            <%= f.input :hidden_from_mentors_category_ids,
+                label: false,
+                as: :select, collection: studio.active_categories,
+                label_method: :name,
+                input_html: { multiple: true, class: "js-chosen",
+                  data: { placeholder: "Type in a category..." } },
+                wrapper_html: { class: "one-line-input" } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<% if studio.persisted? %>
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Council Members</h4>
+        <p class="grey small">
+          A way to award special privileges to specific <%= studio.attendee_plural.humanize %>,
+          such as deciding <%= cash_currency_name(singular: true) %> appeals and using Council-only <%= cash_currency_name(singular: true) %> ask/give reasons.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <%= f.input :council_member_ids, label: false, as: :select, collection: studio.students.alphabetically,
+              label_method: :name,
+              input_html: { multiple: true, class: "js-chosen",
+                data: { placeholder: "Type in a name...", target: "cash-transaction-finish.recipientsInput" } },
+              wrapper_html: { class: "one-line-input" } %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<div class="form-section">
+  <div class="row">
+    <div class="col-lg-4">
+      <h4>School Directory</h4>
+      <p class="grey small">
+        A place where studio members can
+        see the profiles of members in the other studios.
+      </p>
+    </div>
+    <div class="col-lg-8">
+      <label>Exclude this Studio from the School Directory?</label>
+      <div class="input-explanation">
+        If Excluded, members from this studio won't be able to access the School Directory and won't appear in the School Directory for other Studios.
+        This is typically used for Parent and Guide studios.
+      </div>
+      <%= f.input :is_excluded_from_directory,
+          as: :select,
+          label: false,
+          include_blank: false %>
+    </div>
+  </div>
+</div>
+
+<% if current_user.super_admin? %>
+  <div class="form-section">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4>Super Admin Options</h4>
+        <div class="pill yellow">
+          Super-Admin Only
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <%= f.input :can_be_used_as_template,
+              as: :select,
+              label: "Can this studio be used as a template by all schools?",
+              include_blank: false %>
+        
+        <%= f.input :description, label: "Studio Description" %>
+
+        <div data-controller="file-preview">
+          <div class="embed-responsive embed-responsive-16by9 <%= 'hidden' unless f.object.intro_video.attached? %>" data-target="file-preview.bucket">
+            <video controls class="<%= 'hidden' unless f.object.intro_video.attached? %>" src="<%= url_for(f.object.intro_video) if f.object.intro_video.attached? %>" data-target="file-preview.preview">
+            </video>
+          </div>
+
+          <div class="button button-border small mt-2" data-action="click->file-preview#chooseFile">
+            Add New Video
+          </div>
+
+          <%= f.file_field :intro_video, 
+              accept: 'video',
+              class: "hidden",
+              data: {
+                target: "file-preview.fileInput",
+                action: "change->file-preview#previewNewFile"
+              } %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

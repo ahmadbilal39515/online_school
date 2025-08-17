@@ -1,0 +1,165 @@
+  <% if Flipper.enabled?(:badge_module, current_school) %>
+<div class="due-date-wrapper"
+     data-controller="due-date-picker"
+     data-due-date-picker-tracker-days="<%= current_studio.weekly_tracker_days_of_the_week %>">
+
+  <p class="grey underline mb-1">
+    <i data-feather="clock"></i>Due on:
+  </p>
+
+  <% if date_owner_options %>
+    <div data-action="change->due-date-picker#changeSelection" data-target="due-date-picker.selection">
+
+      <!-- Self-scheduled -->
+      <div class="form-check custom-control custom-radio">
+        <input class="form-check-input custom-control-input"
+               type="radio"
+               name="dueDateRadios"
+               id="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>student_scheduled"
+               value="student_scheduled"
+               <%= 'checked' if challengeable.new_record? || (challengeable.due_date.nil? && challengeable.can_have_custom_due_dates) %>>
+        <label class="form-check-label custom-control-label"
+               for="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>student_scheduled">
+          Self-scheduled
+        </label>
+      </div>
+      <div class="form-check custom-control custom-radio">
+        <input class="form-check-input custom-control-input"
+               type="radio"
+               name="dueDateRadios"
+               id="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>specific_date"
+               value="specific_date"
+               <%= 'checked' if challengeable.persisted? && challengeable.due_date.present? %>>
+        <label class="form-check-label custom-control-label"
+               for="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>specific_date">
+          Guide-Scheduled (A specific date and time)
+        </label>
+      </div>
+      <div class="form-check custom-control custom-radio">
+        <input class="form-check-input custom-control-input"
+               type="radio"
+               name="dueDateRadios"
+               id="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>no_due_date"
+               value="no_due_date"
+               <%= 'checked' if challengeable.persisted? && challengeable.not_yet_scheduled? %>>
+        <label class="form-check-label custom-control-label"
+               for="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>no_due_date">
+          Due date to be decided
+        </label>
+      </div>
+
+      <div class="form-check custom-control custom-radio align-items-center"
+
+           data-due-date-picker-target="autoScheduleWrapper">
+
+        <input class="form-check-input custom-control-input"
+               type="radio"
+               name="dueDateRadios"
+               id="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>auto_schedule"
+               value="auto_schedule"
+               <%= 'checked="checked"' if challengeable.challenge.is_a?(Challenge) && challengeable.challenge.scheduled_day.present? %>
+               data-action="change->due-date-picker#changeSelection">
+
+        
+               <label class="form-check-label custom-control-label mb-0"
+                      for="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>auto_schedule"  style="white-space: nowrap;">
+                 Auto Schedule:
+               </label>
+
+          <input class="day-inputs-wrapper-left"
+                type="number"
+                name="challenge[scheduled_day]"
+                id="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>scheduled_day"
+                placeholder="Day"
+                data-due-date-picker-target="autoScheduleDayInput"
+                value="<%= challengeable.challenge.is_a?(Challenge) && challengeable.challenge.scheduled_day.present? ? challengeable.challenge.scheduled_day : '' %>">
+      </div>
+      
+
+      <%= f.input :can_have_custom_due_dates, as: :hidden,
+          input_html: { data: { target: "due-date-picker.canHaveCustomDatesInput" } } %>
+
+      <div class="info-bubble yellow hidden mb-0" data-target="due-date-picker.noDueDateAlert">
+        <p class="mb-0">
+          <span class="bold yellow"><%= current_school.attendee_plural.humanize %> won't be able to complete</span>
+          until this setting is changed to either Guide-Scheduled or Self-Scheduled.
+        </p>
+      </div>
+    </div>
+  <% end %>
+
+  <%= render "tracking/challenges/forms/due_date_and_time_fields",
+      f: f,
+      date_required: local_assigns[:date_required] %>
+
+</div>
+<% else %>
+  <div class="due-date-wrapper"
+      data-controller="due-date-picker"
+      data-due-date-picker-tracker-days="<%= current_studio.weekly_tracker_days_of_the_week %>">
+
+    <p class="grey underline mb-1">
+      <i data-feather="clock"></i>Due on:
+    </p>
+
+    <% if date_owner_options %>
+      <div data-action="change->due-date-picker#changeSelection" data-target="due-date-picker.selection">
+
+        <!-- Self-scheduled -->
+        <div class="form-check custom-control custom-radio">
+          <input class="form-check-input custom-control-input"
+                type="radio"
+                name="dueDateRadios"
+                id="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>student_scheduled"
+                value="student_scheduled"
+                <%= 'checked' if challengeable.new_record? || (challengeable.due_date.nil? && challengeable.can_have_custom_due_dates) %>>
+          <label class="form-check-label custom-control-label"
+                for="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>student_scheduled">
+            Self-scheduled
+          </label>
+        </div>
+        <div class="form-check custom-control custom-radio">
+          <input class="form-check-input custom-control-input"
+                type="radio"
+                name="dueDateRadios"
+                id="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>specific_date"
+                value="specific_date"
+                <%= 'checked' if challengeable.persisted? && challengeable.due_date.present? %>>
+          <label class="form-check-label custom-control-label"
+                for="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>specific_date">
+            Guide-Scheduled (A specific date and time)
+          </label>
+        </div>
+        <div class="form-check custom-control custom-radio">
+          <input class="form-check-input custom-control-input"
+                type="radio"
+                name="dueDateRadios"
+                id="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>no_due_date"
+                value="no_due_date"
+                <%= 'checked' if challengeable.persisted? && challengeable.not_yet_scheduled? %>>
+          <label class="form-check-label custom-control-label"
+                for="<%= "#{form_namespace}_" if local_assigns[:form_namespace].present? %>no_due_date">
+            Due date to be decided
+          </label>
+        </div>
+
+        <%= f.input :can_have_custom_due_dates, as: :hidden,
+            input_html: { data: { target: "due-date-picker.canHaveCustomDatesInput" } } %>
+
+        <div class="info-bubble yellow hidden mb-0" data-target="due-date-picker.noDueDateAlert">
+          <p class="mb-0">
+            <span class="bold yellow"><%= current_school.attendee_plural.humanize %> won't be able to complete</span>
+            until this setting is changed to either Guide-Scheduled or Self-Scheduled.
+          </p>
+        </div>
+      </div>
+    <% end %>
+
+    <%= render "tracking/challenges/forms/due_date_and_time_fields",
+        f: f,
+        date_required: local_assigns[:date_required] %>
+
+  </div>
+
+ <% end %>
+

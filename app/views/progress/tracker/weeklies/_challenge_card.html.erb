@@ -1,0 +1,98 @@
+<% cache [challenge, @tracker.submission_for(challenge), challenge.due_date_for(user).to_s, "badge_challenge_not_in_badge_plan?_#{badge_challenge_not_in_badge_plan?(challenge).to_s}"] do %>
+  <article class="challenge-card 
+  <%= @tracker.submission_for(challenge).status %> 
+  <%= 'not-on-badge-plan' if badge_challenge_not_in_badge_plan?(challenge) %> 
+  <%= 'optional' if challenge.optional? %> 
+  <%= 'next-up-self-scheduled' if local_assigns[:next_up_self_paced] %> 
+  <%= 'launch-card' if ['Launch', 'Close'].include?(challenge.type) && @tracker.submission_for(challenge).status != 'completed' %>"
+  
+  data-controller="due" 
+  data-due-on="<%= js_date(challenge.due_date_for(user)) %>">
+    <a class="card-absolute-link" href="<%= school_studio_progress_user_challenge_path(current_school, current_studio, user, challenge) %>"></a>
+
+    <div class="challenge-card-header">
+      <% if challenge.due_date_for(user).present? %>
+        <div class="due_date"> <%= challenge.due_date_for(user).strftime("%l:%M%P") %> </div>
+      <% end %>
+
+      <% if local_assigns[:next_up_self_paced] %>
+        <%= link_to "#", class: "schedule_for_later hidden_for_non_scope_users",
+            data: { toggle: "modal", target: "#new_custom_due_date_for_#{ dom_id challenge }_modal" } do %>
+
+          <div class="d-flex align-items-center">
+            <i data-feather="clock" class="mr-1" stroke-width="2"></i>
+            Schedule It
+          </div>
+        <% end %>
+      <% end %>
+
+      <% if can_show_points?(@tracker.submission_for(challenge)) %>
+        <div class="points">
+          <%= @tracker.submission_for(challenge).verified_points.presence || 0 %>/<%= challenge.points_target.presence || 0 %>pts
+        </div>
+      <% end %>
+    </div>
+
+    <div class="challenge-card-body">
+      <div class="name"> <%= challenge.name %> </div>
+
+      <div class="card-pills">
+        <% if challenge.quick_link.present? %>
+          <%= render "progress/challenges/defaults/quick_link_pill", challenge: challenge, sm: true %>
+        <% end %>
+
+        <% if challenge.optional? %>
+          <div class="pill optional">
+            <% if @tracker.submission_for(challenge).status == "opted-out" %>
+              Opted-out
+            <% else %>
+              Optional
+            <% end %>
+          </div>
+        <% end %>
+
+        <% if challenge.student_scheduled? %>
+          <div class="pill student-scheduled">
+            Self-scheduled
+          </div>
+        <% end %>
+
+        <% if challenge.student_created? %>
+          <div class="pill student-scheduled">
+            <%= current_school.attendee_singular.humanize %>-created
+          </div>
+        <% end %>
+
+        <% if challenge.number_of_peer_approvals_required > 0 %>
+          <%= render "progress/peer_reviews/pill", reviewable: @tracker.submission_for(challenge) %>
+        <% end %>
+
+        <% if @tracker && @tracker.comments_for_challenge(challenge).present? %>
+          <span class="pill purple">
+            <%= pluralize(@tracker.comments_for_challenge(challenge).size, "comment") %>
+          </span>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="challenge-card-footer">
+      <div class="card-info-bits">
+        <% if challenge.type == "BadgeTask" %>
+          <a href="<%= url_for [current_school, current_studio, :progress, @tracker.user, challenge.badge] %>" class="bit">
+            <i data-feather="award"></i> <%= challenge.badge_name.truncate(60) %>
+          </a>
+        <% end %>
+
+        <% if challenge.category.persisted? %>
+          <div class="bit">
+            <i data-feather="book"></i> <%= challenge.category_name %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </article>
+
+  <% if local_assigns[:next_up_self_paced] && challenge&.custom_due_dates&.respond_to?(:build) %>
+    <%= render "progress/custom_due_dates/modal", custom_due_date: challenge.custom_due_dates.build(user: @tracker&.user) %>
+  <% end %>
+<% end %>

@@ -1,0 +1,5 @@
+<%= simple_form_for requirement, url: school_studio_badge_mgmt_plan_template_requirements_path(current_school, current_studio, requirement.plan_template, requirement) do |f| %>
+  <%= f.association :category, label: false, required: true,
+      collection: current_studio.categories.active - requirement.plan_template_categories %>
+  <%= f.submit "Add category", class: "button" %>
+<% end %>

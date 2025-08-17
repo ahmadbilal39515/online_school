@@ -1,0 +1,13 @@
+<%= render "badge_mgmt/layouts/nav", user: @badge_plan_facade.user %>
+
+<div class="box">
+  <%= render "progress/badge_plans/header" %>
+
+  <% if @badge_plan_facade.badge_plan.persisted? && @badge_plan_facade.badge_plan.setup_for_time_based? %>
+    <div class="box-table">
+      <%= render "badge_plan", badge_plan: @badge_plan_facade.badge_plan %>
+    </div>
+  <% else %>
+    <%= render "progress/badge_plans/blank_slate" %>
+  <% end %>
+</div>

@@ -1,0 +1,141 @@
+.tracker-table .divider {
+  .divider-content {
+    display: flex;
+    font-size: 0.8rem;
+
+    .divider-content-left {
+      display: flex;
+      align-items: center;
+
+      .subtle-link {
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+      }
+    }
+
+    .divider-content-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-left: auto;
+      padding-left: 2rem;
+    }
+
+    .divider-title-name {
+      display: flex;
+      align-items: center;
+      color: $grey;
+    }
+
+    .category-name {
+      margin-left: 1rem;
+      margin-right: 0.25rem;
+    }
+
+    .points-fraction {
+      margin-left: 1rem;
+    }
+  }
+}
+
+.weekday-header {
+  position: relative;
+  text-align: center;
+  font-size: 14px;
+  padding: 0 !important;
+
+  .content {
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+  }
+
+  .day-of-week {
+    color: $grey;
+    text-transform: uppercase;
+    letter-spacing: 0.033rem;
+    font-size: 0.6rem;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 2px;
+    transition: 200ms all;
+  }
+
+  .date {
+    line-height: normal;
+    font-weight: 600;
+    color: $grey;
+    font-size: 1rem;
+    display: inline-block;
+    line-height: 1;
+    transition: 200ms all;
+  }
+
+  &.clickable:hover, &.clickable:focus, &.clickable:active {
+    .date, .day-of-week { color: $light-blue }
+  }
+
+  &.active {
+    background-color: white;
+    border-top: 2px solid $light-blue;
+    .date, .day-of-week { color: $light-blue; }
+  }
+}
+
+.smart-method-info {
+  display: inline-flex;
+  flex-direction: column;
+
+  .name {
+    margin-bottom: 8px;
+  }
+}
+
+.tracker-note {
+  .tracker_note_content {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.tracker-note-content {
+  p:last-child { margin-bottom: 0; }
+}
+
+.points-fraction {
+  display: inline-flex;
+
+  .points-pill {
+    min-width: 36px;
+  }
+}
+
+td.day-col, thead th.day-col {
+  border-right: 1px solid #dee2e6;
+
+  &:last-child {
+    border-right: 0;
+  }
+}
+
+.challenges-next-up {
+  display: flex;
+  overflow-x: scroll;
+
+  .challenge-card {
+    margin: 5px;
+    min-width: 193px;
+    max-width: 193px;
+
+    &:first-child { margin-left: 0; }
+  }
+
+  &::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+    background: transparent;
+  }
+}

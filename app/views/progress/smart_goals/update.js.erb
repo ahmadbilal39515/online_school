@@ -1,0 +1,5 @@
+$("#smart_goal_with_challenge_<%= @smart_goal.random_id %>").find(".last_saved").replaceWith("<%= j render 'progress/smart_goals/last_saved', smart_goal: @smart_goal %>");
+$("#smart_goal_with_challenge_<%= @smart_goal.random_id %>").find("#pointsEarnedValue").text("<%= @smart_goal.points_earned %>");
+$("#accomplished_and_unit_for_<%= dom_id @smart_goal %>").replaceWith("<%= j render 'progress/smart_goals/accomplished_and_unit', smart_goal: @smart_goal %>");
+$(".weekly-earned-points-total").text("<%= @smart_goal.tracker_points_for(points_type: 'earned') %>");
+$(".weekly-target-points-total").text("<%= @smart_goal.tracker_points_for(points_type: 'target') %>");

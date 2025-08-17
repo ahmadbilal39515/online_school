@@ -1,0 +1,5 @@
+$("#<%= dom_id @donut_point %>").fadeOut();
+$("#<%= dom_id @donut_point %>_form").fadeOut("def", function() {
+  $(this).remove();
+  document.getElementById("donut_point_checklist").dispatchEvent(new Event("change"));
+});
